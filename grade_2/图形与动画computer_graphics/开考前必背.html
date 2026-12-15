@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图形与动画 I · 开考前必背</title>
+<style>
+  :root{ --ink:#1b1f24; --sub:#5b6570; --line:#e3e7ec; --bg:#ffffff;
+         --red:#c0392b; --blue:#1f5fa8; --amber:#8a5a00; --amberbg:#fff8e6; }
+  *{ box-sizing:border-box; }
+  body{ margin:0; background:#f4f6f8; color:var(--ink);
+        font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+        font-size:17px; line-height:1.75; -webkit-text-size-adjust:100%; }
+  .page{ background:var(--bg); max-width:760px; margin:0 auto; padding:18px 16px 40px; }
+  h1{ font-size:22px; margin:6px 0 2px; letter-spacing:.5px; }
+  .lead{ color:var(--sub); font-size:14px; margin:0 0 18px; }
+  h2{ font-size:18px; margin:30px 0 10px; padding:8px 10px; background:#eef2f7;
+      border-left:5px solid var(--blue); border-radius:4px; }
+  h3{ font-size:16.5px; margin:22px 0 8px; color:var(--blue); }
+  p{ margin:8px 0; }
+  ul,ol{ margin:8px 0; padding-left:22px; }
+  li{ margin:4px 0; }
+  b,strong{ color:var(--red); }
+  .box{ border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:12px 0; background:#fbfcfd; }
+  .warn{ background:var(--amberbg); border:1px solid #f0d9a0; border-radius:8px; padding:10px 12px; margin:12px 0; color:#5a3d00; }
+  .warn b{ color:var(--amber); }
+  pre{ background:#0f1720; color:#e6edf3; padding:12px; border-radius:8px; overflow-x:auto;
+       font-size:13.5px; line-height:1.6; margin:10px 0; -webkit-overflow-scrolling:touch; }
+  code{ font-family:ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace; }
+  p code, li code{ background:#eef1f4; padding:1px 5px; border-radius:4px; font-size:14.5px; color:#24303d; }
+  table{ width:100%; border-collapse:collapse; margin:10px 0; font-size:14.5px; }
+  th,td{ border:1px solid var(--line); padding:6px 7px; text-align:left; vertical-align:top; }
+  th{ background:#eef2f7; font-weight:600; white-space:nowrap; }
+  .step{ display:flex; gap:8px; margin:6px 0; }
+  .num{ flex:0 0 22px; height:22px; border-radius:50%; background:var(--blue); color:#fff;
+        font-size:13px; text-align:center; line-height:22px; font-weight:700; margin-top:3px; }
+  .last{ background:#0f1720; color:#e6edf3; border-radius:10px; padding:14px 16px; margin-top:18px; }
+  .last code{ background:rgba(255,255,255,.12); color:#fff; }
+  .last h2{ background:transparent; border:0; color:#7fb2f0; padding:0; font-size:16px; margin:0 0 8px; }
+  .hr{ height:1px; background:var(--line); margin:26px 0; }
+  .k{ color:var(--sub); font-size:13.5px; }
+  @media print{
+    body{ background:#fff; font-size:12pt; }
+    .page{ max-width:none; padding:0; }
+    h2{ page-break-after:avoid; } table,pre,.box{ page-break-inside:avoid; }
+    .last{ background:#fff; color:#000; border:2px solid #000; }
+    .last code{ background:#eee; color:#000; } .last h2{ color:#000; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>图形与动画 I · 开考前必背</h1>
+<p class="lead">10:20–12:20 闭卷 ｜ 只看这一份，20 分钟看完</p>
+
+<h2>0 · 这门课在干嘛（30 秒）</h2>
+<pre>描述 ─建模→ 模型 ─变换→ 屏幕位置 ─光栅化→ 像素 ─着色→ 颜色</pre>
+<p>老师原话：<b>「重点围绕图形管线——从建模、变换、光栅化到着色，这是课程骨架。」</b></p>
+
+<h2>1 · 卷面结构 + 保底策略</h2>
+<p>期中卷（期末同构）：<b>简答 4 题 × 10 分 ＋ 计算 3 题 × 20 分 ＝ 100 分 / 2 小时</b>。</p>
+<div class="warn">
+<p><b>不会也能拿分的三条：</b></p>
+<ul>
+<li>矩阵题按小问给分：<b>写出 R、T、S 三个基本矩阵就有 9 分</b>，后面算错不影响。</li>
+<li>编程题只写框架也得分：<code>scene / camera / renderer / mesh / requestAnimationFrame</code>。</li>
+<li>简答分点写 ①②③，一行一点；写成一段会掉一半。</li>
+</ul>
+</div>
+
+<div class="hr"></div>
+
+<h2>2 · 三道计算题（60 分）</h2>
+
+<h3>① Bresenham 画线（20 分）</h3>
+<pre>p₀ = 2Δy − Δx
+选 E （p&lt;0）：p ← p + 2Δy
+选 NE（p≥0）：p ← p + 2Δy − 2Δx
+E = (x+1, y)    NE = (x+1, y+1)</pre>
+<p class="k">算例：画 (2,3) → (10,7)。Δx=8，Δy=4，p₀=0，加 8 / 减 8。</p>
+<table>
+<tr><th>k</th><th>像素</th><th>pₖ</th><th>判定</th><th>下一个</th></tr>
+<tr><td>0</td><td>(2,3)</td><td>0</td><td>NE</td><td>(3,4)</td></tr>
+<tr><td>1</td><td>(3,4)</td><td>−8</td><td>E</td><td>(4,4)</td></tr>
+<tr><td>2</td><td>(4,4)</td><td>0</td><td>NE</td><td>(5,5)</td></tr>
+<tr><td>3</td><td>(5,5)</td><td>−8</td><td>E</td><td>(6,5)</td></tr>
+<tr><td>4</td><td>(6,5)</td><td>0</td><td>NE</td><td>(7,6)</td></tr>
+<tr><td>5</td><td>(7,6)</td><td>−8</td><td>E</td><td>(8,6)</td></tr>
+<tr><td>6</td><td>(8,6)</td><td>0</td><td>NE</td><td>(9,7)</td></tr>
+<tr><td>7</td><td>(9,7)</td><td>−8</td><td>E</td><td>(10,7)</td></tr>
+<tr><td>8</td><td>(10,7)</td><td>0</td><td>结束</td><td>—</td></tr>
+</table>
+<p><b>五列都要写</b>（k / 像素 / p / 判定 / 下一个），只写坐标会丢一半分。</p>
+
+<h3>② 复合变换（20 分）</h3>
+<p><b>唯一规则：先做的变换写在右边。</b> 例：依次 ①绕z转90° ②沿x平移2 ③沿y缩放3 → <code>M = S·T·Rz</code></p>
+<pre>Rz(90°) = [0 -1 0 0;  1 0 0 0;  0 0 1 0;  0 0 0 1]
+Tx(2)   = [1 0 0 2;   0 1 0 0;  0 0 1 0;  0 0 0 1]
+Sy(3)   = [1 0 0 0;   0 3 0 0;  0 0 1 0;  0 0 0 1]</pre>
+<p class="k">算例：P = (2,1,1,1)ᵀ</p>
+<pre>M = S·T·Rz = [0 -1 0 2;  3 0 0 0;  0 0 1 0;  0 0 0 1]
+P′ = M·P  = (1, 6, 1, 1)ᵀ</pre>
+<p>验证（白送分）：(2,1,1) 绕 z 转 90° → (−1,2,1) → x 平移 2 → (1,2,1) → y 乘 3 → (1,6,1)。</p>
+<p>二维绕点 C：<code>T(C)·R(θ)·T(−C)</code>——搬到原点、转完搬回去。</p>
+
+<h3>③ 帧缓存容量与带宽（20 分）</h3>
+<pre>一帧容量 = W × H × b ÷ 8     字节
+视频带宽 = W × H × f × b     bps</pre>
+<p><b>单位</b>：MB=10⁶，<b>MiB=2²⁰</b>；Mbps=10⁶，<b>Gbps=10⁹</b>。</p>
+<p class="k">算例 A（1920×1080、24 位、60 Hz）</p>
+<pre>N = 2,073,600
+B = N×24/8 = 6,220,800 B = 6.22 MB
+R = N×60×24 = 2,985,984,000 bps = 2985.98 Mbps</pre>
+<p class="k">算例 B（3840×2160、30 位、120 Hz）</p>
+<pre>B = 8,294,400×30/8 = 31,104,000 B = 29.66 MiB
+R = 8,294,400×120×30 = 29.86 Gbps</pre>
+<p><b>三个坑</b>：÷8、MiB 用 2²⁰、带宽别忘乘刷新率。</p>
+
+<h3>备用：观察矩阵（10 分钟）</h3>
+<pre>n = normalize(eye − target)
+r = normalize(up × n)
+u = n × r
+
+V = [ r.x r.y r.z  −r·eye
+      u.x u.y u.z  −u·eye
+      n.x n.y n.z  −n·eye
+      0   0   0     1    ]</pre>
+<p>验证：V·eye = 原点。</p>
+
+<h3>备用：Liang–Barsky 裁剪</h3>
+<p>写成 <code>p·t ≤ q</code>；<b>p&lt;0 → 进入，t 取 max；p&gt;0 → 离开，t 取 min</b>；<code>t入 ≤ t出</code> 才可见。</p>
+
+<div class="hr"></div>
+
+<h2>3 · 八道简答（40–60 分）</h2>
+<p class="k">每题背 3 个要点，卷面 5–8 行，分点写。</p>
+
+<h3>1. 齐次坐标</h3>
+<p>① 用 n+1 维表示 n 维，<b>把平移也写成矩阵乘法</b>；② 点 w=1、方向 w=0，平移改点不改方向；③ 便于预先合成多次变换，透视除法 (x/w,y/w,z/w) 在裁剪之后。</p>
+
+<h3>2. 渲染管线四阶段</h3>
+<p>顶点着色（算裁剪坐标、变换法线）→ 光栅化（图元变片元、插值）→ 片元着色（纹理/材质/光照）→ 输出合并（深度/模板测试、混合，写帧缓存）。</p>
+
+<h3>3. 统一着色器架构</h3>
+<p>固定管线：变换光照由硬件预定流程做；可编程：可自写着色器；统一着色器：顶点与片元<b>共用同一组计算单元</b>，按负载动态调度。优势：<b>减少某阶段闲置 + 更灵活</b>。</p>
+
+<h3>4. 三种缓存 + 双缓冲</h3>
+<p>颜色缓存存颜色；深度缓存存深度（判遮挡）；模板缓存存整数标记（控制可绘制区域）。双缓冲：逐行扫描中途换帧会撕裂；前后缓冲在垂直同步时交换。</p>
+
+<h3>5. 顶点着色器 / 片元着色器</h3>
+<p>顶点着色器<b>逐顶点</b>跑，输出 <code>gl_Position</code> 和 <code>out</code>；光栅化插值；片元着色器<b>逐片元</b>跑，写 <code>fragColor</code>。<code>gl_Position</code> 是内置、<code>fragColor</code> 是自己声明。</p>
+
+<h3>6. Phong 与三种着色</h3>
+<pre>I = k_a·I_a + Σ I_j[ k_d·max(0,n·l) + k_s·max(0,r·v)^m ]</pre>
+<p>Blinn 把 r·v 换成 n·h，<code>h = normalize(l+v)</code>。Flat=面法线；Gouraud=<b>顶点算光、插颜色</b>；Phong 着色=<b>插法线、片元算光</b>。</p>
+<p><b>必写：Phong 光照模型 ≠ Phong 着色。</b></p>
+
+<h3>7. BRDF 与渲染方程</h3>
+<p>BRDF：某方向入射光朝另一方向反射多少；互易性 f(i,o)=f(o,i)；能量守恒 ∫f(n·ω_o)dω_o ≤ 1。</p>
+<pre>L_o = L_e + ∫ f_r · L_i · (n·ω_i) dω_i</pre>
+<p>蒙特卡洛 <code>L̂=(1/N)Σ f/p</code>，<b>噪声 ∝ 1/√N，16→64 噪声减半</b>。</p>
+
+<h3>8. 建模 / 动画 / 渲染</h3>
+<p>建模给形状，动画给变化，渲染拍成图，三者接力。<b>为什么以管线为主线</b>：所有环节最后都要过管线才变成像素。</p>
+
+<div class="hr"></div>
+
+<h2>4 · 六个坑 + 考场 120 分钟</h2>
+<ol>
+<li>矩阵：<b>先做的写右边</b>，别写反。</li>
+<li>单位：MB/MiB、Mbps/Gbps，看题干要哪个。</li>
+<li>Bresenham：表里必须带 p。</li>
+<li>简答：分点写 ①②③。</li>
+<li>裁剪：LB 的 max/min 别记反。</li>
+<li>齐次坐标：点 w=1，方向 w=0。</li>
+</ol>
+<table>
+<tr><th>时间</th><th>做什么</th></tr>
+<tr><td>0–3′</td><td>通览，标“稳 / 会 / 蒙”</td></tr>
+<tr><td>3–70′</td><td><b>先做计算题</b>，写步骤</td></tr>
+<tr><td>70–105′</td><td>简答，每题 8–10 分钟</td></tr>
+<tr><td>105–120′</td><td>检查单位、矩阵顺序、漏答小问</td></tr>
+</table>
+<p><b>空题 = 0 分，写公式 = 可能 2 分。</b></p>
+
+<div class="last">
+<h2>进考场前 3 分钟，只看这里</h2>
+<p><code>先做的写右边</code>　<code>p₀ = 2Δy − Δx</code>　<code>÷8 / 2²⁰ / ×刷新率</code></p>
+<p><code>点 w=1，方向 w=0</code>　<code>Phong = k_a I_a + k_d(n·l) + k_s(r·v)^m</code></p>
+<p><code>噪声 ∝ 1/√N</code>　<code>不会就写公式，别空着</code></p>
+</div>
+
+</div>
+</body>
+</html>

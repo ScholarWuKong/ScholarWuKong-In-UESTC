@@ -1,0 +1,15 @@
+# Local/private/temporary files
+.workbuddy/
+_extract/
+**/archives/duplicates/
+grade_2/acl-recovery/
+
+# OS / editor / Python caches
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc
+*.pyo
+*.tmp
+*.log

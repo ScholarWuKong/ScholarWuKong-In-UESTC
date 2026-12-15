@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="1800" viewBox="0 0 2400 1800"><rect width="100%" height="100%" fill="white"/>
+<text x="80" y="95" font-family="Microsoft YaHei" font-size="55" fill="#18334D" font-weight="700">计算机组成总体框架 · 展开版</text>
+<text x="82" y="142" font-family="Microsoft YaHei" font-size="28" fill="#677889" font-weight="400">保留原图知识点与对应关系，扩大留白，便于对照学习与抄写。</text>
+<text x="100" y="228" font-family="Microsoft YaHei" font-size="38" fill="#24668D" font-weight="700">控制器相关内容</text>
+<polyline points="100,248 780,248" fill="none" stroke="#C6DCE7" stroke-width="2"/>
+<text x="100" y="300" font-family="Microsoft YaHei" font-size="30" fill="#18334D" font-weight="400">以指令系统为基础：</text>
+<text x="100" y="349" font-family="Microsoft YaHei" font-size="30" fill="#18334D" font-weight="400">寻址方式、指令格式、指令类型</text>
+<text x="100" y="398" font-family="Microsoft YaHei" font-size="30" fill="#18334D" font-weight="400">控制器设计：组合逻辑设计、微程序设计</text>
+<text x="100" y="472" font-family="Microsoft YaHei" font-size="32" fill="#AD581C" font-weight="700">关键：指令流程和操作时间表</text>
+<text x="1330" y="228" font-family="Microsoft YaHei" font-size="38" fill="#24668D" font-weight="700">中断相关内容</text>
+<polyline points="1330,248 2010,248" fill="none" stroke="#C6DCE7" stroke-width="2"/>
+<text x="1330" y="300" font-family="Microsoft YaHei" font-size="30" fill="#18334D" font-weight="400">中断信号产生与传递（工作完成且未屏蔽）</text>
+<text x="1330" y="349" font-family="Microsoft YaHei" font-size="30" fill="#18334D" font-weight="400">优先排队（软件排队与硬件排队）</text>
+<text x="1330" y="398" font-family="Microsoft YaHei" font-size="30" fill="#18334D" font-weight="400">向量中断（中断号、向量地址、中断向量）</text>
+<text x="1330" y="447" font-family="Microsoft YaHei" font-size="30" fill="#18334D" font-weight="400">中断响应（INTA、获取中断号）</text>
+<text x="1330" y="496" font-family="Microsoft YaHei" font-size="30" fill="#18334D" font-weight="400">中断处理</text>
+<polyline points="350,505 350,570 290,570 290,700" fill="none" stroke="#268779" stroke-width="3" stroke-dasharray="11 9"/>
+<polyline points="1825,555 2310,555 2310,785 1825,785 1825,825" fill="none" stroke="#268779" stroke-width="3" stroke-dasharray="11 9"/>
+<polyline points="75,620 1270,620 1270,1040 75,1040 75,620" fill="none" stroke="#A4AD64" stroke-width="3" stroke-dasharray="11 9"/>
+<text x="98" y="1087" font-family="Microsoft YaHei" font-size="27" fill="#677889" font-weight="400">原图虚线圈定的主机部分</text>
+<rect x="120" y="650" width="540" height="320" fill="#FFFFFF" stroke="#24668D" stroke-width="3"/>
+<text x="140" y="687" font-family="Microsoft YaHei" font-size="27" fill="#677889" font-weight="700">CPU</text>
+<rect x="150" y="715" width="345" height="95" fill="#EFF8FA" stroke="#24668D" stroke-width="3"/>
+<text x="265.5" y="776.5" font-family="Microsoft YaHei" font-size="38" fill="#18334D" font-weight="700">控制器</text>
+<rect x="150" y="840" width="345" height="95" fill="#EFF8FA" stroke="#24668D" stroke-width="3"/>
+<text x="265.5" y="901.5" font-family="Microsoft YaHei" font-size="38" fill="#18334D" font-weight="700">运算器</text>
+<rect x="535" y="715" width="95" height="220" fill="#EFF8FA" stroke="#24668D" stroke-width="3"/>
+<text x="568" y="762" font-family="Microsoft YaHei" font-size="28" fill="#18334D" font-weight="700">C</text>
+<text x="568" y="796" font-family="Microsoft YaHei" font-size="28" fill="#18334D" font-weight="700">a</text>
+<text x="568" y="830" font-family="Microsoft YaHei" font-size="28" fill="#18334D" font-weight="700">c</text>
+<text x="568" y="864" font-family="Microsoft YaHei" font-size="28" fill="#18334D" font-weight="700">h</text>
+<text x="568" y="898" font-family="Microsoft YaHei" font-size="28" fill="#18334D" font-weight="700">e</text>
+<polyline points="660,690 2250,690" fill="none" stroke="#24668D" stroke-width="7"/>
+<polygon points="2250,690 2235.5928463623572,696.9594485457797 2235.5928463623572,683.0405514542203" fill="#24668D"/>
+<polygon points="660,690 674.4071536376429,683.0405514542203 674.4071536376429,696.9594485457797" fill="#24668D"/>
+<text x="1470" y="666" font-family="Microsoft YaHei" font-size="32" fill="#24668D" font-weight="700">总线</text>
+<rect x="840" y="850" width="340" height="120" fill="#EFF8FA" stroke="#24668D" stroke-width="3"/>
+<text x="953.0" y="924.0" font-family="Microsoft YaHei" font-size="38" fill="#18334D" font-weight="700">存储器</text>
+<polyline points="1010,690 1010,850" fill="none" stroke="#24668D" stroke-width="4"/>
+<polygon points="1010,850 1003.0405514542203,835.5928463623571 1016.9594485457797,835.5928463623571" fill="#24668D"/>
+<polygon points="1010,690 1016.9594485457797,704.4071536376429 1003.0405514542203,704.4071536376429" fill="#24668D"/>
+<polyline points="630,910 840,910" fill="none" stroke="#24668D" stroke-width="4"/>
+<polygon points="840,910 825.5928463623571,916.9594485457797 825.5928463623571,903.0405514542203" fill="#24668D"/>
+<polygon points="630,910 644.4071536376429,903.0405514542203 644.4071536376429,916.9594485457797" fill="#24668D"/>
+<rect x="1400" y="820" width="850" height="130" fill="#EFF8FA" stroke="#24668D" stroke-width="3"/>
+<text x="1425" y="856" font-family="Microsoft YaHei" font-size="29" fill="#AD581C" font-weight="700">接口</text>
+<text x="1502.0" y="917" font-family="Microsoft YaHei" font-size="38" fill="#18334D" font-weight="700">查询</text>
+<text x="1787.0" y="917" font-family="Microsoft YaHei" font-size="38" fill="#18334D" font-weight="700">中断</text>
+<text x="2061.0" y="917" font-family="Microsoft YaHei" font-size="38" fill="#18334D" font-weight="700">DMA</text>
+<polyline points="1825,690 1825,820" fill="none" stroke="#24668D" stroke-width="4"/>
+<polygon points="1825,820 1818.0405514542203,805.5928463623571 1831.9594485457797,805.5928463623571" fill="#24668D"/>
+<polygon points="1825,690 1831.9594485457797,704.4071536376429 1818.0405514542203,704.4071536376429" fill="#24668D"/>
+<ellipse cx="1825" cy="902" rx="75" ry="31" fill="none" stroke="#AD581C" stroke-width="3"/>
+<polyline points="1540,950 1540,1020" fill="none" stroke="#24668D" stroke-width="4"/>
+<polygon points="1540,1020 1533.0405514542203,1005.5928463623571 1546.9594485457797,1005.5928463623571" fill="#24668D"/>
+<polygon points="1540,950 1546.9594485457797,964.4071536376429 1533.0405514542203,964.4071536376429" fill="#24668D"/>
+<rect x="1428" y="1020" width="224" height="90" fill="#EFF8FA" stroke="#24668D" stroke-width="3"/>
+<text x="1495.5" y="1077.0" font-family="Microsoft YaHei" font-size="34" fill="#18334D" font-weight="700">外设1</text>
+<polyline points="1825,950 1825,1020" fill="none" stroke="#24668D" stroke-width="4"/>
+<polygon points="1825,1020 1818.0405514542203,1005.5928463623571 1831.9594485457797,1005.5928463623571" fill="#24668D"/>
+<polygon points="1825,950 1831.9594485457797,964.4071536376429 1818.0405514542203,964.4071536376429" fill="#24668D"/>
+<rect x="1713" y="1020" width="224" height="90" fill="#EFF8FA" stroke="#24668D" stroke-width="3"/>
+<text x="1780.5" y="1077.0" font-family="Microsoft YaHei" font-size="34" fill="#18334D" font-weight="700">外设2</text>
+<polyline points="2110,950 2110,1020" fill="none" stroke="#24668D" stroke-width="4"/>
+<polygon points="2110,1020 2103.0405514542203,1005.5928463623571 2116.9594485457797,1005.5928463623571" fill="#24668D"/>
+<polygon points="2110,950 2116.9594485457797,964.4071536376429 2103.0405514542203,964.4071536376429" fill="#24668D"/>
+<rect x="1998" y="1020" width="224" height="90" fill="#EFF8FA" stroke="#24668D" stroke-width="3"/>
+<text x="2065.0" y="1077.0" font-family="Microsoft YaHei" font-size="34" fill="#18334D" font-weight="700">外设n</text>
+<text x="100" y="1228" font-family="Microsoft YaHei" font-size="38" fill="#24668D" font-weight="700">运算器相关内容</text>
+<polyline points="100,1248 780,1248" fill="none" stroke="#C6DCE7" stroke-width="2"/>
+<text x="100" y="1300" font-family="Microsoft YaHei" font-size="30" fill="#18334D" font-weight="400">机器码的表示和互相转换</text>
+<text x="100" y="1349" font-family="Microsoft YaHei" font-size="30" fill="#18334D" font-weight="400">进制之间转化</text>
+<text x="100" y="1398" font-family="Microsoft YaHei" font-size="30" fill="#18334D" font-weight="400">机器码的四则运算转换成加法的原理</text>
+<text x="100" y="1447" font-family="Microsoft YaHei" font-size="30" fill="#18334D" font-weight="400">（加、减、乘、除）</text>
+<text x="100" y="1496" font-family="Microsoft YaHei" font-size="30" fill="#18334D" font-weight="400">浮点数表示；IEEE754</text>
+<text x="100" y="1545" font-family="Microsoft YaHei" font-size="30" fill="#18334D" font-weight="400">运算器的工作原理</text>
+<text x="870" y="1228" font-family="Microsoft YaHei" font-size="38" fill="#24668D" font-weight="700">存储器相关内容</text>
+<polyline points="870,1248 1550,1248" fill="none" stroke="#C6DCE7" stroke-width="2"/>
+<text x="870" y="1300" font-family="Microsoft YaHei" font-size="30" fill="#18334D" font-weight="400">存储信息原理</text>
+<text x="870" y="1349" font-family="Microsoft YaHei" font-size="30" fill="#18334D" font-weight="400">存储器组织</text>
+<text x="870" y="1398" font-family="Microsoft YaHei" font-size="30" fill="#18334D" font-weight="400">存储器刷新</text>
+<text x="870" y="1495" font-family="Microsoft YaHei" font-size="30" fill="#AD581C" font-weight="700">芯片选用、地址分配、片选逻辑</text>
+<text x="1660" y="1228" font-family="Microsoft YaHei" font-size="38" fill="#24668D" font-weight="700">外设相关内容</text>
+<polyline points="1660,1248 2340,1248" fill="none" stroke="#C6DCE7" stroke-width="2"/>
+<text x="1660" y="1300" font-family="Microsoft YaHei" font-size="30" fill="#18334D" font-weight="400">键盘：识别按键位置是关键</text>
+<text x="1660" y="1349" font-family="Microsoft YaHei" font-size="30" fill="#18334D" font-weight="400">（软件扫描与硬件扫描）</text>
+<text x="1660" y="1398" font-family="Microsoft YaHei" font-size="30" fill="#18334D" font-weight="400">显示器CRT</text>
+<polyline points="320,970 320,1155" fill="none" stroke="#268779" stroke-width="3" stroke-dasharray="11 9"/>
+<polyline points="580,970 580,1120 1000,1120 1000,1155" fill="none" stroke="#268779" stroke-width="3" stroke-dasharray="11 9"/>
+<polyline points="1010,970 1010,1155" fill="none" stroke="#268779" stroke-width="3" stroke-dasharray="11 9"/>
+<polyline points="1540,1110 1540,1145 1810,1145 1810,1155" fill="none" stroke="#268779" stroke-width="3" stroke-dasharray="11 9"/>
+<polyline points="80,1660 2320,1660" fill="none" stroke="#D7E1E8" stroke-width="2"/>
+<text x="100" y="1718" font-family="Microsoft YaHei" font-size="28" fill="#677889" font-weight="400">图例：蓝色实线与双向箭头＝硬件连接；绿色虚线＝部件与学习内容的对应关系。</text>
+<text x="100" y="1761" font-family="Microsoft YaHei" font-size="27" fill="#677889" font-weight="400">注：查询、中断、DMA 按原图排列，表示课程讨论的三种 I/O 控制方式。</text>
+</svg>

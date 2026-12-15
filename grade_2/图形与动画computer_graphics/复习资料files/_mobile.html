@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>考前手机版</title>
+<style>
+@page { size: A5; margin: 7mm 6mm; }
+* { box-sizing: border-box; }
+body { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 11.5pt; line-height: 1.55; color: #111; margin: 0; }
+h1 { font-size: 15pt; margin: 0 0 2mm; letter-spacing: .5px; }
+h2 { font-size: 12.5pt; margin: 5mm 0 1.5mm; padding-left: 2.5mm; border-left: 3px solid #111; }
+h3 { font-size: 11.5pt; margin: 3.5mm 0 1mm; }
+p, ul, ol { margin: 1mm 0; }
+ul, ol { padding-left: 5mm; }
+li { margin: .8mm 0; }
+table { border-collapse: collapse; width: 100%; font-size: 10.5pt; margin: 1.5mm 0; }
+th, td { border: .6pt solid #999; padding: 1mm 1.6mm; text-align: center; }
+th { background: #eee; font-weight: 600; }
+pre { font-family: Consolas, "Courier New", monospace; font-size: 10pt; line-height: 1.45; background: #f5f5f5; border: .5pt solid #ccc; padding: 2mm 2.5mm; margin: 1.5mm 0; white-space: pre-wrap; }
+b, strong { font-weight: 700; }
+.tag { background: #111; color: #fff; font-size: 9pt; padding: .3mm 1.6mm; border-radius: 1mm; margin-right: 1.5mm; }
+.hr { height: .6pt; background: #bbb; margin: 3mm 0; }
+.small { font-size: 9.5pt; color: #444; }
+.note { border-left: 2.5pt solid #666; padding-left: 2.5mm; font-size: 10pt; color: #333; margin: 1.5mm 0; }
+</style>
+</head>
+<body>
+
+<h1>图形与动画 I · 考前手机版</h1>
+<p class="small">12-09 上午 10:20 考试｜只含最高频的三块计算 + 4 张期中同款简答</p>
+
+<div class="hr"></div>
+
+<h2>一、Bresenham（原题：2026 期末 Q20 / 期中计算 1）</h2>
+<pre>候选点：E=(x+1, y)      NE=(x+1, y+1)
+
+p₀ = 2Δy − Δx
+p &lt; 0  → 选 E ， p = p + 2Δy
+p ≥ 0  → 选 NE， p = p + 2Δy − 2Δx
+x 每步必 +1；y 只在选 NE 时 +1</pre>
+<p><b>三个小问的写法</b>：① 算 p₀（5 分）② 写两行递推（5 分）③ 列表给像素（10 分）</p>
+<p><b>例题</b> (2,3)→(10,7)：Δx=8，Δy=4 → p₀ = 2×4−8 = <b>0</b>，加 8、减 8。</p>
+<table>
+<tr><th>k</th><th>像素</th><th>pₖ</th><th>下一步</th></tr>
+<tr><td>0</td><td>(2,3)</td><td>0</td><td>NE</td></tr>
+<tr><td>1</td><td>(3,4)</td><td>−8</td><td>E</td></tr>
+<tr><td>2</td><td>(4,4)</td><td>0</td><td>NE</td></tr>
+<tr><td>3</td><td>(5,5)</td><td>−8</td><td>E</td></tr>
+<tr><td>4</td><td>(6,5)</td><td>0</td><td>NE</td></tr>
+<tr><td>5</td><td>(7,6)</td><td>−8</td><td>E</td></tr>
+<tr><td>6</td><td>(8,6)</td><td>0</td><td>NE</td></tr>
+<tr><td>7</td><td>(9,7)</td><td>−8</td><td>E</td></tr>
+<tr><td>8</td><td>(10,7)</td><td>0</td><td>结束</td></tr>
+</table>
+<p class="note">表必须三列（像素 / p 值 / 下一步），只写像素会丢一半分。<br>
+<b>同端点 DDA</b>：steps = max(8,4) = 8，δx=1，δy=0.5，取 <b>floor(y+0.5)</b>，不是截断，结果同上表。</p>
+
+<h2>二、三维复合变换（Q31 / 期中计算 2）</h2>
+<p><b>铁律：先做的变换写最右边。</b>P=(2,1,1,1)ᵀ：绕 z 转 90° → 沿 x 移 2 → 沿 y 缩放 3。</p>
+<p><b>① 绕 z 轴转 90°</b></p>
+<pre>[ 0 −1  0  0 ]
+[ 1  0  0  0 ]
+[ 0  0  1  0 ]
+[ 0  0  0  1 ]</pre>
+<p><b>② 沿 x 平移 2</b></p>
+<pre>[ 1  0  0  2 ]
+[ 0  1  0  0 ]
+[ 0  0  1  0 ]
+[ 0  0  0  1 ]</pre>
+<p><b>③ 沿 y 缩放 3 倍</b></p>
+<pre>[ 1  0  0  0 ]
+[ 0  3  0  0 ]
+[ 0  0  1  0 ]
+[ 0  0  0  1 ]</pre>
+<p><b>④ 复合矩阵（先做的在最右）</b></p>
+<pre>M = S_y(3) · T_x(2) · Rz(90°)
+  = [ 0 −1  0  2 ]
+    [ 3  0  0  0 ]
+    [ 0  0  1  0 ]
+    [ 0  0  0  1 ]</pre>
+<p><b>⑤ 结果</b>：P′ = M·P = <b>(1, 6, 1, 1)ᵀ</b></p>
+<p><b>逐步验算（写上去也算分）</b>：(2,1,1) —Rz90→ (−1,2,1) —Tx2→ (1,2,1) —Sy3→ (1,6,1)</p>
+
+<h2>三、带宽与容量（Q4、Q3）</h2>
+<pre>帧缓存容量 = W × H × b / 8 字节 → 再除 2²⁰ 得 MiB
+带宽       = W × H × 刷新率 × b / 10⁹  → Gbps</pre>
+<ul>
+<li><b>MiB 除 2²⁰</b>（1048576），<b>MB 除 10⁶</b>——混了这个数就全错。</li>
+<li>b = 每像素位数 = 通道数 × 每通道位数。RGB 各 8 位 → b=24。</li>
+</ul>
+
+<div class="hr"></div>
+
+<h2>四、4 张期中同款简答（各 15 秒扫一遍）</h2>
+
+<h3><span class="tag">★④</span>齐次坐标</h3>
+<p>用 n+1 维表示 n 维点，<b>把平移也写成矩阵乘法</b>。<br>
+① 旋转、缩放、平移、投影统一成矩阵乘，可<b>预先合成</b>多次变换；<br>
+② 点写 (x,y,z,<b>1</b>)、方向写 (dx,dy,dz,<b>0</b>) → 平移改变点、不改变方向；<br>
+③ 透视除法 (x/w, y/w, z/w) 实现近大远小，在齐次裁剪之后做。</p>
+
+<h3><span class="tag">★⑥</span>固定功能 / 可编程 / 统一着色器</h3>
+<p><b>固定功能</b>：变换、光照由硬件预定流程完成，程序只设状态参数。<br>
+<b>可编程</b>：可自写顶点/片元着色器，裁剪、视口、光栅化仍归硬件。<br>
+<b>统一着色器</b>：各阶段<b>共用同一组可编程单元</b>，GPU 按负载动态调度。<br>
+<b>两个优势</b>：① 按负载调配资源、减少阶段闲置；② 可自写着色器、更灵活。</p>
+
+<h3><span class="tag">★⑩</span>三种缓存 + 双缓冲</h3>
+<p><b>颜色缓存</b>存像素颜色；<b>深度缓存</b>存各采样点深度（判遮挡）；<b>模板缓存</b>存整数标记（控制可绘区域）。<br>
+<b>撕裂原因</b>：显示器<b>逐行扫描</b>，扫到一半内容切成另一帧，上下来自不同帧。<br>
+<b>双缓冲</b>：前缓冲（显示）与后缓冲（绘制）分开，在<b>垂直同步</b>时刻交换。</p>
+
+<h3><span class="tag">★⑫</span>顶点着色器 → 片元着色器 数据流</h3>
+<p>CPU 把顶点属性放入缓冲 → 顶点着色器输出<b>裁剪坐标与待插值属性</b>（gl_Position、out）→ 光栅化插值 → 片元着色器算颜色写入附件（fragColor）。<br>
+<b>顺序</b>：顶点着色器<b>逐顶点</b>先跑，光栅化后片元着色器<b>逐片元</b>再跑，out/in <b>同名同类型</b>配对。<br>
+<b>两个关键变量</b>：<b>gl_Position</b> 是内置的裁剪坐标，必须写；<b>fragColor</b> 是自己声明的输出，必须写入有效颜色。</p>
+
+<div class="hr"></div>
+
+<h2>五、进考场前 5 条</h2>
+<ol>
+<li><b>先做实验题</b>（模板题，分多），再回头做计算。</li>
+<li>矩阵题<b>写出分解顺序</b>，Bresenham <b>画出表</b>——步骤分比结果值钱。</li>
+<li>不会就写公式和定义，<b>别留空</b>。</li>
+<li>看清题干约定：列/行向量、CS 编码位序、<b>−w ≤ z ≤ w</b>。</li>
+<li>单位：<b>MiB 除 2²⁰，Gbps 除 10⁹</b>；方向向量第 4 位是 <b>0</b>。</li>
+</ol>
+
+</body>
+</html>
