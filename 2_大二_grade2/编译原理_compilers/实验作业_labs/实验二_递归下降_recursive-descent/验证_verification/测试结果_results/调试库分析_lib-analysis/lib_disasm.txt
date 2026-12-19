@@ -1,0 +1,23 @@
+In archive librdlab2.a:
+
+common.c.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+librdlab2.c.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000001920 <set_cur_tok_index>:
+    1920:	f3 0f 1e fa          	endbr64 
+    1924:	89 3d 00 00 00 00    	mov    DWORD PTR [rip+0x0],edi        # 192a <set_cur_tok_index+0xa>
+    192a:	48 63 ff             	movsxd rdi,edi
+    192d:	48 8d 05 00 00 00 00 	lea    rax,[rip+0x0]        # 1934 <set_cur_tok_index+0x14>
+    1934:	48 c1 e7 04          	shl    rdi,0x4
+    1938:	66 0f 6f 04 38       	movdqa xmm0,XMMWORD PTR [rax+rdi*1]
+    193d:	0f 11 05 00 00 00 00 	movups XMMWORD PTR [rip+0x0],xmm0        # 1944 <set_cur_tok_index+0x24>
+    1944:	c3                   	ret    
+
+Disassembly of section .text.startup:

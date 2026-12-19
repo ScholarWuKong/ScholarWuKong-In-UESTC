@@ -1,0 +1,6 @@
+5
+print a
+a = 7
+b = a + 1
+a = 9
+print b

@@ -1,0 +1,7 @@
+6
+a = x + y
+b = a * 2
+a = 5
+c = a + 1
+print b
+print c

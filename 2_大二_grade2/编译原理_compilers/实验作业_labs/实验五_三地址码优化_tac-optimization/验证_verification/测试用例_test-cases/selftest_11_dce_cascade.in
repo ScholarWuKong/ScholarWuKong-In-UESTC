@@ -1,0 +1,5 @@
+4
+a = x + y
+b = a * 2
+c = b - 3
+print z

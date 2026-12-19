@@ -1,0 +1,17 @@
+== WSL Makefile 构建与公开样例复验 ==
+2026-12-19 20:46:40 +0800
+--- gcc ---
+gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+--- make ---
+GNU Make 4.3
+--- build: make -C 提交_submission OUT=/mnt/d/ScholarWuKong/.compilers-work/lab5-tac/tac_optimizer_wsl ---
+make: Entering directory '/mnt/d/ScholarWuKong/ScholarWuKong-In-UESTC/2_大二_grade2/编译原理_compilers/实验作业_labs/实验五_三地址码优化_tac-optimization/提交_submission'
+cc -O2 -std=c11 -Wall -Wextra -Wpedantic -o /mnt/d/ScholarWuKong/.compilers-work/lab5-tac/tac_optimizer_wsl tac_optimizer.c
+make: Leaving directory '/mnt/d/ScholarWuKong/ScholarWuKong-In-UESTC/2_大二_grade2/编译原理_compilers/实验作业_labs/实验五_三地址码优化_tac-optimization/提交_submission'
+--- run public samples under WSL ---
+PASS opt.2
+PASS opt.8
+PASS opt.12
+PASS opt.18
+public passed: 4/4
+note: 构建产物仅位于课程外的 /mnt/d/ScholarWuKong/.compilers-work/lab5-tac/tac_optimizer_wsl，提交目录无二进制

@@ -1,0 +1,19 @@
+{
+  "a": "最终实现_final",
+  "b": "内存检查_final-asan",
+  "a_status_counts": {
+    "OK": 100
+  },
+  "b_status_counts": {
+    "OK": 100
+  },
+  "both_ok": 100,
+  "both_ok_identical": 100,
+  "both_ok_changed": 0,
+  "fixed": [],
+  "regressions": [],
+  "still_bad": [],
+  "changed_details": {},
+  "not_implemented_a": 0,
+  "not_implemented_b": 0
+}

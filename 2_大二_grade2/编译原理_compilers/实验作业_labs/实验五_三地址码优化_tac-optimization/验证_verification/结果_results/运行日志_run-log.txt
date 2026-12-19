@@ -1,0 +1,48 @@
+实验五 三地址码优化 验证运行日志
+开始时间: 2026-12-19T22:39:16+08:00
+编译器: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+构建命令: /usr/bin/gcc -O2 -std=c11 -Wall -Wextra -Wpedantic -Werror -o /mnt/d/ScholarWuKong/.compilers-work/lab5-tac/tac_optimizer /mnt/d/ScholarWuKong/ScholarWuKong-In-UESTC/2_大二_grade2/编译原理_compilers/实验作业_labs/实验五_三地址码优化_tac-optimization/提交_submission/tac_optimizer.c
+构建返回码: 0
+
+public opt.2   PASS rounds=2 (1) output='print x\n'
+public opt.8   PASS rounds=2 (1) output='print 2\n'
+public opt.12  PASS rounds=4 (3) output='print 7\n'
+public opt.18  PASS rounds=2 (1) output='print 1\n'
+selftest 01_const_basic                   PASS rounds=3 (2)
+selftest 02_const_kill_and_copy           PASS rounds=3 (2)
+selftest 03_const_use_before_def          PASS rounds=3 (2)
+selftest 04_const_signed_copy             PASS rounds=3 (2)
+selftest 05_copy_chain                    PASS rounds=2 (1)
+selftest 06_copy_src_redefined            PASS rounds=3 (2)
+selftest 07_copy_target_redefined         PASS rounds=2 (1)
+selftest 08_copy_revive_after_dce         PASS rounds=3 (2)
+selftest 09_const_copy_mix                PASS rounds=4 (3)
+selftest 10_dce_overwrite                 PASS rounds=3 (2)
+selftest 11_dce_cascade                   PASS rounds=2 (1)
+selftest 12_algebra_zero_kills_dep        PASS rounds=4 (3)
+selftest 13_algebra_rules_and_nonrules    PASS rounds=3 (2)
+selftest 14_algebra_self_identity         PASS rounds=2 (1)
+selftest 15_self_assign_dead              PASS rounds=2 (1)
+selftest 16_self_assign_live_mixed        PASS rounds=2 (1)
+selftest 17_all_dead_keep_print_const     PASS rounds=2 (1)
+selftest 18_prints_literals_identifiers   PASS rounds=1 (0)
+selftest 19_constant_format_canonicalize  PASS rounds=2 (1)
+selftest 20_int_bounds                    PASS rounds=3 (2)
+selftest 21_div_negative_trunc            PASS rounds=3 (2)
+selftest 22_zero_fold_vs_algebra          PASS rounds=3 (2)
+selftest 23_multiround_chain              PASS rounds=5 (4)
+selftest 24_copy_survives_root_kill       PASS rounds=2 (1)
+selftest 25_print_before_redef            PASS rounds=2 (1)
+selftest 26_copy_then_overwrite_print     PASS rounds=2 (1)
+selftest 27_copy_through_binary_root      PASS rounds=2 (1)
+selftest 28_dce_self_use                  PASS rounds=2 (1)
+selftest 29_overwrite_after_use           PASS rounds=2 (1)
+selftest 30_dce_only_uses_in_dead         PASS rounds=2 (1)
+selftest 31_empty_program                 PASS rounds=1 (0)
+selftest 32_compact_whitespace            PASS rounds=3 (2)
+selftest 33_crlf_line_endings             PASS rounds=3 (2)
+
+random total=1000 match=1000 idempotent=1000 semantic=1000 structure=1000
+stress const_add_chain_3000   rounds=3000 effective=2999 elapsed_ms=67.75 idem=True expected=True model=None
+stress copy_chain_3000        rounds=2 effective=1 elapsed_ms=4.82 idem=True expected=True model=None
+stress random_mixed_3000      rounds=4 effective=3 elapsed_ms=4.75 idem=True expected=None model=True

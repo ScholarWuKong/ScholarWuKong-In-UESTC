@@ -1,0 +1,2 @@
+error: lexical error: unexpected character '@' (0x40) at line 2
+error: syntax error, unexpected Y_ERROR, expecting Y_SEMICOLON at line 2

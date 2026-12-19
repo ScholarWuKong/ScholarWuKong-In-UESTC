@@ -1,0 +1,14 @@
+int add(int a, int b) {
+    return a + b;
+}
+void print_pair(int x, int y) {
+    putint(x);
+    putch(32);
+    putint(y);
+    return;
+}
+int main() {
+    int s = add(1, add(2, 3));
+    print_pair(s, 10);
+    return add(add(1, 2), 4);
+}

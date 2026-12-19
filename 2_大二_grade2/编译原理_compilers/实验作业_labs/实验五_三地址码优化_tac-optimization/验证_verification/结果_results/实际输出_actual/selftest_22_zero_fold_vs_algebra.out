@@ -1,0 +1,6 @@
+u = 0 / y
+w = 0 - y
+print 0
+print u
+print -5
+print w

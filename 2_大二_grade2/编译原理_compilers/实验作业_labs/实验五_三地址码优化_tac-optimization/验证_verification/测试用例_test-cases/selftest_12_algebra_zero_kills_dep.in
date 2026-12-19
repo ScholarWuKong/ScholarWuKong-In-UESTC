@@ -1,0 +1,7 @@
+6
+a = x + y
+b = a * 0
+c = b + 7
+d = 0 * a
+print c
+print d

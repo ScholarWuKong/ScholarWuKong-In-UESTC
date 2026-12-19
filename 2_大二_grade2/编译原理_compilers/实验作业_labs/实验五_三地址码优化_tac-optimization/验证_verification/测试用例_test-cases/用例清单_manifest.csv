@@ -1,0 +1,34 @@
+﻿id,类别_category,说明_title,输入条数_n,输入文件,期望输出文件
+01_const_basic,常量传播,常量传播与常量折叠、死代码删除的基本联动,3,selftest_01_const_basic.in,selftest_01_const_basic.out
+02_const_kill_and_copy,常量失效/拷贝,源变量重赋值使常量失效；重赋值后形成的新拷贝仍可传播,6,selftest_02_const_kill_and_copy.in,selftest_02_const_kill_and_copy.out
+03_const_use_before_def,前向/后向,使用在定义之前不得后向传播；死定义随后被删除,5,selftest_03_const_use_before_def.in,selftest_03_const_use_before_def.out
+04_const_signed_copy,带符号常量,负数常量、正负号相邻写法、常量经拷贝传播,5,selftest_04_const_signed_copy.in,selftest_04_const_signed_copy.out
+05_copy_chain,链式拷贝,多级链式拷贝一次性解析到根变量,5,selftest_05_copy_chain.in,selftest_05_copy_chain.out
+06_copy_src_redefined,拷贝失效/覆盖定义,拷贝源被重赋值后失效，但旧值经另一变量仍活；死赋值删除后二次传播,6,selftest_06_copy_src_redefined.in,selftest_06_copy_src_redefined.out
+07_copy_target_redefined,拷贝目标重定义,拷贝目标 a 被重赋值后旧拷贝失效，print 分别取不同源,4,selftest_07_copy_target_redefined.in,selftest_07_copy_target_redefined.out
+08_copy_revive_after_dce,迭代/DCE 后再生,重赋值 b=c+1 被 DCE 删除后，拷贝 a=b、c=b 重新生效，需多轮迭代,5,selftest_08_copy_revive_after_dce.in,selftest_08_copy_revive_after_dce.out
+09_const_copy_mix,常量+拷贝+链式,常量经拷贝赋值传播、折叠、代数化简的跨轮联动,7,selftest_09_const_copy_mix.in,selftest_09_const_copy_mix.out
+10_dce_overwrite,覆盖赋值/死代码,a 的旧定义被覆盖；新定义折叠后删除；仅保留真正需要的定义,6,selftest_10_dce_overwrite.in,selftest_10_dce_overwrite.out
+11_dce_cascade,死代码级联,仅被死指令使用的定义也应级联删除；print 保留,4,selftest_11_dce_cascade.in,selftest_11_dce_cascade.out
+12_algebra_zero_kills_dep,代数化简/乘零,a*0 与 0*a 化为 0，从而消除对 a 的依赖并让 a=x+y 变成死代码,6,selftest_12_algebra_zero_kills_dep.in,selftest_12_algebra_zero_kills_dep.out
+13_algebra_rules_and_nonrules,代数化简全规则,全部加法/减法/乘法/除法规则；0-y 与 0/y 必须保留,20,selftest_13_algebra_rules_and_nonrules.in,selftest_13_algebra_rules_and_nonrules.out
+14_algebra_self_identity,x=x 边界,x+0、x*1 化成 x=x 后，若 x 仍活跃则题目未授权删除，应保留,4,selftest_14_algebra_self_identity.in,selftest_14_algebra_self_identity.out
+15_self_assign_dead,x=x 边界,x=x 本身不主动删除；但 x 不再被使用时按死代码删除,3,selftest_15_self_assign_dead.in,selftest_15_self_assign_dead.out
+16_self_assign_live_mixed,x=x 边界,a+0 化成 a=a；a 仍被 print 使用，故自赋值保留（保守策略）,3,selftest_16_self_assign_live_mixed.in,selftest_16_self_assign_live_mixed.out
+17_all_dead_keep_print_const,print 保留/全死代码,所有赋值均死，但 print 常量必须保留,5,selftest_17_all_dead_keep_print_const.in,selftest_17_all_dead_keep_print_const.out
+18_prints_literals_identifiers,输出格式/字面量,仅 print：0、普通变量、INT_MIN/INT_MAX、下划线开头变量均原样保留,5,selftest_18_prints_literals_identifiers.in,selftest_18_prints_literals_identifiers.out
+19_constant_format_canonicalize,常量规范化,带 + 号与 -0 的十进制字面量按数值规范化输出（+5→5，-0→0）,4,selftest_19_constant_format_canonicalize.in,selftest_19_constant_format_canonicalize.out
+20_int_bounds,32 位边界,INT_MIN、INT_MAX 附近常量折叠与除法、乘法边界,7,selftest_20_int_bounds.in,selftest_20_int_bounds.out
+21_div_negative_trunc,负数除法,有符号除法向零截断：-7/2=-3，7/-2=-3，-7/-2=3，1/-2=0，-1/2=0,10,selftest_21_div_negative_trunc.in,selftest_21_div_negative_trunc.out
+22_zero_fold_vs_algebra,0-y/0/y 边界,两边常量时 0/5、0-5 正常折叠；一边为变量时 0/y、0-y 不化简,8,selftest_22_zero_fold_vs_algebra.in,selftest_22_zero_fold_vs_algebra.out
+23_multiround_chain,多轮迭代,常量折叠→代数→DCE→再传播，共 5 个有效轮次收敛,10,selftest_23_multiround_chain.in,selftest_23_multiround_chain.out
+24_copy_survives_root_kill,拷贝失效/压平根,"a=b,c=a 后重定义 a：c 的根 b 仍稳定；e=a+c 应化成 d+b",5,selftest_24_copy_survives_root_kill.in,selftest_24_copy_survives_root_kill.out
+25_print_before_redef,print 位置/覆盖,先 print 旧 a，随后 a=1、a=2；旧定义均为死代码，首条 print 保留,4,selftest_25_print_before_redef.in,selftest_25_print_before_redef.out
+26_copy_then_overwrite_print,拷贝/重赋值,同一变量两次拷贝后重赋值，两次 print 分别传播到不同源,4,selftest_26_copy_then_overwrite_print.in,selftest_26_copy_then_overwrite_print.out
+27_copy_through_binary_root,拷贝+二元表达式,c=a*2、d=c 后 a 被重赋值；e=d+1 经 c 传播到 b；DCE 删除旧拷贝,6,selftest_27_copy_through_binary_root.in,selftest_27_copy_through_binary_root.out
+28_dce_self_use,自引用死代码,a=a+b 结果未被使用，删除时不把 a、b 计入活跃集，故 b 的依赖仍可简化,4,selftest_28_dce_self_use.in,selftest_28_dce_self_use.out
+29_overwrite_after_use,覆盖/活跃区间,print a 之后重定义 a=y；旧 a=x 仅服务第一次 print，两轮后化为 print x ...,6,selftest_29_overwrite_after_use.in,selftest_29_overwrite_after_use.out
+30_dce_only_uses_in_dead,死指令中的使用,仅出现在死指令中的使用不能使定义存活；整条依赖链删除,4,selftest_30_dce_only_uses_in_dead.in,selftest_30_dce_only_uses_in_dead.out
+31_empty_program,边界/空程序,n=0 时应输出空文件（0 字节）,0,selftest_31_empty_program.in,selftest_31_empty_program.out
+32_compact_whitespace,输入健壮性/规范化,无空格、多个空格混合的合法输入也能解析，输出统一为单空格规范格式,3,selftest_32_compact_whitespace.in,selftest_32_compact_whitespace.out
+33_crlf_line_endings,输入健壮性/CRLF,CRLF 行尾输入与 LF 输入结果一致,3,selftest_33_crlf_line_endings.in,selftest_33_crlf_line_endings.out

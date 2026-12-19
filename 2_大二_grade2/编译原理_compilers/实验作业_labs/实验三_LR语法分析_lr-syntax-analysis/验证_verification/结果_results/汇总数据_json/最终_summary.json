@@ -1,0 +1,65 @@
+{
+  "label": "最终实现_final",
+  "parser": "/mnt/d/ScholarWuKong/.compilers-work/lab3-lr-work/reproduce/final_build/lrparser",
+  "data_dir": "/mnt/d/ScholarWuKong/ScholarWuKong-In-UESTC/2_大二_grade2/编译原理_compilers/实验作业_labs/实验一_词法分析_lexical-analysis/测试数据_test-data",
+  "pattern": "*.sy",
+  "timeout_s": 10.0,
+  "total_files_in_data_dir": 125,
+  "sy_files": 100,
+  "extension_breakdown": {
+    "(none)": 1,
+    ".sy": 100,
+    ".in": 24
+  },
+  "status_counts": {
+    "OK": 100
+  },
+  "ok": 100,
+  "problem_files": [],
+  "not_implemented_total": 0,
+  "not_implemented_files": [],
+  "slowest": [
+    {
+      "file": "86_long_code2.sy",
+      "elapsed_s": 0.025
+    },
+    {
+      "file": "84_long_array2.sy",
+      "elapsed_s": 0.014
+    },
+    {
+      "file": "13_sub2.sy",
+      "elapsed_s": 0.013
+    },
+    {
+      "file": "82_long_func.sy",
+      "elapsed_s": 0.013
+    },
+    {
+      "file": "85_long_code.sy",
+      "elapsed_s": 0.013
+    },
+    {
+      "file": "14_subc.sy",
+      "elapsed_s": 0.012
+    },
+    {
+      "file": "27_while_test2.sy",
+      "elapsed_s": 0.012
+    },
+    {
+      "file": "36_op_priority2.sy",
+      "elapsed_s": 0.012
+    },
+    {
+      "file": "60_sort_test6.sy",
+      "elapsed_s": 0.012
+    },
+    {
+      "file": "70_dijkstra.sy",
+      "elapsed_s": 0.012
+    }
+  ],
+  "total_elapsed_s": 2.26,
+  "generated_at": "2026-12-19 20:46:27"
+}

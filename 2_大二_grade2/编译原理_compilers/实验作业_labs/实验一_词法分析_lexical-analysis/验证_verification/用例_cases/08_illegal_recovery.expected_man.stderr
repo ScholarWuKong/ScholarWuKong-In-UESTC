@@ -1,0 +1,5 @@
+man_lex: lexical error at line 2, column 1: illegal character '@' (0x40)
+man_lex: lexical error at line 2, column 3: illegal character '$' (0x24)
+man_lex: lexical error at line 3, column 9: invalid digit 8/9 in octal constant '08' (read as decimal)
+man_lex: lexical error at line 4, column 9: hexadecimal constant '0x' has no digits
+man_lex: 4 lexical error(s) found

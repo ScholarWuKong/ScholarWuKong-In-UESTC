@@ -1,0 +1,11 @@
+// leading line comment
+/* block
+   comment with ; { } if while */
+int main() { // trailing
+    int a = 1; /* inline */ int b = 2;
+    /* comments between tokens */ a = a + /* mid */ b;
+    if (a) { // ...
+        a = a - 1;
+    } /* after block */
+    return a; // end
+}

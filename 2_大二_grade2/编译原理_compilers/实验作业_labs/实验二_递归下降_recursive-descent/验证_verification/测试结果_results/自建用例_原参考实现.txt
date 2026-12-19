@@ -1,0 +1,164 @@
+实验二 递归下降语法分析 —— 自建 harness 测试结果
+==============================================================================
+[FAIL] 01_main_return3              题面示例 int main(){return 3;}
+       source: 'int main(){return 3;}'
+       exit=1 stderr=parse error: syntax error recorded by harness (token index 5, token 269)
+[FAIL] 02_main_decl                 函数体内局部声明 + 赋值 + 浮点
+       source: 'int main(){ int a; float x; a = 1; x = 1.5; return a; }'
+       exit=1 stderr=parse error: syntax error recorded by harness (token index 5, token 261)
+[FAIL] 03_main_comments             整程序 + 行注释/块注释/空白
+       source: 'int main(){ /* block comment */ return 3; // line comment\n}'
+       exit=1 stderr=parse error: syntax error recorded by harness (token index 5, token 269)
+[PASS] 04_if_else                   if/else 二分支
+       AST: (IF (BIN < (REF a) (REF b)) (BIN = (REF c) (INT 1)) (BIN = (REF c) (INT 2)))
+[PASS] 05_if_no_else                无 else 的 if（参考调试库用例）
+       AST: (IF (BIN < (BIN + (REF a) (REF b)) (REF c)) (BIN = (REF d) (BIN + (REF e) (INT 100))))
+[PASS] 06_if_dangling_else          悬挂 else 就近匹配（参考调试库用例）
+       AST: (IF (BIN < (BIN + (REF a) (REF b)) (INT 100)) (IF (BIN > (BIN - (REF a) (REF b)) (INT 10)) (BIN = (REF d) (BIN + (REF e) (INT 100))) (BIN = (REF d) (BIN - (REF e) (INT 100)))))
+[PASS] 07_if_else_if                else if 链
+       AST: (IF (REF a) (BIN = (REF x) (INT 1)) (IF (REF b) (BIN = (REF x) (INT 2)) (BIN = (REF x) (INT 3))))
+[PASS] 08_while_assign              while + 赋值语句（参考调试库用例）
+       AST: (WHILE (BIN < (BIN + (REF a) (REF b)) (REF c)) (BIN = (REF d) (BIN + (REF e) (INT 100))))
+[FAIL] 09_while_block               while 块体 + 嵌套 if + break/continue
+       source: 'while(i<10){ i=i+1; if(i==5) break; else continue; }'
+       exit=1 stderr=parse error: syntax error recorded by harness (token index 7, token 260, near 'i')
+[FAIL] 10_if_block_else             if/else 分支为代码块
+       source: 'if (a) { b = 1; c = 2; } else { b = 3; }'
+       exit=1 stderr=parse error: syntax error recorded by harness (token index 5, token 260, near 'b')
+[PASS] 11_if_empty_body             if/else 的空语句分支
+       AST: (IF (REF a) (NIL))
+[PASS] 12_while_empty_body          while 的空语句循环体
+       AST: (WHILE (REF a) (NIL))
+[FAIL] 13_block_nested              嵌套代码块
+       source: '{ a=1; { b=2; c=3; } }'
+       exit=1 stderr=parse error: syntax error recorded by harness (token index 1, token 260, near 'a')
+[FAIL] 14_block_break_continue      块内 break / continue
+       source: '{ break; continue; }'
+       exit=1 stderr=parse error: syntax error recorded by harness (token index 1, token 267)
+[PASS] 15_empty_stmt                空语句 ;（按参考约定返回 NULL）
+       AST: (NIL)
+[PASS] 16_return_expr               return 带表达式
+       AST: (RETURN (BIN + (REF a) (BIN * (REF b) (INT 2))))
+[PASS] 17_return_empty              return; 无返回值
+       AST: (RETURN)
+[PASS] 18_assignment_simple         简单赋值
+       AST: (BIN = (REF x) (INT 42))
+[FAIL] 19_assignment_array          一维数组下标赋值
+       source: 'a[i+1] = b[0];'
+       exit=1 stderr=parse error: trailing tokens were not consumed (token index 1, token 289)
+[FAIL] 20_array_multi_subscript     多维数组下标赋值
+       source: 'a[i][j] = 1;'
+       exit=1 stderr=parse error: trailing tokens were not consumed (token index 1, token 289)
+[FAIL] 21_array_read_expr           return 中的多维数组下标读取
+       source: 'return a[i][j+1];'
+       exit=1 stderr=parse error: trailing tokens were not consumed (token index 2, token 289)
+[FAIL] 22_unary                     一元 - 与 !
+       source: 'x = -y + !z;'
+       --- expected
+       +++ actual
+       @@ -1 +1 @@
+       -(BIN = (REF x) (BIN + (UNARY - (REF y)) (UNARY ! (REF z))))
+       +(BIN = (REF x) (BIN + (BIN - (NIL) (REF y)) (BIN ! (NIL) (REF z))))
+[FAIL] 23_unary_chain               一元运算连用（- -a、+b）
+       source: 'return - -a + +b;'
+       --- expected
+       +++ actual
+       @@ -1 +1 @@
+       -(RETURN (BIN + (UNARY - (UNARY - (REF a))) (UNARY + (REF b))))
+       +(RETURN (BIN + (BIN - (NIL) (BIN - (NIL) (REF a))) (BIN + (NIL) (REF b))))
+[PASS] 24_paren                     括号改变结合
+       AST: (BIN = (REF x) (BIN * (BIN + (REF a) (REF b)) (REF c)))
+[FAIL] 25_float_arith               浮点字面量与浮点算术
+       source: 'x = 1.5 + 2.25;'
+       --- expected
+       +++ actual
+       @@ -1 +1 @@
+       -(BIN = (REF x) (BIN + (FLOAT 1.5) (FLOAT 2.25)))
+       +(BIN = (REF x) (BIN + (NODE type=0 ivalue=0) (NODE type=0 ivalue=0)))
+[FAIL] 26_call_noargs               零实参函数调用语句
+       source: 'foo();'
+       exit=1 stderr=parse error: trailing tokens were not consumed (token index 1, token 285)
+[FAIL] 27_call_args                 三实参函数调用（表达式实参）
+       source: 'foo(a, b + 1, 3);'
+       exit=1 stderr=parse error: trailing tokens were not consumed (token index 1, token 285)
+[FAIL] 28_call_nested               嵌套函数调用作为实参
+       source: 'return foo(a, bar(b, c));'
+       exit=1 stderr=parse error: trailing tokens were not consumed (token index 2, token 285)
+[FAIL] 29_call_expr_arg             函数调用实参为算术表达式
+       source: 'putint(a + b * c);'
+       exit=1 stderr=parse error: trailing tokens were not consumed (token index 1, token 285)
+[FAIL] 30_call_empty_args_return    return 中调用零实参函数
+       source: 'return f();'
+       exit=1 stderr=parse error: trailing tokens were not consumed (token index 2, token 285)
+[FAIL] 31_assign_call               赋值右值为函数调用（回溯消歧）
+       source: 'a = f(x);'
+       exit=1 stderr=parse error: trailing tokens were not consumed (token index 3, token 285)
+[PASS] 32_rel_ops                   关系运算符 <= 与算术优先级
+       AST: (BIN <= (BIN + (REF a) (INT 1)) (BIN * (REF b) (INT 2)))
+[FAIL] 33_rel_chain                 关系运算链（sysy.y 的 RelExp 右递归）
+       source: 'a < b < c'
+       --- expected
+       +++ actual
+       @@ -1 +1 @@
+       -(BIN < (REF a) (BIN < (REF b) (REF c)))
+       +(BIN < (BIN < (REF a) (REF b)) (REF c))
+[PASS] 34_arith_precedence          a+b*c-d（乘加优先级、AddExp 左结合）
+       AST: (BIN - (BIN + (REF a) (BIN * (REF b) (REF c))) (REF d))
+[PASS] 35_all_arith_ops             + - * / % 全算术运算符（左结合）
+       AST: (BIN = (REF x) (BIN - (BIN + (REF a) (REF b)) (BIN % (BIN / (BIN * (REF c) (REF d)) (REF e)) (REF f))))
+[PASS] 36_mul_chain                 乘除链（MulExp 左结合）
+       AST: (BIN / (BIN * (REF a) (REF b)) (REF c))
+[PASS] 37_logical_cond              条件中的 && / || / >= 优先级
+       AST: (IF (BIN || (BIN && (BIN < (REF a) (REF b)) (BIN >= (REF c) (REF d))) (REF e)) (BIN = (REF x) (INT 1)))
+[PASS] 38_eq_logic                  条件中的 == / != / &&
+       AST: (IF (BIN && (BIN == (REF a) (REF b)) (BIN != (REF c) (REF d))) (BIN = (REF x) (INT 1)))
+[PASS] 39_callparas_single          CallParams: 单个算术表达式
+       AST: (ARGS (BIN + (REF a) (INT 1000)))
+[PASS] 40_callparas_two_simple      CallParams: 两个变量实参 func(a,b)
+       AST: (ARGS (REF a) (REF b))
+[FAIL] 41_callparas_multi_expr      CallParams: 三个含优先级实参
+       source: 'a, b + c * 2, -d'
+       --- expected
+       +++ actual
+       @@ -1 +1 @@
+       -(ARGS (REF a) (BIN + (REF b) (BIN * (REF c) (INT 2))) (UNARY - (REF d)))
+       +(ARGS (REF a) (BIN + (REF b) (BIN * (REF c) (INT 2))) (BIN - (NIL) (REF d)))
+[PASS] E01_missing_rparen           if 条件缺少右括号
+       已按预期拒绝: parse error: trailing tokens were not consumed (token index 5, token 260, near 'c')
+[PASS] E02_missing_semicolon        return 缺分号
+       已按预期拒绝: parse error: no syntax tree was produced (at end of input)
+[FAIL] E03_bad_rhs                  赋值右值为空
+       source: 'a = ;'
+       expected non-zero exit but got 0, stdout='(BIN = (REF a) (NIL))'
+[PASS] E04_bad_call_args            实参列表尾随逗号
+       已按预期拒绝: parse error: trailing tokens were not consumed (token index 1, token 285)
+[FAIL] E05_unclosed_paren           括号表达式缺少右括号
+       source: 'x = (a + b;'
+       expected non-zero exit but got 0, stdout='(BIN = (REF x) (NIL))'
+[PASS] E06_dangling_operator        运算符后缺少操作数
+       已按预期拒绝: parse error: trailing tokens were not consumed (token index 1, token 272)
+[PASS] E07_trailing_tokens          语句后有多余记号
+       已按预期拒绝: parse error: trailing tokens were not consumed (token index 4, token 260, near 'b')
+[PASS] E08_bad_else                 孤立 else
+       已按预期拒绝: parse error: trailing tokens were not consumed (token index 0, token 265)
+[FAIL] E09_missing_cond             if 条件为空
+       source: 'if () x = 1;'
+       expected non-zero exit but got 0, stdout='(IF (NIL) (BIN = (REF x) (INT 1)))'
+[PASS] E10_unclosed_array           数组下标缺少右方括号
+       已按预期拒绝: parse error: trailing tokens were not consumed (token index 1, token 289)
+[FAIL] E11_missing_while_body       while 缺少循环体
+       source: 'while (a < b)'
+       expected non-zero exit but got 0, stdout='(WHILE (BIN < (REF a) (REF b)) (NIL))'
+[PASS] E12_empty_input              空输入
+       已按预期拒绝: parse error: no syntax tree was produced (at end of input)
+[PASS] E13_assign_rel               赋值 RHS 使用关系表达式（Exp 只到 AddExp）
+       已按预期拒绝: parse error: trailing tokens were not consumed (token index 3, token 275)
+[FAIL] E14_missing_else_body        else 后缺少语句
+       source: 'if (a) x = 1; else'
+       expected non-zero exit but got 0, stdout='(IF (REF a) (BIN = (REF x) (INT 1)))'
+[PASS] E15_call_missing_rparen      函数调用缺少右括号
+       已按预期拒绝: parse error: trailing tokens were not consumed (token index 1, token 285)
+[PASS] E16_return_rel               return 使用关系表达式（Exp 只到 AddExp）
+       已按预期拒绝: parse error: trailing tokens were not consumed (token index 2, token 275)
+==============================================================================
+合计: 31/57 通过（合法用例 20/41，非法用例 11/16）

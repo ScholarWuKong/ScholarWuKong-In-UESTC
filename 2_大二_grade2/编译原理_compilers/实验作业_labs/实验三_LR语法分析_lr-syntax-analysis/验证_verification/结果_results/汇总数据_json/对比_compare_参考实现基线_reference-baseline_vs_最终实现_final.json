@@ -1,0 +1,496 @@
+{
+  "a": "参考实现基线_reference-baseline",
+  "b": "最终实现_final",
+  "a_status_counts": {
+    "OK": 61,
+    "CRASH": 30,
+    "SYNTAX_ERROR": 9
+  },
+  "b_status_counts": {
+    "OK": 100
+  },
+  "both_ok": 61,
+  "both_ok_identical": 49,
+  "both_ok_changed": 12,
+  "fixed": [
+    {
+      "file": "21_if_test2.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "22_if_test3.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "23_if_test4.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "24_if_test5.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "25_while_if.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "26_while_test1.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "27_while_test2.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "28_while_test3.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "33_while_if_test3.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "41_unary_op2.sy",
+      "from": "SYNTAX_ERROR",
+      "from_rc": 0,
+      "from_signal": "",
+      "stderr": "error:syntax error"
+    },
+    {
+      "file": "42_empty_stmt.sy",
+      "from": "CRASH",
+      "from_rc": -11,
+      "from_signal": "SIGSEGV",
+      "stderr": ""
+    },
+    {
+      "file": "45_comment1.sy",
+      "from": "SYNTAX_ERROR",
+      "from_rc": 0,
+      "from_signal": "",
+      "stderr": "error:syntax error"
+    },
+    {
+      "file": "47_hex_oct_add.sy",
+      "from": "SYNTAX_ERROR",
+      "from_rc": 0,
+      "from_signal": "",
+      "stderr": "error:syntax error"
+    },
+    {
+      "file": "51_short_circuit3.sy",
+      "from": "SYNTAX_ERROR",
+      "from_rc": 0,
+      "from_signal": "",
+      "stderr": "error:syntax error"
+    },
+    {
+      "file": "55_sort_test1.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "56_sort_test2.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "57_sort_test3.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "58_sort_test4.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "59_sort_test5.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "60_sort_test6.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "61_sort_test7.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "68_brainfk.sy",
+      "from": "SYNTAX_ERROR",
+      "from_rc": 0,
+      "from_signal": "",
+      "stderr": "error:syntax error"
+    },
+    {
+      "file": "69_expr_eval.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "70_dijkstra.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "71_full_conn.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "73_int_io.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "74_kmp.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "75_max_flow.sy",
+      "from": "SYNTAX_ERROR",
+      "from_rc": 0,
+      "from_signal": "",
+      "stderr": "error:syntax error"
+    },
+    {
+      "file": "76_n_queens.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "77_substr.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "79_var_name.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "80_chaos_token.sy",
+      "from": "SYNTAX_ERROR",
+      "from_rc": 0,
+      "from_signal": "",
+      "stderr": "error:syntax error"
+    },
+    {
+      "file": "81_skip_spaces.sy",
+      "from": "SYNTAX_ERROR",
+      "from_rc": 0,
+      "from_signal": "",
+      "stderr": "error:syntax error"
+    },
+    {
+      "file": "82_long_func.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "83_long_array.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "85_long_code.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "87_many_params.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "89_many_globals.sy",
+      "from": "CRASH",
+      "from_rc": -6,
+      "from_signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "95_float.sy",
+      "from": "SYNTAX_ERROR",
+      "from_rc": 0,
+      "from_signal": "",
+      "stderr": "error:syntax error"
+    }
+  ],
+  "regressions": [],
+  "still_bad": [],
+  "changed_details": {
+    "05_arr_defn4.sy": {
+      "added": 13,
+      "removed": 7,
+      "diff_preview": [
+        "--- 参考实现基线_reference-baseline/05_arr_defn4.sy",
+        "+++ 最终实现_final/05_arr_defn4.sy",
+        "@@ -79,5 +79,15 @@",
+        " 7ARRAY_SUBSCRIPT_EXPR",
+        "-8DECL_REF_EXPR: 'e'",
+        "-8INTEGER_LITERAL 3",
+        "+8ARRAY_SUBSCRIPT_EXPR",
+        "+9DECL_REF_EXPR: 'e'",
+        "+9INTEGER_LITERAL 3",
+        "+8INTEGER_LITERAL 1",
+        " 7INTEGER_LITERAL 0",
+        "+6ARRAY_SUBSCRIPT_EXPR"
+      ]
+    },
+    "54_hidden_var.sy": {
+      "added": 15,
+      "removed": 6,
+      "diff_preview": [
+        "--- 参考实现基线_reference-baseline/54_hidden_var.sy",
+        "+++ 最终实现_final/54_hidden_var.sy",
+        "@@ -76,2 +76,5 @@",
+        " 9INTEGER_LITERAL 9",
+        "+8INIT_LIST_EXPR",
+        "+9INTEGER_LITERAL 8",
+        "+9INTEGER_LITERAL 3",
+        " 2COMPOUND_STMT",
+        "@@ -100,4 +103,6 @@",
+        " 7ARRAY_SUBSCRIPT_EXPR",
+        "-8DECL_REF_EXPR: 'c'",
+        "-8DECL_REF_EXPR: 'b'"
+      ]
+    },
+    "64_calculator.sy": {
+      "added": 1,
+      "removed": 0,
+      "diff_preview": [
+        "--- 参考实现基线_reference-baseline/64_calculator.sy",
+        "+++ 最终实现_final/64_calculator.sy",
+        "@@ -52,2 +52,3 @@",
+        " 1PARM_DECL 'get'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1COMPOUND_STMT"
+      ]
+    },
+    "65_color.sy": {
+      "added": 50,
+      "removed": 10,
+      "diff_preview": [
+        "--- 参考实现基线_reference-baseline/65_color.sy",
+        "+++ 最终实现_final/65_color.sy",
+        "@@ -30,4 +30,12 @@",
+        " 5ARRAY_SUBSCRIPT_EXPR",
+        "-6DECL_REF_EXPR: 'dp'",
+        "-6DECL_REF_EXPR: 'a'",
+        "+6ARRAY_SUBSCRIPT_EXPR",
+        "+7ARRAY_SUBSCRIPT_EXPR",
+        "+8ARRAY_SUBSCRIPT_EXPR",
+        "+9ARRAY_SUBSCRIPT_EXPR",
+        "+10DECL_REF_EXPR: 'dp'",
+        "+10DECL_REF_EXPR: 'a'"
+      ]
+    },
+    "66_exgcd.sy": {
+      "added": 2,
+      "removed": 0,
+      "diff_preview": [
+        "--- 参考实现基线_reference-baseline/66_exgcd.sy",
+        "+++ 最终实现_final/66_exgcd.sy",
+        "@@ -4,3 +4,5 @@",
+        " 1PARM_DECL 'x'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1PARM_DECL 'y'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1COMPOUND_STMT"
+      ]
+    },
+    "84_long_array2.sy": {
+      "added": 1,
+      "removed": 0,
+      "diff_preview": [
+        "--- 参考实现基线_reference-baseline/84_long_array2.sy",
+        "+++ 最终实现_final/84_long_array2.sy",
+        "@@ -3,2 +3,3 @@",
+        " 1PARM_DECL 'b'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1COMPOUND_STMT"
+      ]
+    },
+    "88_many_params2.sy": {
+      "added": 3,
+      "removed": 0,
+      "diff_preview": [
+        "--- 参考实现基线_reference-baseline/88_many_params2.sy",
+        "+++ 最终实现_final/88_many_params2.sy",
+        "@@ -4,2 +4,3 @@",
+        " 2ARRAY_SUBSCRIPT_EXPR",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 3INTEGER_LITERAL 59",
+        "@@ -7,2 +8,3 @@",
+        " 1PARM_DECL 'd'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1PARM_DECL 'e'",
+        "@@ -10,2 +12,3 @@",
+        " 1PARM_DECL 'g'"
+      ]
+    },
+    "94_nested_loops.sy": {
+      "added": 48,
+      "removed": 8,
+      "diff_preview": [
+        "--- 参考实现基线_reference-baseline/94_nested_loops.sy",
+        "+++ 最终实现_final/94_nested_loops.sy",
+        "@@ -77,4 +77,14 @@",
+        " 18ARRAY_SUBSCRIPT_EXPR",
+        "-19DECL_REF_EXPR: 'arr1'",
+        "-19DECL_REF_EXPR: 'a'",
+        "+19ARRAY_SUBSCRIPT_EXPR",
+        "+20ARRAY_SUBSCRIPT_EXPR",
+        "+21ARRAY_SUBSCRIPT_EXPR",
+        "+22ARRAY_SUBSCRIPT_EXPR",
+        "+23ARRAY_SUBSCRIPT_EXPR",
+        "+24DECL_REF_EXPR: 'arr1'"
+      ]
+    },
+    "96_matrix_add.sy": {
+      "added": 9,
+      "removed": 0,
+      "diff_preview": [
+        "--- 参考实现基线_reference-baseline/96_matrix_add.sy",
+        "+++ 最终实现_final/96_matrix_add.sy",
+        "@@ -5,10 +5,19 @@",
+        " 1PARM_DECL 'a0'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1PARM_DECL 'a1'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1PARM_DECL 'a2'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1PARM_DECL 'b0'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1PARM_DECL 'b1'"
+      ]
+    },
+    "97_matrix_sub.sy": {
+      "added": 9,
+      "removed": 0,
+      "diff_preview": [
+        "--- 参考实现基线_reference-baseline/97_matrix_sub.sy",
+        "+++ 最终实现_final/97_matrix_sub.sy",
+        "@@ -5,10 +5,19 @@",
+        " 1PARM_DECL 'a0'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1PARM_DECL 'a1'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1PARM_DECL 'a2'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1PARM_DECL 'b0'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1PARM_DECL 'b1'"
+      ]
+    },
+    "98_matrix_mul.sy": {
+      "added": 9,
+      "removed": 0,
+      "diff_preview": [
+        "--- 参考实现基线_reference-baseline/98_matrix_mul.sy",
+        "+++ 最终实现_final/98_matrix_mul.sy",
+        "@@ -5,10 +5,19 @@",
+        " 1PARM_DECL 'a0'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1PARM_DECL 'a1'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1PARM_DECL 'a2'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1PARM_DECL 'b0'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1PARM_DECL 'b1'"
+      ]
+    },
+    "99_matrix_tran.sy": {
+      "added": 9,
+      "removed": 0,
+      "diff_preview": [
+        "--- 参考实现基线_reference-baseline/99_matrix_tran.sy",
+        "+++ 最终实现_final/99_matrix_tran.sy",
+        "@@ -5,10 +5,19 @@",
+        " 1PARM_DECL 'a0'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1PARM_DECL 'a1'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1PARM_DECL 'a2'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1PARM_DECL 'b0'",
+        "+2ARRAY_SUBSCRIPT_EXPR",
+        " 1PARM_DECL 'b1'"
+      ]
+    }
+  },
+  "not_implemented_a": 0,
+  "not_implemented_b": 0
+}

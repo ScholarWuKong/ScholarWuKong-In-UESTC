@@ -1,0 +1,8 @@
+int a_very_long_identifier_name_that_exceeds_eight_bytes = 1;
+int another_extremely_long_function_name_for_testing(int parameter_with_a_long_name) {
+    int local_variable_with_long_name_0123456789 = parameter_with_a_long_name + 1;
+    return local_variable_with_long_name_0123456789;
+}
+int main() {
+    return another_extremely_long_function_name_for_testing(a_very_long_identifier_name_that_exceeds_eight_bytes);
+}

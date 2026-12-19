@@ -1,0 +1,36 @@
+===== input: 00_main.sy =====
+int main(){
+    return 3;
+}
+===== expected (problem statement) =====
+<261, KEYWORD>
+<260, main>
+<285, SYMBOL>
+<286, SYMBOL>
+<287, SYMBOL>
+<269, KEYWORD>
+<258, 3>
+<292, SYMBOL>
+<288, SYMBOL>
+
+===== actual auto_lex (stdin) =====
+<261, KEYWORD>
+<260, main>
+<285, SYMBOL>
+<286, SYMBOL>
+<287, SYMBOL>
+<269, KEYWORD>
+<258, 3>
+<292, SYMBOL>
+<288, SYMBOL>
+
+===== actual man_lex (stdin) =====
+<261, KEYWORD>
+<260, main>
+<285, SYMBOL>
+<286, SYMBOL>
+<287, SYMBOL>
+<269, KEYWORD>
+<258, 3>
+<292, SYMBOL>
+<288, SYMBOL>

@@ -1,0 +1,221 @@
+{
+  "parser": "/mnt/d/ScholarWuKong/.compilers-work/lab3-lr-work/reproduce/final_build/lrparser",
+  "cases_dir": "/mnt/d/ScholarWuKong/ScholarWuKong-In-UESTC/2_大二_grade2/编译原理_compilers/实验作业_labs/实验三_LR语法分析_lr-syntax-analysis/验证_verification/测试用例_test_cases",
+  "positive": 15,
+  "negative": 6,
+  "passed": 21,
+  "failed": 0,
+  "results": [
+    {
+      "file": "N01_empty_input.sy",
+      "kind": "negative",
+      "pass": true,
+      "rc": 1,
+      "elapsed_s": 0.01,
+      "stdout_lines": 0,
+      "stderr_excerpt": "error: syntax error, unexpected end of file, expecting Y_INT or Y_FLOAT or Y_VOID or Y_CONST at line 2",
+      "detail": ""
+    },
+    {
+      "file": "N02_missing_semicolon.sy",
+      "kind": "negative",
+      "pass": true,
+      "rc": 1,
+      "elapsed_s": 0.01,
+      "stdout_lines": 0,
+      "stderr_excerpt": "error: syntax error, unexpected Y_RETURN, expecting Y_SEMICOLON at line 3",
+      "detail": ""
+    },
+    {
+      "file": "N03_bad_character.sy",
+      "kind": "negative",
+      "pass": true,
+      "rc": 1,
+      "elapsed_s": 0.011,
+      "stdout_lines": 0,
+      "stderr_excerpt": "error: lexical error: unexpected character '@' (0x40) at line 2\nerror: syntax error, unexpected Y_ERROR, expecting Y_SEMICOLON at line 2",
+      "detail": ""
+    },
+    {
+      "file": "N04_unterminated_comment.sy",
+      "kind": "negative",
+      "pass": true,
+      "rc": 1,
+      "elapsed_s": 0.01,
+      "stdout_lines": 0,
+      "stderr_excerpt": "error: unterminated block comment at line 5",
+      "detail": ""
+    },
+    {
+      "file": "N05_unexpected_else.sy",
+      "kind": "negative",
+      "pass": true,
+      "rc": 1,
+      "elapsed_s": 0.01,
+      "stdout_lines": 0,
+      "stderr_excerpt": "error: syntax error, unexpected Y_ELSE at line 2",
+      "detail": ""
+    },
+    {
+      "file": "N06_missing_rbrace.sy",
+      "kind": "negative",
+      "pass": true,
+      "rc": 1,
+      "elapsed_s": 0.011,
+      "stdout_lines": 0,
+      "stderr_excerpt": "error: syntax error, unexpected end of file, expecting Y_RBRACKET at line 3",
+      "detail": ""
+    },
+    {
+      "file": "P01_example.sy",
+      "kind": "positive",
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 0.01,
+      "stdout_lines": 4,
+      "stderr_excerpt": "",
+      "detail": ""
+    },
+    {
+      "file": "P02_declarations.sy",
+      "kind": "positive",
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 0.01,
+      "stdout_lines": 26,
+      "stderr_excerpt": "",
+      "detail": ""
+    },
+    {
+      "file": "P03_arithmetic_unary_binary.sy",
+      "kind": "positive",
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 0.01,
+      "stdout_lines": 100,
+      "stderr_excerpt": "",
+      "detail": ""
+    },
+    {
+      "file": "P04_logical.sy",
+      "kind": "positive",
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 0.01,
+      "stdout_lines": 78,
+      "stderr_excerpt": "",
+      "detail": ""
+    },
+    {
+      "file": "P05_if_else.sy",
+      "kind": "positive",
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 0.01,
+      "stdout_lines": 47,
+      "stderr_excerpt": "",
+      "detail": ""
+    },
+    {
+      "file": "P06_while_break_continue.sy",
+      "kind": "positive",
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 0.01,
+      "stdout_lines": 36,
+      "stderr_excerpt": "",
+      "detail": ""
+    },
+    {
+      "file": "P07_functions.sy",
+      "kind": "positive",
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 0.01,
+      "stdout_lines": 45,
+      "stderr_excerpt": "",
+      "detail": ""
+    },
+    {
+      "file": "P08_arrays.sy",
+      "kind": "positive",
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 0.01,
+      "stdout_lines": 123,
+      "stderr_excerpt": "",
+      "detail": ""
+    },
+    {
+      "file": "P09_init_lists.sy",
+      "kind": "positive",
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 0.01,
+      "stdout_lines": 88,
+      "stderr_excerpt": "",
+      "detail": ""
+    },
+    {
+      "file": "P10_floats.sy",
+      "kind": "positive",
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 0.01,
+      "stdout_lines": 45,
+      "stderr_excerpt": "",
+      "detail": ""
+    },
+    {
+      "file": "P11_octal_hex_zero.sy",
+      "kind": "positive",
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 0.009,
+      "stdout_lines": 42,
+      "stderr_excerpt": "",
+      "detail": ""
+    },
+    {
+      "file": "P12_comments.sy",
+      "kind": "positive",
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 0.009,
+      "stdout_lines": 23,
+      "stderr_excerpt": "",
+      "detail": ""
+    },
+    {
+      "file": "P13_long_names.sy",
+      "kind": "positive",
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 0.009,
+      "stdout_lines": 18,
+      "stderr_excerpt": "",
+      "detail": ""
+    },
+    {
+      "file": "P14_array_params.sy",
+      "kind": "positive",
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 0.008,
+      "stdout_lines": 75,
+      "stderr_excerpt": "",
+      "detail": ""
+    },
+    {
+      "file": "P15_empty_blocks_scopes.sy",
+      "kind": "positive",
+      "pass": true,
+      "rc": 0,
+      "elapsed_s": 0.009,
+      "stdout_lines": 15,
+      "stderr_excerpt": "",
+      "detail": ""
+    }
+  ],
+  "generated_at": "2026-12-19 20:46:35"
+}

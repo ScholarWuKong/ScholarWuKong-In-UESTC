@@ -1,0 +1,390 @@
+
+common.c.o:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+0000000000000000 <print_ok>:
+   0:	f3 0f 1e fa          	endbr64 
+   4:	8b 15 00 00 00 00    	mov    edx,DWORD PTR [rip+0x0]        # a <print_ok+0xa>
+   a:	85 d2                	test   edx,edx
+   c:	74 0a                	je     18 <print_ok+0x18>
+   e:	8b 05 00 00 00 00    	mov    eax,DWORD PTR [rip+0x0]        # 14 <print_ok+0x14>
+  14:	85 c0                	test   eax,eax
+  16:	74 08                	je     20 <print_ok+0x20>
+  18:	c3                   	ret    
+  19:	0f 1f 80 00 00 00 00 	nop    DWORD PTR [rax+0x0]
+  20:	89 fa                	mov    edx,edi
+  22:	48 8d 35 00 00 00 00 	lea    rsi,[rip+0x0]        # 29 <print_ok+0x29>
+  29:	bf 01 00 00 00       	mov    edi,0x1
+  2e:	31 c0                	xor    eax,eax
+  30:	e9 00 00 00 00       	jmp    35 <print_ok+0x35>
+  35:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+  3c:	00 00 00 00 
+
+0000000000000040 <print_ok_plus>:
+  40:	f3 0f 1e fa          	endbr64 
+  44:	8b 15 00 00 00 00    	mov    edx,DWORD PTR [rip+0x0]        # 4a <print_ok_plus+0xa>
+  4a:	85 d2                	test   edx,edx
+  4c:	74 42                	je     90 <print_ok_plus+0x50>
+  4e:	8b 05 00 00 00 00    	mov    eax,DWORD PTR [rip+0x0]        # 54 <print_ok_plus+0x14>
+  54:	85 c0                	test   eax,eax
+  56:	75 38                	jne    90 <print_ok_plus+0x50>
+  58:	41 54                	push   r12
+  5a:	55                   	push   rbp
+  5b:	89 f5                	mov    ebp,esi
+  5d:	53                   	push   rbx
+  5e:	89 fb                	mov    ebx,edi
+  60:	39 f7                	cmp    edi,esi
+  62:	7d 24                	jge    88 <print_ok_plus+0x48>
+  64:	4c 8d 25 00 00 00 00 	lea    r12,[rip+0x0]        # 6b <print_ok_plus+0x2b>
+  6b:	0f 1f 44 00 00       	nop    DWORD PTR [rax+rax*1+0x0]
+  70:	89 da                	mov    edx,ebx
+  72:	4c 89 e6             	mov    rsi,r12
+  75:	bf 01 00 00 00       	mov    edi,0x1
+  7a:	31 c0                	xor    eax,eax
+  7c:	e8 00 00 00 00       	call   81 <print_ok_plus+0x41>
+  81:	83 c3 01             	add    ebx,0x1
+  84:	39 dd                	cmp    ebp,ebx
+  86:	75 e8                	jne    70 <print_ok_plus+0x30>
+  88:	5b                   	pop    rbx
+  89:	5d                   	pop    rbp
+  8a:	41 5c                	pop    r12
+  8c:	c3                   	ret    
+  8d:	0f 1f 00             	nop    DWORD PTR [rax]
+  90:	c3                   	ret    
+  91:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+  98:	00 00 00 00 
+  9c:	0f 1f 40 00          	nop    DWORD PTR [rax+0x0]
+
+00000000000000a0 <print_fail>:
+  a0:	f3 0f 1e fa          	endbr64 
+  a4:	8b 05 00 00 00 00    	mov    eax,DWORD PTR [rip+0x0]        # aa <print_fail+0xa>
+  aa:	83 05 00 00 00 00 01 	add    DWORD PTR [rip+0x0],0x1        # b1 <print_fail+0x11>
+  b1:	85 c0                	test   eax,eax
+  b3:	75 0b                	jne    c0 <print_fail+0x20>
+  b5:	c3                   	ret    
+  b6:	66 2e 0f 1f 84 00 00 	cs nop WORD PTR [rax+rax*1+0x0]
+  bd:	00 00 00 
+  c0:	89 fa                	mov    edx,edi
+  c2:	48 8d 35 00 00 00 00 	lea    rsi,[rip+0x0]        # c9 <print_fail+0x29>
+  c9:	bf 01 00 00 00       	mov    edi,0x1
+  ce:	31 c0                	xor    eax,eax
+  d0:	e9 00 00 00 00       	jmp    d5 <print_fail+0x35>
+  d5:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+  dc:	00 00 00 00 
+
+00000000000000e0 <__gl_reset_error_count>:
+  e0:	f3 0f 1e fa          	endbr64 
+  e4:	c7 05 00 00 00 00 00 	mov    DWORD PTR [rip+0x0],0x0        # ee <__gl_reset_error_count+0xe>
+  eb:	00 00 00 
+  ee:	c3                   	ret    
+  ef:	90                   	nop
+
+00000000000000f0 <output_start>:
+  f0:	f3 0f 1e fa          	endbr64 
+  f4:	c7 05 00 00 00 00 00 	mov    DWORD PTR [rip+0x0],0x0        # fe <output_start+0xe>
+  fb:	00 00 00 
+  fe:	8b 05 00 00 00 00    	mov    eax,DWORD PTR [rip+0x0]        # 104 <output_start+0x14>
+ 104:	85 c0                	test   eax,eax
+ 106:	75 08                	jne    110 <output_start+0x20>
+ 108:	c3                   	ret    
+ 109:	0f 1f 80 00 00 00 00 	nop    DWORD PTR [rax+0x0]
+ 110:	89 fa                	mov    edx,edi
+ 112:	48 8d 35 00 00 00 00 	lea    rsi,[rip+0x0]        # 119 <output_start+0x29>
+ 119:	bf 01 00 00 00       	mov    edi,0x1
+ 11e:	31 c0                	xor    eax,eax
+ 120:	e9 00 00 00 00       	jmp    125 <output_start+0x35>
+ 125:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+ 12c:	00 00 00 00 
+
+0000000000000130 <output_end>:
+ 130:	f3 0f 1e fa          	endbr64 
+ 134:	8b 05 00 00 00 00    	mov    eax,DWORD PTR [rip+0x0]        # 13a <output_end+0xa>
+ 13a:	85 c0                	test   eax,eax
+ 13c:	75 02                	jne    140 <output_end+0x10>
+ 13e:	c3                   	ret    
+ 13f:	90                   	nop
+ 140:	89 fa                	mov    edx,edi
+ 142:	48 8d 35 00 00 00 00 	lea    rsi,[rip+0x0]        # 149 <output_end+0x19>
+ 149:	bf 01 00 00 00       	mov    edi,0x1
+ 14e:	31 c0                	xor    eax,eax
+ 150:	e9 00 00 00 00       	jmp    155 <output_end+0x25>
+ 155:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+ 15c:	00 00 00 00 
+
+0000000000000160 <print_error_info>:
+ 160:	f3 0f 1e fa          	endbr64 
+ 164:	8b 05 00 00 00 00    	mov    eax,DWORD PTR [rip+0x0]        # 16a <print_error_info+0xa>
+ 16a:	83 05 00 00 00 00 01 	add    DWORD PTR [rip+0x0],0x1        # 171 <print_error_info+0x11>
+ 171:	85 c0                	test   eax,eax
+ 173:	75 0b                	jne    180 <print_error_info+0x20>
+ 175:	c3                   	ret    
+ 176:	66 2e 0f 1f 84 00 00 	cs nop WORD PTR [rax+rax*1+0x0]
+ 17d:	00 00 00 
+ 180:	48 89 fa             	mov    rdx,rdi
+ 183:	48 8d 35 00 00 00 00 	lea    rsi,[rip+0x0]        # 18a <print_error_info+0x2a>
+ 18a:	bf 01 00 00 00       	mov    edi,0x1
+ 18f:	31 c0                	xor    eax,eax
+ 191:	e9 00 00 00 00       	jmp    196 <print_error_info+0x36>
+ 196:	66 2e 0f 1f 84 00 00 	cs nop WORD PTR [rax+rax*1+0x0]
+ 19d:	00 00 00 
+
+00000000000001a0 <print_fail_info>:
+ 1a0:	f3 0f 1e fa          	endbr64 
+ 1a4:	8b 05 00 00 00 00    	mov    eax,DWORD PTR [rip+0x0]        # 1aa <print_fail_info+0xa>
+ 1aa:	83 05 00 00 00 00 01 	add    DWORD PTR [rip+0x0],0x1        # 1b1 <print_fail_info+0x11>
+ 1b1:	89 fa                	mov    edx,edi
+ 1b3:	48 89 f1             	mov    rcx,rsi
+ 1b6:	85 c0                	test   eax,eax
+ 1b8:	74 16                	je     1d0 <print_fail_info+0x30>
+ 1ba:	48 8d 35 00 00 00 00 	lea    rsi,[rip+0x0]        # 1c1 <print_fail_info+0x21>
+ 1c1:	bf 01 00 00 00       	mov    edi,0x1
+ 1c6:	31 c0                	xor    eax,eax
+ 1c8:	e9 00 00 00 00       	jmp    1cd <print_fail_info+0x2d>
+ 1cd:	0f 1f 00             	nop    DWORD PTR [rax]
+ 1d0:	48 8d 35 00 00 00 00 	lea    rsi,[rip+0x0]        # 1d7 <print_fail_info+0x37>
+ 1d7:	bf 01 00 00 00       	mov    edi,0x1
+ 1dc:	31 c0                	xor    eax,eax
+ 1de:	e9 00 00 00 00       	jmp    1e3 <print_fail_info+0x43>
+ 1e3:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+ 1ea:	00 00 00 00 
+ 1ee:	66 90                	xchg   ax,ax
+
+00000000000001f0 <print_fail_info_plus>:
+ 1f0:	f3 0f 1e fa          	endbr64 
+ 1f4:	8b 05 00 00 00 00    	mov    eax,DWORD PTR [rip+0x0]        # 1fa <print_fail_info_plus+0xa>
+ 1fa:	41 54                	push   r12
+ 1fc:	48 89 d1             	mov    rcx,rdx
+ 1ff:	41 89 fc             	mov    r12d,edi
+ 202:	55                   	push   rbp
+ 203:	83 05 00 00 00 00 01 	add    DWORD PTR [rip+0x0],0x1        # 20a <print_fail_info_plus+0x1a>
+ 20a:	53                   	push   rbx
+ 20b:	85 c0                	test   eax,eax
+ 20d:	74 51                	je     260 <print_fail_info_plus+0x70>
+ 20f:	89 fa                	mov    edx,edi
+ 211:	89 f5                	mov    ebp,esi
+ 213:	bf 01 00 00 00       	mov    edi,0x1
+ 218:	31 c0                	xor    eax,eax
+ 21a:	48 8d 35 00 00 00 00 	lea    rsi,[rip+0x0]        # 221 <print_fail_info_plus+0x31>
+ 221:	41 8d 5c 24 01       	lea    ebx,[r12+0x1]
+ 226:	e8 00 00 00 00       	call   22b <print_fail_info_plus+0x3b>
+ 22b:	4c 8d 25 00 00 00 00 	lea    r12,[rip+0x0]        # 232 <print_fail_info_plus+0x42>
+ 232:	39 eb                	cmp    ebx,ebp
+ 234:	7d 22                	jge    258 <print_fail_info_plus+0x68>
+ 236:	66 2e 0f 1f 84 00 00 	cs nop WORD PTR [rax+rax*1+0x0]
+ 23d:	00 00 00 
+ 240:	89 da                	mov    edx,ebx
+ 242:	4c 89 e6             	mov    rsi,r12
+ 245:	bf 01 00 00 00       	mov    edi,0x1
+ 24a:	31 c0                	xor    eax,eax
+ 24c:	e8 00 00 00 00       	call   251 <print_fail_info_plus+0x61>
+ 251:	83 c3 01             	add    ebx,0x1
+ 254:	39 dd                	cmp    ebp,ebx
+ 256:	75 e8                	jne    240 <print_fail_info_plus+0x50>
+ 258:	5b                   	pop    rbx
+ 259:	5d                   	pop    rbp
+ 25a:	41 5c                	pop    r12
+ 25c:	c3                   	ret    
+ 25d:	0f 1f 00             	nop    DWORD PTR [rax]
+ 260:	5b                   	pop    rbx
+ 261:	89 fa                	mov    edx,edi
+ 263:	5d                   	pop    rbp
+ 264:	bf 01 00 00 00       	mov    edi,0x1
+ 269:	48 8d 35 00 00 00 00 	lea    rsi,[rip+0x0]        # 270 <print_fail_info_plus+0x80>
+ 270:	31 c0                	xor    eax,eax
+ 272:	41 5c                	pop    r12
+ 274:	e9 00 00 00 00       	jmp    279 <print_fail_info_plus+0x89>
+ 279:	0f 1f 80 00 00 00 00 	nop    DWORD PTR [rax+0x0]
+
+0000000000000280 <print_expect_info>:
+ 280:	f3 0f 1e fa          	endbr64 
+ 284:	8b 05 00 00 00 00    	mov    eax,DWORD PTR [rip+0x0]        # 28a <print_expect_info+0xa>
+ 28a:	83 05 00 00 00 00 01 	add    DWORD PTR [rip+0x0],0x1        # 291 <print_expect_info+0x11>
+ 291:	85 c0                	test   eax,eax
+ 293:	75 0b                	jne    2a0 <print_expect_info+0x20>
+ 295:	c3                   	ret    
+ 296:	66 2e 0f 1f 84 00 00 	cs nop WORD PTR [rax+rax*1+0x0]
+ 29d:	00 00 00 
+ 2a0:	48 89 fa             	mov    rdx,rdi
+ 2a3:	48 8d 35 00 00 00 00 	lea    rsi,[rip+0x0]        # 2aa <print_expect_info+0x2a>
+ 2aa:	bf 01 00 00 00       	mov    edi,0x1
+ 2af:	31 c0                	xor    eax,eax
+ 2b1:	e9 00 00 00 00       	jmp    2b6 <print_expect_info+0x36>
+ 2b6:	66 2e 0f 1f 84 00 00 	cs nop WORD PTR [rax+rax*1+0x0]
+ 2bd:	00 00 00 
+
+00000000000002c0 <print_time_info>:
+ 2c0:	f3 0f 1e fa          	endbr64 
+ 2c4:	8b 05 00 00 00 00    	mov    eax,DWORD PTR [rip+0x0]        # 2ca <print_time_info+0xa>
+ 2ca:	85 c0                	test   eax,eax
+ 2cc:	75 02                	jne    2d0 <print_time_info+0x10>
+ 2ce:	c3                   	ret    
+ 2cf:	90                   	nop
+ 2d0:	48 8d 35 00 00 00 00 	lea    rsi,[rip+0x0]        # 2d7 <print_time_info+0x17>
+ 2d7:	bf 01 00 00 00       	mov    edi,0x1
+ 2dc:	b8 02 00 00 00       	mov    eax,0x2
+ 2e1:	e9 00 00 00 00       	jmp    2e6 <print_time_info+0x26>
+ 2e6:	66 2e 0f 1f 84 00 00 	cs nop WORD PTR [rax+rax*1+0x0]
+ 2ed:	00 00 00 
+
+00000000000002f0 <print_case_info>:
+ 2f0:	f3 0f 1e fa          	endbr64 
+ 2f4:	8b 05 00 00 00 00    	mov    eax,DWORD PTR [rip+0x0]        # 2fa <print_case_info+0xa>
+ 2fa:	85 c0                	test   eax,eax
+ 2fc:	75 02                	jne    300 <print_case_info+0x10>
+ 2fe:	c3                   	ret    
+ 2ff:	90                   	nop
+ 300:	48 89 f1             	mov    rcx,rsi
+ 303:	89 fa                	mov    edx,edi
+ 305:	48 8d 35 00 00 00 00 	lea    rsi,[rip+0x0]        # 30c <print_case_info+0x1c>
+ 30c:	31 c0                	xor    eax,eax
+ 30e:	bf 01 00 00 00       	mov    edi,0x1
+ 313:	e9 00 00 00 00       	jmp    318 <print_case_info+0x28>
+ 318:	0f 1f 84 00 00 00 00 	nop    DWORD PTR [rax+rax*1+0x0]
+ 31f:	00 
+
+0000000000000320 <print_total_cases>:
+ 320:	f3 0f 1e fa          	endbr64 
+ 324:	8b 05 00 00 00 00    	mov    eax,DWORD PTR [rip+0x0]        # 32a <print_total_cases+0xa>
+ 32a:	85 c0                	test   eax,eax
+ 32c:	75 02                	jne    330 <print_total_cases+0x10>
+ 32e:	c3                   	ret    
+ 32f:	90                   	nop
+ 330:	89 fa                	mov    edx,edi
+ 332:	48 8d 35 00 00 00 00 	lea    rsi,[rip+0x0]        # 339 <print_total_cases+0x19>
+ 339:	bf 01 00 00 00       	mov    edi,0x1
+ 33e:	31 c0                	xor    eax,eax
+ 340:	e9 00 00 00 00       	jmp    345 <print_total_cases+0x25>
+ 345:	66 66 2e 0f 1f 84 00 	data16 cs nop WORD PTR [rax+rax*1+0x0]
+ 34c:	00 00 00 00 
+
+0000000000000350 <print_part_score>:
+ 350:	f3 0f 1e fa          	endbr64 
+ 354:	8b 05 00 00 00 00    	mov    eax,DWORD PTR [rip+0x0]        # 35a <print_part_score+0xa>
+ 35a:	85 c0                	test   eax,eax
+ 35c:	75 02                	jne    360 <print_part_score+0x10>
+ 35e:	c3                   	ret    
+ 35f:	90                   	nop
+ 360:	41 89 d0             	mov    r8d,edx
+ 363:	89 f1                	mov    ecx,esi
+ 365:	89 fa                	mov    edx,edi
+ 367:	31 c0                	xor    eax,eax
+ 369:	48 8d 35 00 00 00 00 	lea    rsi,[rip+0x0]        # 370 <print_part_score+0x20>
+ 370:	bf 01 00 00 00       	mov    edi,0x1
+ 375:	e9 00 00 00 00       	jmp    37a <print_part_score+0x2a>
+ 37a:	66 0f 1f 44 00 00    	nop    WORD PTR [rax+rax*1+0x0]
+
+0000000000000380 <print_all_part_score>:
+ 380:	f3 0f 1e fa          	endbr64 
+ 384:	41 56                	push   r14
+ 386:	41 55                	push   r13
+ 388:	49 89 d5             	mov    r13,rdx
+ 38b:	41 54                	push   r12
+ 38d:	55                   	push   rbp
+ 38e:	53                   	push   rbx
+ 38f:	89 f3                	mov    ebx,esi
+ 391:	48 81 ec 30 04 00 00 	sub    rsp,0x430
+ 398:	8b 15 00 00 00 00    	mov    edx,DWORD PTR [rip+0x0]        # 39e <print_all_part_score+0x1e>
+ 39e:	64 48 8b 04 25 28 00 	mov    rax,QWORD PTR fs:0x28
+ 3a5:	00 00 
+ 3a7:	48 89 84 24 28 04 00 	mov    QWORD PTR [rsp+0x428],rax
+ 3ae:	00 
+ 3af:	31 c0                	xor    eax,eax
+ 3b1:	85 d2                	test   edx,edx
+ 3b3:	0f 85 a7 00 00 00    	jne    460 <print_all_part_score+0xe0>
+ 3b9:	c6 44 24 40 00       	mov    BYTE PTR [rsp+0x40],0x0
+ 3be:	85 db                	test   ebx,ebx
+ 3c0:	7e 71                	jle    433 <print_all_part_score+0xb3>
+ 3c2:	8d 43 ff             	lea    eax,[rbx-0x1]
+ 3c5:	49 89 e6             	mov    r14,rsp
+ 3c8:	4c 8d 64 24 40       	lea    r12,[rsp+0x40]
+ 3cd:	49 8d 6c 85 04       	lea    rbp,[r13+rax*4+0x4]
+ 3d2:	48 8d 1d 00 00 00 00 	lea    rbx,[rip+0x0]        # 3d9 <print_all_part_score+0x59>
+ 3d9:	0f 1f 80 00 00 00 00 	nop    DWORD PTR [rax+0x0]
+ 3e0:	45 8b 45 00          	mov    r8d,DWORD PTR [r13+0x0]
+ 3e4:	31 c0                	xor    eax,eax
+ 3e6:	48 89 d9             	mov    rcx,rbx
+ 3e9:	ba 32 00 00 00       	mov    edx,0x32
+ 3ee:	be 01 00 00 00       	mov    esi,0x1
+ 3f3:	4c 89 f7             	mov    rdi,r14
+ 3f6:	e8 00 00 00 00       	call   3fb <print_all_part_score+0x7b>
+ 3fb:	80 7c 24 40 00       	cmp    BYTE PTR [rsp+0x40],0x0
+ 400:	4c 89 e0             	mov    rax,r12
+ 403:	74 0c                	je     411 <print_all_part_score+0x91>
+ 405:	0f 1f 00             	nop    DWORD PTR [rax]
+ 408:	48 83 c0 01          	add    rax,0x1
+ 40c:	80 38 00             	cmp    BYTE PTR [rax],0x0
+ 40f:	75 f7                	jne    408 <print_all_part_score+0x88>
+ 411:	4c 89 f2             	mov    rdx,r14
+ 414:	0f 1f 40 00          	nop    DWORD PTR [rax+0x0]
+ 418:	0f b6 0a             	movzx  ecx,BYTE PTR [rdx]
+ 41b:	48 83 c2 01          	add    rdx,0x1
+ 41f:	48 83 c0 01          	add    rax,0x1
+ 423:	88 48 ff             	mov    BYTE PTR [rax-0x1],cl
+ 426:	84 c9                	test   cl,cl
+ 428:	75 ee                	jne    418 <print_all_part_score+0x98>
+ 42a:	49 83 c5 04          	add    r13,0x4
+ 42e:	4c 39 ed             	cmp    rbp,r13
+ 431:	75 ad                	jne    3e0 <print_all_part_score+0x60>
+ 433:	8b 05 00 00 00 00    	mov    eax,DWORD PTR [rip+0x0]        # 439 <print_all_part_score+0xb9>
+ 439:	85 c0                	test   eax,eax
+ 43b:	75 3b                	jne    478 <print_all_part_score+0xf8>
+ 43d:	48 8b 84 24 28 04 00 	mov    rax,QWORD PTR [rsp+0x428]
+ 444:	00 
+ 445:	64 48 33 04 25 28 00 	xor    rax,QWORD PTR fs:0x28
+ 44c:	00 00 
+ 44e:	75 42                	jne    492 <print_all_part_score+0x112>
+ 450:	48 81 c4 30 04 00 00 	add    rsp,0x430
+ 457:	5b                   	pop    rbx
+ 458:	5d                   	pop    rbp
+ 459:	41 5c                	pop    r12
+ 45b:	41 5d                	pop    r13
+ 45d:	41 5e                	pop    r14
+ 45f:	c3                   	ret    
+ 460:	89 fa                	mov    edx,edi
+ 462:	48 8d 35 00 00 00 00 	lea    rsi,[rip+0x0]        # 469 <print_all_part_score+0xe9>
+ 469:	bf 01 00 00 00       	mov    edi,0x1
+ 46e:	e8 00 00 00 00       	call   473 <print_all_part_score+0xf3>
+ 473:	e9 41 ff ff ff       	jmp    3b9 <print_all_part_score+0x39>
+ 478:	48 8d 54 24 40       	lea    rdx,[rsp+0x40]
+ 47d:	48 8d 35 00 00 00 00 	lea    rsi,[rip+0x0]        # 484 <print_all_part_score+0x104>
+ 484:	bf 01 00 00 00       	mov    edi,0x1
+ 489:	31 c0                	xor    eax,eax
+ 48b:	e8 00 00 00 00       	call   490 <print_all_part_score+0x110>
+ 490:	eb ab                	jmp    43d <print_all_part_score+0xbd>
+ 492:	e8 00 00 00 00       	call   497 <print_all_part_score+0x117>
+ 497:	66 0f 1f 84 00 00 00 	nop    WORD PTR [rax+rax*1+0x0]
+ 49e:	00 00 
+
+00000000000004a0 <__gl_show_case_once>:
+ 4a0:	f3 0f 1e fa          	endbr64 
+ 4a4:	8b 15 00 00 00 00    	mov    edx,DWORD PTR [rip+0x0]        # 4aa <__gl_show_case_once+0xa>
+ 4aa:	85 d2                	test   edx,edx
+ 4ac:	7e 02                	jle    4b0 <__gl_show_case_once+0x10>
+ 4ae:	c3                   	ret    
+ 4af:	90                   	nop
+ 4b0:	8b 05 00 00 00 00    	mov    eax,DWORD PTR [rip+0x0]        # 4b6 <__gl_show_case_once+0x16>
+ 4b6:	83 05 00 00 00 00 01 	add    DWORD PTR [rip+0x0],0x1        # 4bd <__gl_show_case_once+0x1d>
+ 4bd:	48 89 f1             	mov    rcx,rsi
+ 4c0:	89 fa                	mov    edx,edi
+ 4c2:	c7 05 00 00 00 00 01 	mov    DWORD PTR [rip+0x0],0x1        # 4cc <__gl_show_case_once+0x2c>
+ 4c9:	00 00 00 
+ 4cc:	85 c0                	test   eax,eax
+ 4ce:	74 18                	je     4e8 <__gl_show_case_once+0x48>
+ 4d0:	48 8d 35 00 00 00 00 	lea    rsi,[rip+0x0]        # 4d7 <__gl_show_case_once+0x37>
+ 4d7:	bf 01 00 00 00       	mov    edi,0x1
+ 4dc:	31 c0                	xor    eax,eax
+ 4de:	e9 00 00 00 00       	jmp    4e3 <__gl_show_case_once+0x43>
+ 4e3:	0f 1f 44 00 00       	nop    DWORD PTR [rax+rax*1+0x0]
+ 4e8:	48 8d 35 00 00 00 00 	lea    rsi,[rip+0x0]        # 4ef <__gl_show_case_once+0x4f>
+ 4ef:	bf 01 00 00 00       	mov    edi,0x1
+ 4f4:	31 c0                	xor    eax,eax
+ 4f6:	e9 00 00 00 00       	jmp    4fb <__gl_show_case_once+0x5b>
+ 4fb:	0f 1f 44 00 00       	nop    DWORD PTR [rax+rax*1+0x0]
+
+0000000000000500 <__gl_reset_show_case>:
+ 500:	f3 0f 1e fa          	endbr64 
+ 504:	c7 05 00 00 00 00 00 	mov    DWORD PTR [rip+0x0],0x0        # 50e <__gl_reset_show_case+0xe>
+ 50b:	00 00 00 
+ 50e:	c3                   	ret    

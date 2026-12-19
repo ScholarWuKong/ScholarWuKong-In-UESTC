@@ -1,0 +1,4 @@
+3
+a = x
+a = a
+print y

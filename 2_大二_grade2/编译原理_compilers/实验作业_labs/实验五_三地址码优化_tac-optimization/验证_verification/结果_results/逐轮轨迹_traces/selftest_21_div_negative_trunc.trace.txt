@@ -1,0 +1,4 @@
+[trace] round 1: const_prop=0 copy_prop=0 const_fold=5 algebraic=0 dce=0 changed=5 live=10
+[trace] round 2: const_prop=5 copy_prop=0 const_fold=0 algebraic=0 dce=5 changed=10 live=5
+[trace] round 3: const_prop=0 copy_prop=0 const_fold=0 algebraic=0 dce=0 changed=0 live=5
+[trace] summary: rounds=3 effective_rounds=2 total_changes=15 output_instructions=5

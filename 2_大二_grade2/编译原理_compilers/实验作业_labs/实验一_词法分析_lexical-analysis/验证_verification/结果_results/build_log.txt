@@ -1,0 +1,68 @@
+==============================================================================
+实验一 词法分析 验证脚本
+时间(UTC): 2026-12-19T20:56:03+08:00
+==============================================================================
+
+---- 环境 ----
+flex --version     rc=0  flex 2.6.4
+gcc --version      rc=0  gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+python3 --version  rc=0  Python 3.10.12
+platform: linux / 6.6.87.2-microsoft-standard-WSL2
+
+---- 构建 ----
+源文件已复制到 构建_build/（并核对 sha256 与 提交_submission/ 一致）
+$ cd 验证_verification/构建_build
+$ flex auto_lex.l
+
+$ gcc -o auto_lex lex.yy.c
+
+$ gcc -Wall -Wextra -O2 -o auto_lex_strict lex.yy.c
+  rc=0, stderr=''
+$ gcc -Wall -Wextra -O2 -o man_lex man_lex.c
+  rc=0, stderr=''
+
+---- 1. 题面示例（00_main.sy） ----
+输入（00_main.sy）:
+int main(){
+    return 3;
+}
+期望输出（题面）:
+<261, KEYWORD>
+<260, main>
+<285, SYMBOL>
+<286, SYMBOL>
+<287, SYMBOL>
+<269, KEYWORD>
+<258, 3>
+<292, SYMBOL>
+<288, SYMBOL>
+
+auto: rc=0 stderr_bytes=0 exact_match=True
+man: rc=0 stderr_bytes=0 exact_match=True
+
+---- 2. 全部 125 个测试数据条目 ----
+  entries=125 (.sy=100, .in=24, other=1)
+  .sy: tokens=81257, bytes=241460, errors=0, all_clean=True
+  .in: tokens=4563, errors=219, 预期诊断文件=[{'file': '64_calculator.in', 'errors': 1, 'expected': 1}, {'file': '68_brainfk.in', 'errors': 218, 'expected': 218}]
+  token 类别覆盖: 36/36
+  最长 Y_ID: 2100 字符（79_var_name.sy）
+  单文件最多 token: 86_long_code2.sy (48031)
+
+---- 3. 定向用例（黄金输出逐字节比对） ----
+  01_keywords_operators        tokens=33  rc=0  auto=PASS man=PASS
+  02_comments                  tokens=18  rc=0  auto=PASS man=PASS
+  03_line_comment_eof          tokens=3   rc=0  auto=PASS man=PASS
+  04_block_comment_eof         tokens=3   rc=0  auto=PASS man=PASS
+  05_numbers                   tokens=26  rc=0  auto=PASS man=PASS
+  06_sign_context              tokens=89  rc=0  auto=PASS man=PASS
+  07_crlf                      tokens=16  rc=0  auto=PASS man=PASS
+  08_illegal_recovery          tokens=24  rc=1  auto=PASS man=PASS
+  09_unterminated_comment      tokens=5   rc=1  auto=PASS man=PASS
+  10_identifiers               tokens=11  rc=0  auto=PASS man=PASS
+  12_operator_munch            tokens=33  rc=0  auto=PASS man=PASS
+  13_empty                     tokens=0   rc=0  auto=PASS man=PASS
+  14_int_overflow              tokens=15  rc=1  auto=PASS man=PASS
+
+---- 4. 专项断言（来自真实测试数据） ----
+
+---- 5. 写出结果 ----

@@ -1,0 +1,89 @@
+void genAssignExpr(past node, char *result)
+{
+    char rvalueResult[50]; 
+    
+    // 计算右值表达式的值
+    genArithmeticExpr(node->right, rvalueResult);
+
+    if (strcmp(node->left->nodeTypeStr, "DECL_REF_EXPR") == 0)
+    {
+        char *varName = node->left->svalue; 
+        
+        // 生成 store 指令，将右值存入左值变量的内存地址
+        sprintf(sprintfBuffer, "  store i32 %s, i32* %%%s, align 4\n", rvalueResult, varName);
+        addLLVMCodes(sprintfBuffer);
+    }
+
+    // 数组的识别还未实现
+    else
+    {
+        printf("ERROR: Array assignment not yet implemented.\n");
+        exit(1); 
+    }
+}
+
+
+
+
+int genAssignStmt(past node, char *result)
+{
+    char *tmp = malloc(sizeof(char) * 200);
+    if (strcmp(node->right->nodeType, "expr") == 0)
+    {
+        int pos = checkVariable(node->left->strValue);
+        sprintf(tmp, "store i32 %c%d , i32* %c%d, align 4\n", '%', genExprStmt(node->right, result), '%', reg[pos]);
+        result = strcat(result, tmp);
+        free(tmp);
+        return 0;
+    }
+    else if (strcmp(node->right->nodeType, "intValue") == 0)
+    {
+        int pos = checkVariable(node->left->strValue);
+        sprintf(tmp, "store i32 %d , i32* %c%d, align 4\n", node->right->ivalue, '%', reg[pos]);
+        result = strcat(result, tmp);
+        free(tmp);
+        return 0;
+    }
+    else if (strcmp(node->right->nodeType, "parameter") == 0)
+    {
+        char *tmp1 = malloc(sizeof(char) * 200);
+        sprintf(tmp1, "%%%d = load i32, i32* %%%d, align 4\n", ++varCount, reg[checkVariable(node->right->strValue)]);
+        result = strcat(result, tmp1);
+        free(tmp1);
+        int pos = checkVariable(node->left->strValue);
+        sprintf(tmp, "store i32 %c%d , i32* %c%d, align 4\n", '%', varCount, '%', reg[pos]);
+        result = strcat(result, tmp);
+        free(tmp);
+        return 0;
+    }
+    else
+    {
+        free(tmp);
+        result = "";
+        return 0;
+    }
+}
+
+nt genAssignStmt(past node, char* result){ //赋值表达式
+	if(node == NULL){
+		return -1;
+	}
+
+	int ltype = -1;
+	int rtype = -1;
+
+	if(node->nodeType == BINARY_OPERATOR){
+		char loperand[100];
+		char roperand[100];
+		ltype = genLVal(node->left, loperand);
+		rtype = genPrimaryExpr(node->right, roperand);
+		if(rtype == 1 && ltype == 1) {
+			sprintf(sprintfBuffer, "%d:  %s = %s\n", ad_num, loperand, roperand);
+			ad_num++;
+			addCodes(sprintfBuffer);
+			result = sprintfBuffer;
+			return 1;
+		}
+	}
+	return -1;
+}

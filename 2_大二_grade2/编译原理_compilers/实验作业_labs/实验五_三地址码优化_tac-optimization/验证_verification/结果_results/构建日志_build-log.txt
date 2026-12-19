@@ -1,0 +1,6 @@
+compiler: gcc (Ubuntu 11.4.0-1ubuntu1~22.04.5) 11.4.0
+command: /usr/bin/gcc -O2 -std=c11 -Wall -Wextra -Wpedantic -Werror -o /mnt/d/ScholarWuKong/.compilers-work/lab5-tac/tac_optimizer /mnt/d/ScholarWuKong/ScholarWuKong-In-UESTC/2_大二_grade2/编译原理_compilers/实验作业_labs/实验五_三地址码优化_tac-optimization/提交_submission/tac_optimizer.c
+returncode: 0
+elapsed_ms: 303.34
+stderr:
+(empty)

@@ -1,0 +1,21 @@
+20
+t1 = a + 0
+t2 = 0 + a
+t3 = a - 0
+t4 = a * 1
+t5 = 1 * a
+t6 = a / 1
+t7 = a * 0
+t8 = 0 * a
+t9 = 0 - a
+t10 = 0 / a
+print t1
+print t2
+print t3
+print t4
+print t5
+print t6
+print t7
+print t8
+print t9
+print t10

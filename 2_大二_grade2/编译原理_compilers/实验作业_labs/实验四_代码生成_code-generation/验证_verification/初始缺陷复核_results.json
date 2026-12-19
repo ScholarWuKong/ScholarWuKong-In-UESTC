@@ -1,0 +1,22 @@
+{
+  "A_original_makefile": {
+    "rc": 0,
+    "calc_built": true,
+    "evecode_include_exists": false,
+    "evecode_libs_exists": false,
+    "stderr_tail": "make: Warning: File 'Makefile' has modification time 1 s in the future\nmake: warning:  Clock skew detected.  Your build may be incomplete.\n"
+  },
+  "B_original_comment_rule": {
+    "flex_rc": 1,
+    "stderr": "lrlex.l:110: missing quote\nlrlex.l:111: unrecognized rule"
+  },
+  "C_old_whitespace_crlf": {
+    "make_rc": 0,
+    "calc_built": true,
+    "testdata_original_is_crlf": true,
+    "lf_rc": 0,
+    "crlf_rc": 1,
+    "crlf_stdout_empty": true,
+    "crlf_stderr": "Lexical error at line 2  : Unrecognized character 0x0D\n\n\nLexical error at line 3  : Unrecognized character 0x0D\n\n\nLexical error at line 4  : Unrecognized character 0x0D\n\n\nLexical error at line 5  : Unrecognized character 0x0D\n\n\nLexical error at line 6  : Unrecognized character 0x0D\n\n\nLexical error at line 7  : Unrecognized character 0x0D\n\nCompilation failed: 0 syntax error(s), 6 lexical error(s)."
+  }
+}

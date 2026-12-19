@@ -1,0 +1,1799 @@
+!<arch>
+/               0           0     0     0       860       `
+ l
+ l
+ l
+ l
+ l
+ l
+ l
+ l
+ l
+ l
+ l
+ l
+ l
+ l
+ l
+ l
+ lprint_ok
+MY_PRINT_RESULT_FLAG
+__gl_error_count
+print_ok_plus
+print_fail
+__gl_reset_error_count
+output_start
+output_end
+print_error_info
+print_fail_info
+print_fail_info_plus
+print_expect_info
+print_time_info
+print_case_info
+print_total_cases
+print_part_score
+print_all_part_score
+__gl_show_case_once
+__gl_shown_case
+__gl_reset_show_case
+user_free_called_count
+free_called_count
+user_malloc_called_count
+malloc_called_count
+__sys_runtm_total
+__runtm_total
+__runtm_start
+all_tokens
+cur_token
+cur_token_num
+advance
+hq_setup_token
+hq_setup_token_attr
+newAstNode
+newInt
+newFloat
+newID
+newBinaryOperator
+get_cur_tok_index
+set_cur_tok_index
+rd_array_subscripts
+hq_test_stmt
+rd_block
+main
+common.c.o/     0           0     0     644     7312      `
+ELF
+ff.
+tB
+u8ATU
+}$L
+[]A\
+ff.
+f.
+ff.
+ff.
+ff.
+f.
+f.
+ff.
+ATH
+tQ
+\$
+}"f.
+[]A\
+A\
+f.
+f.
+f.
+ff.
+AVAUI
+ATUS
+dH
+%(
+$(
+D$@
+~q
+d$@I
+|$@
+L9
+u;H
+$(
+dH3
+%(
+uBH
+[]A\A]A^
+T$@H
+REsuLT_ok@%d
+REsuLT_fail@%d
+my_OUTput_STarT_Flag@%d
+my_OUTput_EnD_Flag@%d
+ERRorInFo@%s
+REsuLT_fail@%d
+fAIl_InFo@%s
+%d %s
+REsuLT_fail@%d
+fAIl_InFo@
+EXpeCT_iNFo@%s
+usER_RUNtiME@%0.3f@%0.3f
+CAse_INfo@%d@%s
+TOtal_CAse_nUM@%d
+CAse_PArt_SCorE@%d@%d@%d
+@%d
+CAse_ALL_PArt_SCorE%s
+GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.1) 9.4.0
+GNU
+zR
+0A
+(A
+ B
+common.c
+.LC0
+.LC1
+.LC2
+.LC3
+.LC4
+.LC5
+.LC6
+.LC7
+.LC8
+.LC9
+.LC10
+.LC11
+.LC12
+.LC13
+.LC14
+print_ok
+MY_PRINT_RESULT_FLAG
+__gl_error_count
+_GLOBAL_OFFSET_TABLE_
+__printf_chk
+print_ok_plus
+print_fail
+__gl_reset_error_count
+output_start
+output_end
+print_error_info
+print_fail_info
+print_fail_info_plus
+print_expect_info
+print_time_info
+print_case_info
+print_total_cases
+print_part_score
+print_all_part_score
+__sprintf_chk
+__stack_chk_fail
+__gl_show_case_once
+__gl_shown_case
+__gl_reset_show_case
+user_free_called_count
+user_malloc_called_count
+__sys_runtm_total
+__runtm_total
+__runtm_start
+.symtab
+.strtab
+.shstrtab
+.rela.text
+.data
+.bss
+.rodata.str1.1
+.comment
+.note.GNU-stack
+.note.gnu.property
+.rela.eh_frame
+librdlab2.c.o/  0           0     0     644     61136     `
+ELF
+XH
+t$(H
+T$0
+L$8H
+L$`L
+D$@L
+L$HdH
+%(
+D$
+D$`
+D$
+D$ H
+D$
+/wK
+<8H
+H9
+D$
+dH3
+%(
+u%H
+	H
+H9
+f.
+XH
+t$(H
+T$0
+L$8H
+L$`L
+D$@L
+L$HdH
+%(
+D$
+D$`
+D$
+D$ H
+D$
+/wK
+<8H
+H9
+D$
+dH3
+%(
+u%H
+	H
+H9
+f.
+XH
+t$(H
+T$0H
+L$8L
+D$@L
+L$HdH
+%(
+D$
+D$ 
+D$
+P H
+T$`H
+@(H
+T$hH
+T$pH
+T$xH
+T$
+D$
+dH3
+%(
+XH
+t$(H
+T$0
+L$8H
+L$`L
+D$@L
+L$HdH
+%(
+D$
+D$`
+D$
+D$ H
+D$
+/wS
+<8
+H9
+D$
+dH3
+%(
+u"H
+	H
+H9
+XH
+t$(H
+T$0
+L$8H
+L$`L
+D$@L
+L$HdH
+%(
+D$
+D$`
+D$
+D$ H
+D$
+/wS
+<8
+H9
+D$
+dH3
+%(
+u"H
+	H
+H9
+XH
+t$(H
+T$0H
+L$8L
+D$@L
+L$HdH
+%(
+D$
+D$ 
+D$
+P 
+T$`
+@(
+T$h
+T$p
+T$x
+T$
+D$
+dH3
+%(
+Hc
+XH
+t$(H
+T$0H
+L$8L
+D$@L
+L$HdH
+%(
+D$
+D$`
+D$
+D$ H
+D$
+~DH
+L$
+L$`
+/wSA
+H9
+D$
+dH3
+%(
+u$H
+	H
+H9
+XH
+t$(H
+T$0H
+L$8L
+D$@L
+L$HdH
+%(
+D$
+D$`
+D$
+D$ H
+D$
+~CH
+D$
+L$`
+/wK
+<8H
+H9
+D$
+dH3
+%(
+u%H
+	H
+H9
+f.
+ATA
+dH
+%(
+E1
+E1
+E1
+C	H
+rtYI
+dH3
+%(
+[]A\
++t
+}0
+E0H
+] H
+euG
+euAH
+ff.
+SA
+dH
+%(
+E1
++t
+h H
+E1
+E1
+h$
+^_H
+h$
+ZYH
+h$
+PL
+j-
+ 1
+dH3
+%(
+[]
++t
+X H
++t
+h H
+eu
++t
+h H
+-t
+X H
++t
+h H
+etFI
+rI
+-tO=
+tHI
+rtdI
+rtmI
+} 
+*tY=
+tRI
+*tE=
+t>I
+ff.
+ff.
+D$
+D$
+ff.
+ff.
+ff.
+Hc
+ff.
+AWA
+AV
+AUL
+ATL
+UH
+dH
+%(
+$0
+h$
+H1
+jdL
+j+ATj=Uj
+AUj<
+P1
+P(H
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+f.
+fD
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$p
+h$
+{	h
+h	
+h$
+jdA
+j-ATj=Uj
+jdj+ATj=Uj
+AUj<
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+h$
+h	
+h$
+jdA
+j-ATj=Uj
+jdj+ATj=Uj
+j>AQj-Qj
+jdj<
+MT
+$f
+fD
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+h$
+H1
+jdA
+j+ATD
+j=Uj
+AUj<
+P1
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$p
+$(
+dH3
+%(
+[]A\A]A^A_
+P(H
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+x(
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$p
+P(H
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+fD
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+@ H
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+fD
+\$HH
+D$@
+$f
+)D$
+)D$ f
+)D$0
+t$HD
+$f
+D$@
+)D$
+)D$ f
+)D$0
+fD
+\$HH
+D$@
+$f
+)D$
+)D$ f
+)D$0
+L$HH
+D$@
+$f
+)D$
+)D$ f
+)D$0
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$p
+$f
+fD
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+f.
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$p
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+@ H
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+x 
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+x 
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$p
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+R H
+p H
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+B(H
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+fD
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$p
+8=
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+R H
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+@ H
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+$f
+)D$
+)D$ f
+)D$0f
+)D$@f
+)D$Pf
+)D$`f
+)D$pf
+t}H
+R H
+rtcH
+etHH
+=tG
+t?H
+rtRH
+tsH
+p H
+tjH
+tMH
+B H
+tD
+et$H
+rt<H
+=t
+et
+rt
+rd_call_paras 
+ NULL
+rd_call_paras 
+advance
+rd_call_paras 
+ NULL
+rd_call_paras 
+ DECL_REF_EXPR
+rd_call_paras 
+svalue
+advance
+rd_call_paras 
+ DECL_REF_EXPR
+rd_call_paras 
+svalue
+rd_call_paras 
+next
+rd_call_paras 
+next
+svalue
+rd_call_paras 
+next
+svalue
+: func(a,b
+advance
+rd_call_paras 
+ NULL
+ a+b
+rd_call_paras 
+ BINARY_OPERATOR
+ a+b
+rd_call_paras 
+ivalue 
+ a+b
+rd_call_paras 
+next 
+ NULL
+ a+b
+rd_call_paras 
+left/right
+ a+b
+rd_call_paras 
+left/right 
+ DECL_REF_EXPR
+ a+b
+rd_call_paras 
+left
+svalue
+ a+b
+rd_call_paras 
+right
+svalue
+rd_relexp 
+ NULL
+ a+1000 
+rd_relexp 
+ BINARY_OPERATOR
+ a+1000 
+rd_relexp 
+ ivalue 
+ '+' 
+ Y_ADD 
+ a+1000 
+rd_relexp 
+ left/right 
+ NULL 
+ a+1000 
+rd_relexp 
+ left 
+ svalue 
+ a+1000 
+rd_relexp 
+ left 
+ DECL_REF_EXPR 
+ a+1000 
+rd_relexp 
+ right 
+ INTEGER_LITERAL 
+ a+1000 
+rd_relexp 
+ right 
+ ivalue 
+ 1000
+ 10-a 
+rd_relexp 
+ BINARY_OPERATOR
+ 10-a 
+rd_relexp 
+ ivalue 
+ '-' 
+ Y_SUB 
+ 10-a 
+rd_relexp 
+ left/right 
+ NULL 
+ 10-a 
+rd_relexp 
+ right 
+ svalue 
+ 10-a 
+rd_relexp 
+ right 
+ DECL_REF_EXPR 
+ 10-a 
+rd_relexp 
+ left 
+ INTEGER_LITERAL 
+ 10-a 
+rd_relexp 
+ left 
+ ivalue 
+ 1000
+ a+b 
+rd_relexp 
+ BINARY_OPERATOR
+ a+b 
+rd_relexp 
+ ivalue 
+ '+' 
+ Y_ADD 
+ a+b 
+rd_relexp 
+ left/right 
+ NULL 
+ a+b 
+rd_relexp 
+ left 
+ svalue 
+ a+b 
+rd_relexp 
+ right 
+ svalue 
+ a+b 
+rd_relexp 
+ left/right 
+ DECL_REF_EXPR 
+ a+b*c 
+rd_relexp 
+ BINARY_OPERATOR
+ a+b*c 
+rd_relexp 
+ ivalue 
+ '+' 
+ Y_ADD 
+ a+b*c 
+rd_relexp 
+ left/right 
+ NULL 
+ a+b*c 
+rd_relexp 
+ left 
+ svalue 
+ a+b*c 
+rd_relexp 
+ right 
+ svalue 
+ NULL
+ a+b*c 
+rd_relexp 
+ left 
+ DECL_REF_EXPR 
+ a+b*c 
+rd_relexp 
+ right 
+ BINARY_OPERATOR 
+ a+b*c 
+rd_relexp 
+ right 
+ ivalue 
+ '*' 
+ Y_MUL
+ a*b+c 
+rd_relexp 
+ BINARY_OPERATOR
+ a*b+c 
+rd_relexp 
+ ivalue 
+ '+' 
+ Y_ADD 
+ a*b+c 
+rd_relexp 
+ left/right 
+ NULL 
+ a*b+c 
+rd_relexp 
+ right 
+ svalue 
+ a*b+c 
+rd_relexp 
+ left 
+ svalue 
+ NULL
+ a*b+c 
+rd_relexp 
+ right 
+ DECL_REF_EXPR 
+ a*b+c 
+rd_relexp 
+ left 
+ BINARY_OPERATOR 
+ a*b+c 
+rd_relexp 
+ left 
+ ivalue 
+ '*' 
+ Y_MUL
+ a+b*c-d 
+rd_relexp 
+ BINARY_OPERATOR
+ a+b*c-d 
+rd_relexp 
+ ivalue 
+ '+' 
+ Y_ADD 
+ a+b*c-d 
+rd_relexp 
+ left/right 
+ NULL 
+ a+b*c-d 
+rd_relexp 
+ left 
+ svalue 
+ a+b*c-d 
+rd_relexp 
+ right 
+ svalue 
+ NULL
+ a+b*c-d 
+rd_relexp 
+ left 
+ DECL_REF_EXPR 
+ a+b*c-d
+ result 
+ rd_relexp 
+user_result->right->nodeType 
+ BINARY_OPERATOR 
+ a+b*c-d
+ result 
+ rd_relexp 
+result->right->ivalue 
+ '>' 
+ Y_SUB
+ a+b*c-d
+ result 
+ rd_relexp 
+result->right->left/right 
+ NULL
+ a+b*c-d
+ result 
+ rd_relexp 
+result->right->left->nodeType 
+ BINARY_OPERATOR
+ if(a+b<c) d = e+100; 
+ result 
+ rd_stmt 
+result->left->right->nodeType 
+ BINARY_OPERATOR
+ if(a+b<c) d = e+100; else d=e-100; 
+ result 
+ rd_stmt 
+result->left->right->nodeType 
+ BINARY_OPERATOR
+ if(a+b<c) d = e+100; else d=e-100; 
+ result 
+ rd_stmt 
+result->right->ivalue 
+ '=' 
+ Y_ASSIGN
+ if(a+b<c) d = e+100; else d=e-100; 
+ result 
+ rd_stmt 
+result->right->left->nodeType 
+ DECL_REF_EXPR
+ if(a+b<c) d = e+100; else d=e-100; 
+ result 
+ rd_stmt 
+result->right->right->nodeType 
+ BINARY_OPERATOR
+ if(a+b<100) if(a-b>10) d=e+100; else d=e-100; 
+ result 
+ rd_stmt 
+result->left->if_cond->ivalue 
+ '>' 
+ Y_GREAT
+ if(a+b<100) if(a-b>10) d=e+100; else d=e-100; 
+ result 
+ rd_stmt 
+result->left->left/right 
+ NULL
+ if(a+b<100) if(a-b>10) d=e+100; else d=e-100; 
+ result 
+ rd_stmt 
+result->left->left->nodeType 
+ BINARY_OPERATOR
+ if(a+b<100) if(a-b>10) d=e+100; else d=e-100; 
+ result 
+ rd_stmt 
+result->left->left->ivalue 
+ '=' 
+ Y_ASSIGN
+ if(a+b<100) if(a-b>10) d=e+100; else d=e-100; 
+ result 
+ rd_stmt 
+result->left->left->left/right 
+ NULL
+ if(a+b<100) if(a-b>10) d=e+100; else d=e-100; 
+ result 
+ rd_stmt 
+result->left->right->left/right 
+ NULL
+ if(a+b<100) if(a-b>10) d=e+100; else d=e-100; 
+ result 
+ rd_stmt 
+result->left->left->left->nodeType 
+ DECL_REF_EXPR
+ if(a+b<100) if(a-b>10) d=e+100; else d=e-100; 
+ result 
+ rd_stmt 
+result->left->left->right->nodeType 
+ BINARY_OPERATOR
+ if(a+b<100) if(a-b>10) d=e+100; else d=e-100; 
+ result 
+ rd_stmt 
+result->left->right->ivalue 
+ '=' 
+ Y_ASSIGN
+ if(a+b<100) if(a-b>10) d=e+100; else d=e-100; 
+ result 
+ rd_stmt 
+result->left->right->left->nodeType 
+ DECL_REF_EXPR
+ if(a+b<100) if(a-b>10) d=e+100; else d=e-100; 
+ result 
+ rd_stmt 
+result->left->right->right->nodeType 
+ BINARY_OPERATOR
+ while(a+b<c) d = e+100; 
+ result 
+ rd_stmt 
+result->right->right->nodeType 
+ BINARY_OPERATOR
+ab
+cd
+var1
+var2
+var3
+var4
+var5
+USH
+H+
+[]
+rd_stmt 
+ NULL
+ if(a+b<c) d = e+100; 
+ result 
+ rd_stmt 
+result->nodeType 
+ IF_STMT
+result->if_cond 
+ NULL
+f_cond->nodeType 
+ BINARY_OPERATOR
+f_cond->ivalue 
+ '<' 
+ Y_LESS
+f_cond->left->nodeType 
+ BINARY_OPERATOR
+result->left 
+ NULL
+result->right 
+ NULL
+eft->nodeType 
+ BINARY_OPERATOR
+eft->ivalue 
+ '=' 
+ Y_ASSIGN
+d = e+100; else d=e-100; 
+ result 
+ rd_stmt 
+result->left->left/right 
+ NULL
+eft->left->nodeType 
+ DECL_REF_EXPR
+result->nodeType 
+ IF_STMT
+result->if_cond 
+ NULL
+cond->nodeType 
+ BINARY_OPERATOR
+cond->ivalue 
+ '<' 
+ Y_LESS
+cond->left->nodeType 
+ BINARY_OPERATOR
+t/right 
+ NULL
+t->nodeType 
+ BINARY_OPERATOR
+t->ivalue 
+ '=' 
+ Y_ASSIGN
+result->right->left/right 
+ NULLt->left->nodeType 
+ DECL_REF_EXPR
+ if(a+b<100) if(a-b>10) d=e+100; else d=e-100; 
+ result 
+ rd_stmt 
+result->nodeType 
+ IF_STresult->if_cond 
+ NULresult->if_cond->nodeType 
+ BINARY_OPERATOR
+>ivalue 
+ '<' 
+ Y_LESS>left->nodeType 
+ BINARY_OPERATOR
+result->left 
+ NULL
+result->right 
+ NULL
+result->left->no IF_STMT
+result->left->if_cond 
+ NULL
+_cond->nodeType _cond->left->nodBINARY_OPERATOR
+ while(a+b<c) d = e+100; 
+ result 
+ rd_stmt 
+result->nodeType 
+ IF_STMT
+->if_cond 
+->left/right 
+->left->nodeType->left->ivalue 
+->left->left->no->right->nodeType 
+ BINARY_OPERATOR
+->right->ivalue 
+ '=' 
+ Y_ASSIGN
+c) d = e+100; else d=e-100; 
+ result 
+ rd_stmt 
+result->right->left/right 
+ N->right->left->n
+ DECL_REF_EXPR
+.A
+GCC: (Ubuntu 9.4.0-1ubuntu1~20.04.1) 9.4.0
+GNU
+zR
+ D
+ k
+8D
+0A
+(B
+ B
+p	
+p)
+@ 
+P"
+h$
+@'
+librdlab2.c
+hq_setup_token_attr.constprop.0
+hq_setup_token_attr.constprop.1
+hq_setup_token_attr.constprop.2
+hq_setup_token.constprop.0
+hq_setup_token.constprop.1
+hq_setup_token.constprop.2
+hq_test_call_expr
+hq_test_relexp.constprop.0
+.LC1
+.LC2
+.LC6
+.LC7
+.LC8
+.LC9
+.LC14
+.LC16
+.LC5
+.LC18
+.LC13
+.LC15
+.LC4
+.LC3
+.LC0
+.LC17
+.LC22
+.LC20
+.LC10
+.LC19
+.LC12
+.LC11
+.LC21
+.LC23
+.LC24
+.LC26
+.LC30
+.LC25
+.LC32
+.LC39
+.LC40
+.LC46
+.LC47
+.LC55
+.LC63
+.LC64
+.LC59
+.LC45
+.LC51
+.LC37
+.LC68
+.LC52
+.LC36
+.LC31
+.LC65
+.LC33
+.LC41
+.LC48
+.LC56
+.LC34
+.LC42
+.LC66
+.LC49
+.LC57
+.LC27
+.LC28
+.LC50
+.LC67
+.LC35
+.LC58
+.LC43
+.LC29
+.LC60
+.LC69
+.LC44
+.LC38
+.LC70
+.LC71
+.LC61
+.LC53
+.LC73
+.LC62
+.LC54
+.LC72
+.LC74
+.LC96
+.LC97
+.LC98
+.LC99
+.LC100
+.LC104
+.LC110
+.LC111
+.LC112
+.LC101
+.LC102
+.LC103
+.LC128
+.LC129
+.LC130
+.LC131
+.LC138
+.LC139
+.LC140
+.LC167
+.LC168
+.LC169
+.LC170
+.LC171
+.LC172
+.LC173
+.LC174
+.LC198
+.LC199
+.LC200
+.LC201
+.LC202
+.LC203
+.LC204
+.LC141
+.LC147
+.LC148
+.LC149
+.LC205
+.LC106
+.LC177
+.LC181
+.LC182
+.LC178
+.LC179
+.LC180
+.LC144
+.LC145
+.LC146
+.LC107
+.LC108
+.LC109
+.LC207
+.LC92
+.LC93
+.LC94
+.LC95
+.LC113
+.LC114
+.LC115
+.LC183
+.LC184
+.LC185
+.LC150
+.LC151
+.LC152
+.LC206
+.LC187
+.LC175
+.LC176
+.LC105
+.LC142
+.LC143
+.LC208
+.LC209
+.LC132
+.LC155
+.LC156
+.LC157
+.LC188
+.LC189
+.LC119
+.LC120
+.LC121
+.LC153
+.LC154
+.LC190
+.LC191
+.LC116
+.LC122
+.LC123
+.LC124
+.LC210
+.LC211
+.LC212
+.LC158
+.LC159
+.LC160
+.LC125
+.LC126
+.LC127
+.LC164
+.LC165
+.LC166
+.LC192
+.LC195
+.LC186
+.LC117
+.LC118
+.LC213
+.LC214
+.LC215
+.LC135
+.LC136
+.LC137
+.LC223
+.LC224
+.LC133
+.LC134
+.LC80
+.LC196
+.LC197
+.LC216
+.LC217
+.LC218
+.LC219
+.LC220
+.LC221
+.LC222
+.LC161
+.LC162
+.LC163
+.LC75
+.LC76
+.LC91
+.LC193
+.LC194
+.LC77
+.LC82
+.LC78
+.LC83
+.LC81
+.LC79
+.LC86
+.LC87
+.LC85
+.LC84
+.LC88
+.LC89
+.LC90
+.LC225
+.LC226
+all_tokens
+cur_token
+_GLOBAL_OFFSET_TABLE_
+__stack_chk_fail
+cur_token_num
+advance
+hq_setup_token
+hq_setup_token_attr
+rd_call_paras
+print_ok
+print_fail_info
+strcmp
+rd_relexp
+newAstNode
+calloc
+newInt
+newFloat
+newID
+newBinaryOperator
+get_cur_tok_index
+set_cur_tok_index
+rd_array_subscripts
+hq_test_stmt
+rd_stmt
+print_fail_info_plus
+print_ok_plus
+rd_block
+main
+clock
+__runtm_start
+user_free_called_count
+user_malloc_called_count
+__gl_reset_error_count
+__sys_runtm_total
+__runtm_total
+print_time_info
+!	
+'	
+<	
+Q	
+v	
+	 
+# 
+0 
+: 
+<!
+W!
+w!
+9"
+N"
+f"
+s"
+*#
+7#
+D#
+T#
+d#
+q#
+$$
+C$
+b$
+x$
+$%
+1%
+>%
+K%
+X%
+e%
+r%
+E&
+W&
+d&
+n&
+''
+4'
+>'
+g'
+	(
+/(
+>(
+K(
+X(
+e(
+r(
+.)
+H)
+])
+j)
+w)
+"*
+/*
+<*
+I*
+V*
+`*
+4+
+T+
+i+
+v+
+",
+/,
+<,
+I,
+V,
+{,
+'-
+N-
+c-
+{-
+).
+6.
+C.
+P.
+].
+j.
+z.
+!/
+./
+;/
+d/
+y/
++0
+80
+E0
+R0
+_0
+l0
+y0
+,1
+91
+V1
+e1
+r1
+,2
+92
+F2
+S2
+`2
+m2
+	3
+&3
+I3
+k3
+44
+S4
+`4
+m4
+z4
+%5
+25
+?5
+L5
+Y5
+u5
+;6
+H6
+U6
+b6
+o6
+|6
+P7
+o7
+:8
+O8
+\8
+i8
+v8
+*9
+79
+D9
+Q9
+w9
+&:
+3:
+S:
+}:
+/;
+<;
+I;
+V;
+c;
+p;
+};
+"<
+/<
+<<
+I<
+V<
+o<
+'=
+4=
+A=
+N=
+[=
+h=
+x=
+)>
+L>
+]>
+w>
+*?
+D?
+^?
+s?
+.symtab
+.strtab
+.shstrtab
+.rela.text
+.data
+.bss
+.rodata.str1.8
+.rodata.str1.1
+.rela.text.startup
+.rodata.cst16
+.rodata.cst8
+.comment
+.note.GNU-stack
+.note.gnu.property
+.rela.eh_frame
+ j
+Ps
+`s

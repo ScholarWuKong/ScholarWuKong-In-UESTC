@@ -1,0 +1,11 @@
+10
+a = 2
+b = 3
+c = a + b
+d = c * 1
+e = d + 0
+f = e * 0
+g = f + 7
+h = 0 - g
+i = h / 1
+print i

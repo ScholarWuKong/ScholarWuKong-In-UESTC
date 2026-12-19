@@ -1,0 +1,2 @@
+[trace] round 1: const_prop=0 copy_prop=0 const_fold=0 algebraic=0 dce=0 changed=0 live=5
+[trace] summary: rounds=1 effective_rounds=0 total_changes=0 output_instructions=5

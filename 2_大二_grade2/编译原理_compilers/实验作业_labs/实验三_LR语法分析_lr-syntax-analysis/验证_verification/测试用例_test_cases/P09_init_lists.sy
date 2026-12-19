@@ -1,0 +1,9 @@
+int main() {
+    int flat[4][2] = {1, 2, 3, 4, 5, 6, 7, 8};
+    int mixed[2][4] = {{1, 2}, 3, 4, 5, 6};
+    int trailing[2][8] = {{0, 9}, 8, 3};
+    int empty[3][2] = {};
+    int one[4] = {7};
+    int partial[2][3] = {1, 2, 3, 4};
+    return flat[0][0] + mixed[0][0] + trailing[1][0] + empty[0][0] + one[0] + partial[1][0];
+}

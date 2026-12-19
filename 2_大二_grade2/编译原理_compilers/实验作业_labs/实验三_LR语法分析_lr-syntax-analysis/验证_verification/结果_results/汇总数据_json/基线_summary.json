@@ -1,0 +1,341 @@
+{
+  "label": "参考实现基线_reference-baseline",
+  "parser": "/mnt/d/ScholarWuKong/.compilers-work/lab3-lr-work/reproduce/reference_build/lrparser",
+  "data_dir": "/mnt/d/ScholarWuKong/ScholarWuKong-In-UESTC/2_大二_grade2/编译原理_compilers/实验作业_labs/实验一_词法分析_lexical-analysis/测试数据_test-data",
+  "pattern": "*.sy",
+  "timeout_s": 10.0,
+  "total_files_in_data_dir": 125,
+  "sy_files": 100,
+  "extension_breakdown": {
+    "(none)": 1,
+    ".sy": 100,
+    ".in": 24
+  },
+  "status_counts": {
+    "OK": 61,
+    "CRASH": 30,
+    "SYNTAX_ERROR": 9
+  },
+  "ok": 61,
+  "problem_files": [
+    {
+      "file": "21_if_test2.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "22_if_test3.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "23_if_test4.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "24_if_test5.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "25_while_if.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "26_while_test1.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "27_while_test2.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "28_while_test3.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "33_while_if_test3.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "41_unary_op2.sy",
+      "status": "SYNTAX_ERROR",
+      "returncode": 0,
+      "signal": "",
+      "stderr": "error:syntax error"
+    },
+    {
+      "file": "42_empty_stmt.sy",
+      "status": "CRASH",
+      "returncode": -11,
+      "signal": "SIGSEGV",
+      "stderr": ""
+    },
+    {
+      "file": "45_comment1.sy",
+      "status": "SYNTAX_ERROR",
+      "returncode": 0,
+      "signal": "",
+      "stderr": "error:syntax error"
+    },
+    {
+      "file": "47_hex_oct_add.sy",
+      "status": "SYNTAX_ERROR",
+      "returncode": 0,
+      "signal": "",
+      "stderr": "error:syntax error"
+    },
+    {
+      "file": "51_short_circuit3.sy",
+      "status": "SYNTAX_ERROR",
+      "returncode": 0,
+      "signal": "",
+      "stderr": "error:syntax error"
+    },
+    {
+      "file": "55_sort_test1.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "56_sort_test2.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "57_sort_test3.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "58_sort_test4.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "59_sort_test5.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "60_sort_test6.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "61_sort_test7.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "68_brainfk.sy",
+      "status": "SYNTAX_ERROR",
+      "returncode": 0,
+      "signal": "",
+      "stderr": "error:syntax error"
+    },
+    {
+      "file": "69_expr_eval.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "70_dijkstra.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "71_full_conn.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "73_int_io.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "74_kmp.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "75_max_flow.sy",
+      "status": "SYNTAX_ERROR",
+      "returncode": 0,
+      "signal": "",
+      "stderr": "error:syntax error"
+    },
+    {
+      "file": "76_n_queens.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "77_substr.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "79_var_name.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "80_chaos_token.sy",
+      "status": "SYNTAX_ERROR",
+      "returncode": 0,
+      "signal": "",
+      "stderr": "error:syntax error"
+    },
+    {
+      "file": "81_skip_spaces.sy",
+      "status": "SYNTAX_ERROR",
+      "returncode": 0,
+      "signal": "",
+      "stderr": "error:syntax error"
+    },
+    {
+      "file": "82_long_func.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "83_long_array.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "85_long_code.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "87_many_params.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "89_many_globals.sy",
+      "status": "CRASH",
+      "returncode": -6,
+      "signal": "SIGABRT",
+      "stderr": "*** buffer overflow detected ***: terminated"
+    },
+    {
+      "file": "95_float.sy",
+      "status": "SYNTAX_ERROR",
+      "returncode": 0,
+      "signal": "",
+      "stderr": "error:syntax error"
+    }
+  ],
+  "not_implemented_total": 0,
+  "not_implemented_files": [],
+  "slowest": [
+    {
+      "file": "33_while_if_test3.sy",
+      "elapsed_s": 0.029
+    },
+    {
+      "file": "42_empty_stmt.sy",
+      "elapsed_s": 0.029
+    },
+    {
+      "file": "56_sort_test2.sy",
+      "elapsed_s": 0.029
+    },
+    {
+      "file": "86_long_code2.sy",
+      "elapsed_s": 0.028
+    },
+    {
+      "file": "55_sort_test1.sy",
+      "elapsed_s": 0.027
+    },
+    {
+      "file": "57_sort_test3.sy",
+      "elapsed_s": 0.026
+    },
+    {
+      "file": "58_sort_test4.sy",
+      "elapsed_s": 0.025
+    },
+    {
+      "file": "21_if_test2.sy",
+      "elapsed_s": 0.024
+    },
+    {
+      "file": "26_while_test1.sy",
+      "elapsed_s": 0.024
+    },
+    {
+      "file": "60_sort_test6.sy",
+      "elapsed_s": 0.024
+    }
+  ],
+  "total_elapsed_s": 2.82,
+  "generated_at": "2026-12-19 20:46:24"
+}

@@ -1,8 +1,18 @@
 # Local/private/temporary files
 .workbuddy/
+.工作助手_workbuddy/
 _extract/
+提取文本_extract/
 **/archives/duplicates/
-grade_2/acl-recovery/
+2_大二_grade2/权限恢复_acl-recovery/
+
+# 编译原理实验的可重建构建产物（源码、报告与摘要仍需保留）
+2_大二_grade2/编译原理_compilers/**/验证_verification/构建_build/
+2_大二_grade2/编译原理_compilers/**/验证_verification/输出_outputs/
+
+# 含真实姓名/学号的个人提交副本：只放在仓库外，如误放进仓库也不允许提交
+iCoding提交_*_private/
+**/iCoding提交_*_private/
 
 # OS / editor / Python caches
 .DS_Store

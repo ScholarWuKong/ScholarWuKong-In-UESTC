@@ -1,0 +1,12 @@
+t9 = 0 - a
+t10 = 0 / a
+print a
+print a
+print a
+print a
+print a
+print a
+print 0
+print 0
+print t9
+print t10

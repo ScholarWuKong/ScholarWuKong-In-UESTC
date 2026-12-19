@@ -1,0 +1,2 @@
+man_lex: lexical error at line 3, column 9: integer constant '2147483648' is out of 32-bit int range
+man_lex: 1 lexical error(s) found

@@ -1,0 +1,10 @@
+// single line comment
+int a = 1; // trailing comment
+/* block
+   comment with // and * and / inside */
+int b = 2; /* inline */ int c = 3;
+/*/*
+   b = 1;
+   // b = 2
+*/
+return a;

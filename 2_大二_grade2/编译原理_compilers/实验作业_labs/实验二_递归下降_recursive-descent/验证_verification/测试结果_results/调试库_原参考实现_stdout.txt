@@ -1,0 +1,2 @@
+5 当表达式为 a+b*c-d 时，rd_relexp 返回结点的 ivalue 应保存运算符，即为 '+' 或 Y_ADD 
+28 当选择语句类似 while(a+b<c) d = e+100; ，且 result 为 rd_stmt 的返回值时，result->right->ivalue 应该为 '=' 或 Y_ASSIGN，请修改

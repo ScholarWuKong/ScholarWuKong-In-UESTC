@@ -1,0 +1,7 @@
+// crlf line comment
+int main(){
+    int a = 075;
+    /* block
+       comment */
+    return a - -5;
+}

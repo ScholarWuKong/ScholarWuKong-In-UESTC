@@ -1,0 +1,7 @@
+6
+a = 10
+b = a + 1
+a = x
+c = a + 1
+print b
+print c

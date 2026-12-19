@@ -1,0 +1,9 @@
+int main() {
+    int a = 075;
+    int b = 0x1F;
+    int c = a - 0;
+    int d = a - -0;
+    int e = 0 + +0;
+    int f = 0x10 + 010;
+    return a + b + c + d + e + f;
+}

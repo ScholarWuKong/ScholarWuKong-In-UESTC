@@ -1,0 +1,9 @@
+8
+t = 0 / 5
+u = 0 / y
+v = 0 - 5
+w = 0 - y
+print t
+print u
+print v
+print w

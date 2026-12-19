@@ -1,0 +1,2 @@
+man_lex: lexical error at line 2, column 1: unterminated block comment (opened at line 2, column 1)
+man_lex: 1 lexical error(s) found

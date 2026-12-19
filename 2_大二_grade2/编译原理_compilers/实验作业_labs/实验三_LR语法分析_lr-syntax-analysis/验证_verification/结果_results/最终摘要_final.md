@@ -1,0 +1,40 @@
+# 批量测试摘要：最终实现_final
+
+- 生成时间：2026-12-19 20:46:27
+- 分析器：`/mnt/d/ScholarWuKong/.compilers-work/lab3-lr-work/reproduce/final_build/lrparser`
+- 数据目录：`/mnt/d/ScholarWuKong/ScholarWuKong-In-UESTC/2_大二_grade2/编译原理_compilers/实验作业_labs/实验一_词法分析_lexical-analysis/测试数据_test-data`（只读）
+- 目录内文件总数：125，扩展名分布：{'(none)': 1, '.sy': 100, '.in': 24}
+- 实际批跑源程序（*.sy）：100 个；超时阈值 10s/个
+- 总耗时：2.26s
+
+## 状态统计
+
+| 状态 | 数量 | 占比 |
+|---|---:|---:|
+| OK | 100 | 100.0% |
+| **合计** | **100** | 100.0% |
+
+“OK” 指语法分析正常结束且输出了 AST（不表示语义正确）；其中含 `NOT Implemented` 兜底行的用例数：0
+
+## 非 OK 用例
+
+（无）
+
+## 含 NOT Implemented 兜底输出的用例（若有）
+
+（无）
+
+## 最慢的 10 个用例
+
+| 文件 | 耗时(s) |
+|---|---:|
+| 86_long_code2.sy | 0.025 |
+| 84_long_array2.sy | 0.014 |
+| 13_sub2.sy | 0.013 |
+| 82_long_func.sy | 0.013 |
+| 85_long_code.sy | 0.013 |
+| 14_subc.sy | 0.012 |
+| 27_while_test2.sy | 0.012 |
+| 36_op_priority2.sy | 0.012 |
+| 60_sort_test6.sy | 0.012 |
+| 70_dijkstra.sy | 0.012 |

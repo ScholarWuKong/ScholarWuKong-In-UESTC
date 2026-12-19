@@ -1,0 +1,12 @@
+const int N = 4;
+const float PI = 3.14;
+int g = 1, h;
+float ratio = 2.5;
+
+int main() {
+    int a, b = 2;
+    const int local_c = 3;
+    int arr[3];
+    a = b + local_c;
+    return a;
+}

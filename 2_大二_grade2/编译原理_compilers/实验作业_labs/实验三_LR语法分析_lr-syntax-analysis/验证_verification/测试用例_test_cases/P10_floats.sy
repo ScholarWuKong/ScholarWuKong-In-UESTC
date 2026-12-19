@@ -1,0 +1,12 @@
+const float A = 5.5;
+const float B = 03.25, C = 1e-3;
+const float D = 0x1.8p+2, E = 0x.8p+1;
+float scale(float x) {
+    return x * 2. - .5;
+}
+int main() {
+    float r = - -1e1;
+    float arr[4] = {1., 2, 3.5, 4e-2};
+    if (0.5) r = r + arr[0];
+    return 0;
+}

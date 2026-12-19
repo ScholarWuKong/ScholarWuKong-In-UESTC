@@ -1,0 +1,5 @@
+4
+a = x
+b = a + 1
+a = a + b
+print b

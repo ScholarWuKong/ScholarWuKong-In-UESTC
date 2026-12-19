@@ -1,0 +1,16 @@
+int sum_row(int a[], int n) {
+    int s = 0, i = 0;
+    while (i < n) {
+        s = s + a[i];
+        i = i + 1;
+    }
+    return s;
+}
+int pick(int m[][3], int r, int c) {
+    return m[r][c];
+}
+int main() {
+    int x[4] = {1, 2, 3, 4};
+    int y[2][3] = {{1, 2, 3}, {4, 5, 6}};
+    return sum_row(x, 4) + pick(y, 1, 2);
+}

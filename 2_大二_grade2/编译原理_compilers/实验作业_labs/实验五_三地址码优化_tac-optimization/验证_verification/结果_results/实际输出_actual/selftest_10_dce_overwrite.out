@@ -1,0 +1,4 @@
+a = x + y
+b = a * 2
+print b
+print 6

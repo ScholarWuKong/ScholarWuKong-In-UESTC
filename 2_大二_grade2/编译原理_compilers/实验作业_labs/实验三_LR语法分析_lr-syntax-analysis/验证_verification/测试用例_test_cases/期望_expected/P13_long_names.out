@@ -1,0 +1,18 @@
+0VAR_DECL: 'a_very_long_identifier_name_that_exceeds_eight_bytes'
+1INTEGER_LITERAL 1
+0FUNCTION_DECL 'another_extremely_long_function_name_for_testing'
+1PARM_DECL 'parameter_with_a_long_name'
+1COMPOUND_STMT
+2DECL_STMT
+3VAR_DECL: 'local_variable_with_long_name_0123456789'
+4BINARY_OPERATOR '+'
+5DECL_REF_EXPR: 'parameter_with_a_long_name'
+5INTEGER_LITERAL 1
+2RETURN_STMT
+3DECL_REF_EXPR: 'local_variable_with_long_name_0123456789'
+0FUNCTION_DECL 'main'
+1COMPOUND_STMT
+2RETURN_STMT
+3CALL_EXPR
+4DECL_REF_EXPR: 'another_extremely_long_function_name_for_testing'
+4DECL_REF_EXPR: 'a_very_long_identifier_name_that_exceeds_eight_bytes'
