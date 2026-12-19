@@ -8,7 +8,7 @@
 
 | 路径 | 内容 |
 | --- | --- |
-| `题目_problem.md` | 平台题面（已整理为 Markdown，内容未改） |
+| `题目_problem.md` | 平台题面原文（仅将代码放入代码块） |
 | `指导材料_materials/`、`往年参考_previous-years/` | 课程原始材料与往年参考（未修改） |
 | `参考资料_reference/` | Fux-i 2026 AI 初稿的原样快照：`2026AI初稿_代码_code/`、`2026AI初稿_report.docx`、`2026AI初稿_readme.md`；用于与本目录的最终提交对照，不参与提交 |
 | `测试数据_test-data/` | 25 对原始 `.c`/`.ll` 测试数据（**未修改**，运行前后 SHA-256 一致；原始文件均为 CRLF 行尾） |

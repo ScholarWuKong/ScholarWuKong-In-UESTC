@@ -4,6 +4,18 @@
 
 > **最终提交（2026-12-20）**：实验一至实验五均已提交 iCoding，全部全对。下表“整理时实测状态”保留本地验证口径；实验四最终为对齐线上期望文本做了兼容处理，详见其 README 与报告。
 
+### iCoding 平台题序与本目录编号对照
+
+iCoding 页面上的题目顺序与本目录的“实验一～五”编号不同，按题面标题对应如下：
+
+| iCoding 平台顺序 | 题目 | 本目录 |
+| ---: | --- | --- |
+| 1 | LR 语法分析 | [`实验三_LR语法分析_lr-syntax-analysis/`](实验三_LR语法分析_lr-syntax-analysis/) |
+| 2 | 递归下降 | [`实验二_递归下降_recursive-descent/`](实验二_递归下降_recursive-descent/) |
+| 3 | 词法分析 | [`实验一_词法分析_lexical-analysis/`](实验一_词法分析_lexical-analysis/) |
+| 4 | 三地址代码基本块优化器 | [`实验五_三地址码优化_tac-optimization/`](实验五_三地址码优化_tac-optimization/) |
+| 5 | 代码生成 | [`实验四_代码生成_code-generation/`](实验四_代码生成_code-generation/) |
+
 每个实验目录的通用结构：
 
 - `题目_problem.md`：实验题目原文；
