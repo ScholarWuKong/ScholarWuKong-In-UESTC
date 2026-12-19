@@ -21,10 +21,11 @@
 ```text
 编译原理_compilers/
 ├─ README.md                              本文件：长期入口与整理说明
-├─ 学习资料_docs/                         教材、课件、复习、习题答案、规范、手册与模板
+├─ 学习资料_docs/                         教材、课件、复习、同学笔记、习题答案、规范、手册与模板
 │  ├─ 教材_books/                         4 本/版教材（含 flex/bison 中文版与《编译原理（本科教学版）》OCR 版）
 │  ├─ 课程课件_slides/                    邓伏虎老师最新/往期/PDF 课件、课程讲义、周尔强老师资料
 │  ├─ 复习资料_review/                    复习提纲、速成笔记、往年题回忆版、练习题与 2015–2016 试卷
+│  ├─ 同学笔记_classmate-notes/           同学手写笔记（16 页扫描版，从“引言”开始）
 │  ├─ 习题答案_exercises/                 龙书第二版课后习题答案（按章节/习题；含图与少量源码）
 │  ├─ 语言规范_language/                  SysY2022 语言定义、SysY 运行时库
 │  ├─ 工具手册_manuals/                   Flex 手册
@@ -49,6 +50,7 @@
 | --- | --- |
 | 上课听不懂/第一次学 | `课程课件_slides/邓伏虎_最新课件_deng-fuhu-latest/` → `教材_books/` |
 | 期末复习 | `复习资料_review/`（注意往年题/笔记可能有错，不要只背答案） |
+| 想参考同学整理的手写笔记 | `同学笔记_classmate-notes/`（个人理解，可能有笔误，请以课件/教材为准） |
 | 课后题不会 | `习题答案_exercises/龙书第二版答案_dragon-book-2e-solutions/`（先自己做再对照） |
 | 做实验/看实现 | `实验作业_labs/实验X.../题目_problem.md`、`指导材料_materials/`、`提交_submission/` |
 | 验证实验代码 | 各实验的 `验证_verification/` 与 `README.md`（命令均在 WSL 实测过） |
@@ -101,6 +103,7 @@ sudo apt-get install -y flex bison clang llvm
 ## 资料出处与致谢
 
 - 题目、教师课件、报告模板、测试数据与原始压缩包来自任课教师发放的课程资料；
+- 2026-12-20 新增 `学习资料_docs/同学笔记_classmate-notes/01_引言_同学手写笔记_16页.pdf`：由同学整理提供的手写扫描笔记，原文件名 `夸克扫描王_引言.pdf`（未改动内容，仅重命名归档）；仅供课程学习交流；
 - 2026-12-19 补充了来自 [Fux-i/Learning-In-UESTC](https://github.com/Fux-i/Learning-In-UESTC)（本地副本）的课件、复习资料、龙书习题答案与参考文档；Fux-i 的编译原理参考实现分发在各实验的 `参考实现_reference/`、`参考程序_examples/`；
 - 实验二本地验证参考了 [PLUS-WAVE/A-UESTCer-s-Code](https://github.com/PLUS-WAVE/A-UESTCer-s-Code) 与 [guystone233/Compiler_Experiment_UESTC](https://github.com/guystone233/Compiler_Experiment_UESTC) 的公开资料；
 - 参考实现仅用于对照与查错，最终代码的修复、实测与报告见各实验 `提交_submission/` 和 `验证_verification/`；
