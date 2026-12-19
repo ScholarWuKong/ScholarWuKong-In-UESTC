@@ -31,7 +31,7 @@
 
 ```text
 实验五_三地址码优化_tac-optimization/
-├── 题目_problem.md
+├── 题目_problem.md                          （平台题面，已整理为 Markdown）
 ├── 测试数据_test-data/公开样例_public-samples/   （opt.2 / 8 / 12 / 18 的 .in/.out，未改动）
 ├── README.md
 ├── 提交_submission/

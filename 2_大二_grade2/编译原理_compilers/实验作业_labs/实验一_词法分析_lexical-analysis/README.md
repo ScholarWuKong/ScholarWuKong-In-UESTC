@@ -2,6 +2,8 @@
 
 本目录是《编译技术（编译原理）》实验一“词法分析”的完整交付。实现了一个自包含的 Flex 词法分析器 `auto_lex.l`，并按陈安龙老师《实验1 词法分析.pdf》第 4 页的提交清单额外实现了纯 C 手写扫描器 `man_lex.c`；两者采用同一套单词表、数值属性、注释/空白、符号折叠与诊断规则，互为交叉验证。全部测试均在 WSL Ubuntu 中用 `flex 2.6.4` + `gcc 11.4.0` 实际构建并运行。
 
+> **iCoding 上传警告**：`auto_lex.l` 与 `man_lex.c` **各自都定义了 `int main()`**，不能放在同一次编译里。iCoding 词法分析页只需上传 `auto_lex.l` + 实验报告；若把 `man_lex.c` 一起上传，平台将 `lex.yy.c` 与它一起链接时会报 `multiple definition of 'main'`（即“编译时出错”）。`man_lex.c` 只在老师另有“手写识别程序”独立入口时单独提交。
+
 ## 1. 提交依据与结论速览
 
 | 项目 | 结果 |
@@ -9,7 +11,7 @@
 | iCoding 题面 | 要求 `auto_lex.l`（及实验报告）；本目录已提供 |
 | 陈安龙《实验1 词法分析.pdf》第 4 页 | 还要求“手动识别程序 `man_lex.c`”；为防漏交，已额外实现并实测 |
 | 另一份课件（邓伏虎） | 只列 `auto_lex.l` |
-| 结论 | 题面只要求 `auto_lex.l`；课件还要求 `man_lex.c`，因此**两者都准备** |
+| 结论 | 题面只要求 `auto_lex.l`；课件还要求 `man_lex.c`，因此**两者都准备，但不要一起上传**（各含一个 `main`） |
 | 构建 | `flex auto_lex.l && gcc -o auto_lex lex.yy.c` 通过；`gcc -Wall -Wextra -O2 -o man_lex man_lex.c` 通过；均零告警 |
 | 全量测试 | 125 个条目（100 `.sy` + 24 `.in` + 1 空 `.gitkeep`）全部不崩溃；100/100 `.sy` 退出 0、stderr 为空、零非法字符诊断 |
 | 两实现一致性 | 125/125 条目的 stdout 逐字节一致；前缀归一后的 stderr 与退出码也一致 |
@@ -24,13 +26,13 @@
 ```text
 实验一_词法分析_lexical-analysis/
 ├── README.md                              ← 本文件
-├── 题目_problem.md                        ← 原始题面（未改动）
+├── 题目_problem.md                        ← 平台题面（已整理为 Markdown）
 ├── 参考程序_examples/                     ← 原始参考程序与 token.h（未改动）
 ├── 指导材料_materials/                    ← 原始指导 PDF/PPTX/笔记（未改动）
 ├── 测试数据_test-data/                    ← 原始 125 个条目（未改动）
 ├── 提交_submission/
 │   ├── auto_lex.l                         ← Flex 自动识别程序（单文件自包含）
-│   ├── man_lex.c                          ← 纯 C 手写识别程序
+│   ├── man_lex.c                          ← 纯 C 手写识别程序（已有 main；勿与 auto_lex.l 一起上传）
 │   └── 实验一_词法分析_实验报告.docx      ← 实验报告（16 页）
 └── 验证_verification/
     ├── run_verification.sh                ← 一键复现：构建 + 全量验证 + 结果摘要

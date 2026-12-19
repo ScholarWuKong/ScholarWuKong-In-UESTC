@@ -8,7 +8,8 @@
 
 | 路径 | 说明 |
 |---|---|
-| `题目_problem.md`、`指导材料_materials/`、`原始模板_original-template/`、`参考实现_reference/` | 原始材料，**未修改** |
+| `题目_problem.md` | 平台题面（按 iCoding 文字整理为 Markdown，内容未改） |
+| `指导材料_materials/`、`原始模板_original-template/`、`参考实现_reference/` | 原始材料，**未修改** |
 | `提交_submission/` | 最终提交：`lrparser.y`、`lrlex.l`、`ast.c`、`ast.h`、`main.c`、`node_type.h`、`Makefile`、`实验三_LR语法分析_实验报告.docx` |
 | `验证_verification/脚本_scripts/` | `reproduce_all.sh`（一键复现）、`run_batch.py`、`compare_runs.py`、`run_directed.py`、`build_report_docx.py` |
 | `验证_verification/测试用例_test_cases/` | 15 个正向 `.sy`（`P01`–`P15`）+ 6 个负向 `.sy`（`N01`–`N06`）+ `期望_expected/` |
