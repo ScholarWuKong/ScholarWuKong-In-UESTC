@@ -61,7 +61,7 @@
 | 一 | Flex 词法分析 | `auto_lex.l`（另备手写 `man_lex.c`） | 316/316 检查通过；100/100 `.sy` 零诊断；Flex 与手写 125/125 一致 | [实验一报告](实验作业_labs/实验一_词法分析_lexical-analysis/提交_submission/实验一_词法分析_实验报告.docx) |
 | 二 | 递归下降语法分析 | `rd_parser.c`（干净版）、`rd_parser_annotated.c`（学习版） | 自建 harness 57/57；官方风格旧调试库 18/20（与 100 分参考同项同分，差异见 README） | [实验二报告](实验作业_labs/实验二_递归下降_recursive-descent/提交_submission/实验二_递归下降_实验报告.docx) |
 | 三 | LR 语法分析 | `lrlex.l`、`lrparser.y`、AST 源码 | 100/100 `.sy` 解析成功；ASan+UBSan 100/100；定向用例 21/21 | [实验三报告](实验作业_labs/实验三_LR语法分析_lr-syntax-analysis/提交_submission/实验三_LR语法分析_实验报告.docx) |
-| 四 | 代码生成 | 2026 版 `.c/.h/.l/.y`、`Makefile` | 25/25 生成合法 LLVM IR、25/25 执行语义与 C 一致；20/25 与原始期望文本一致（2026-12-20 修正 `__ret` 条件后） | [实验四报告](实验作业_labs/实验四_代码生成_code-generation/提交_submission/实验四_代码生成_实验报告.docx) |
+| 四 | 代码生成 | 2026 版 `.c/.h/.l/.y`、`Makefile` | iCoding 25/25 全对（2026-12-20 最终兼容版）；本地严格 IR/语义 23/25（25/26 按期望文本保留其非法写法）、文本一致 22/25；严格合法初版为 25/25 IR 有效且语义一致 | [实验四报告](实验作业_labs/实验四_代码生成_code-generation/提交_submission/实验四_代码生成_实验报告.docx) |
 | 五 | 三地址码基本块优化（按现有资料编号） | `tac_optimizer.c`（干净版）、`tac_optimizer_annotated.c`（学习版） | 公开样例 4/4、自测 33/33、随机差分与语义验证 1000/1000、3000 行压力通过 | [实验五报告](实验作业_labs/实验五_三地址码优化_tac-optimization/提交_submission/实验五_三地址码优化_实验报告.docx) |
 
 ### 关于两份 C 文件

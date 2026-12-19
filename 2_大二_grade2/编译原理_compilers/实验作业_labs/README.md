@@ -2,6 +2,8 @@
 
 本目录放编译原理实验的最终代码、报告与可复现验证。整理对应 **2026 秋季学期**；实验版本/提交要求以当学期教师与平台为准。
 
+> **最终提交（2026-12-20）**：实验一至实验五均已提交 iCoding，全部全对。下表“整理时实测状态”保留本地验证口径；实验四最终为对齐线上期望文本做了兼容处理，详见其 README 与报告。
+
 每个实验目录的通用结构：
 
 - `题目_problem.md`：实验题目原文；
@@ -17,7 +19,7 @@
 | [`实验一_词法分析_lexical-analysis/`](实验一_词法分析_lexical-analysis/) | Flex 词法分析 | `auto_lex.l`、手写 `man_lex.c`、实验报告 | 316/316 项检查通过 |
 | [`实验二_递归下降_recursive-descent/`](实验二_递归下降_recursive-descent/) | 递归下降语法分析 | 干净版 `rd_parser.c`、学习版 `rd_parser_annotated.c`、实验报告 | 自建 57/57；旧调试库 18/20（与参考同项） |
 | [`实验三_LR语法分析_lr-syntax-analysis/`](实验三_LR语法分析_lr-syntax-analysis/) | Bison LR 语法分析 | `lrlex.l`、`lrparser.y`、AST 源码、实验报告 | 100/100 `.sy` 通过，ASan 干净 |
-| [`实验四_代码生成_code-generation/`](实验四_代码生成_code-generation/) | AST → LLVM IR | 2026 代码生成源码、实验报告 | 25/25 语义通过；已知限制见 README |
+| [`实验四_代码生成_code-generation/`](实验四_代码生成_code-generation/) | AST → LLVM IR | 2026 代码生成源码、实验报告 | iCoding 25/25 全对；本地严格 IR/语义 23/25（25/26 复现期望缺陷）、文本 22/25；已知限制见 README |
 | [`实验五_三地址码优化_tac-optimization/`](实验五_三地址码优化_tac-optimization/) | 基本块内五类优化 | 干净版 `tac_optimizer.c`、学习版 `tac_optimizer_annotated.c`、实验报告 | 公开 4/4，自测 33/33，随机 1000/1000 |
 
 ## 关于实验二、实验五的两份 C 文件
