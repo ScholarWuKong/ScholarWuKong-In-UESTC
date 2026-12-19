@@ -8,9 +8,11 @@ _extract/
 2_大二_grade2/编译原理_compilers/**/验证_verification/构建_build/
 2_大二_grade2/编译原理_compilers/**/验证_verification/输出_outputs/
 
-# 含真实姓名/学号的个人提交副本：只放在仓库外，如误放进仓库也不允许提交
+# 含真实姓名/学号的个人提交副本：不随公开仓库提交（现位于 编译原理_compilers/ 内）
 iCoding提交_*_private/
 **/iCoding提交_*_private/
+2_大二_grade2/编译原理_compilers/iCoding提交_*_private/
+**/iCoding提交_*_private/**
 
 # OS / editor / Python caches
 .DS_Store

@@ -23,7 +23,7 @@
 
 - 编译：Windows 宿主机 gcc 15.2.0（`-O2 -std=c11 -Wall -Wextra -Wpedantic -Werror`，零告警）；WSL Ubuntu 22.04 gcc 11.4.0 + GNU Make 4.3 复验公开样例 4/4。
 - 构建产物放在课程外 `D:\ScholarWuKong\.compilers-work\lab5-tac\`；`提交_submission/` **不含任何二进制或临时文件**。
-- 公开版报告的封面个人信息留空；带真实信息的个人提交版另存于仓库外，不随本公开目录发布。
+- 公开版报告的封面个人信息留空；带真实信息的个人提交版另存于本机被 `.gitignore` 忽略的 `iCoding提交_*_private/` 目录，不随本公开目录发布。
 
 ## 目录结构
 

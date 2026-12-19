@@ -1,6 +1,6 @@
 # 实验四 代码生成（Code Generation）
 
-本目录是编译原理实验四「代码生成」的完整交付：在实验三 AST 的基础上，把 C 子集翻译为 LLVM IR；代码位于 `提交_submission/`，验证脚本、真实测试记录与报告源稿位于 `验证_verification/`。公开版报告封面个人信息留空（个人提交版另存于仓库外）。
+本目录是编译原理实验四「代码生成」的完整交付：在实验三 AST 的基础上，把 C 子集翻译为 LLVM IR；代码位于 `提交_submission/`，验证脚本、真实测试记录与报告源稿位于 `验证_verification/`。公开版报告封面个人信息留空（个人提交版另存于本机被 `.gitignore` 忽略的 `iCoding提交_*_private/` 目录）。
 
 > **2026-12-20 最终提交结果：iCoding 25/25 全部通过。** 按两轮反馈修正：① `22_if_test3` 等单 `return` 的 if/while 函数多出 `__ret` 槽 → `__ret` 改为仅多 `return` 函数使用（`main` 仍保留入口槽），单 `return` 直接 `ret`；② 为对齐 `25_while_if`、`26_while_test1` 的期望文本，`while` 回边追加 `!llvm.loop !6/!8` 引用，变量实参的 `putint` 写成 `call @putint(i32 %r)`。25/26 的原始期望自身非法（缺返回类型/未定义元数据），按其文本输出后本地严格 `llvm-as`/`lli` 为 **23/25**、规范化文本一致 **22/25**；iCoding 按输出文本判定，最终全对。需要严格合法 IR 版本可回看 commit `ef8385d`（25/25 IR 有效、语义一致，文本 20/25）。
 
