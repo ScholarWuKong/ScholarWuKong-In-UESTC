@@ -1,6 +1,6 @@
 # 递归下降
 
-> 题目来源：iCoding 课程页面。以下按平台题面整理为 Markdown；如与平台显示不一致，以平台为准。
+> 以下为 iCoding 平台题面原文（保留原措辞与标点）。
 
 请在本页面最下方上传实验所有源代码及实验报告（这里的源代码是指已经完成，但没有通过下面在线测试的代码）
 
@@ -67,30 +67,5 @@ struct _ast{
 
 past newAstNode();// 创建一个结点
 past newID(char* value); //创建一个结点，并将结点中的 svalue 设置为 value
-past newInt(int value); //创建一个结点，并将结点中的 ivalue 设置为 value`
-```
-
-```c
-
-
-#include "rdlab2.h"
-
-past rd_call_paras(){
-	// 代码实现
-	return NULL;
-}
-
-
-past rd_relexp(){
-	// 代码实现
-	return NULL;
-}
-
-
-past rd_stmt(){
-	// 代码实现
-	return NULL;
-}
-
-
+past newInt(int value); //创建一个结点，并将结点中的 ivalue 设置为 value
 ```

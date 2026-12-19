@@ -26,7 +26,7 @@
 ```text
 实验一_词法分析_lexical-analysis/
 ├── README.md                              ← 本文件
-├── 题目_problem.md                        ← 平台题面（已整理为 Markdown）
+├── 题目_problem.md                        ← 平台题面原文（仅将代码放入代码块）
 ├── 参考程序_examples/                     ← 原始参考程序与 token.h（未改动）
 ├── 指导材料_materials/                    ← 原始指导 PDF/PPTX/笔记（未改动）
 ├── 测试数据_test-data/                    ← 原始 125 个条目（未改动）

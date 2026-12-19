@@ -26,7 +26,7 @@
 
 ```text
 实验二_递归下降_recursive-descent/
-├─ 题目_problem.md                          # 平台题面（已整理为 Markdown）
+├─ 题目_problem.md                          # 平台题面原文（仅将代码放入代码块）
 ├─ README.md                                # 本文件
 ├─ 指导材料_materials/                       # 原 PPT / 参考笔记（未改动）
 ├─ 参考实现_reference/0_100-score-reference.c # 原 100 分参考实现（未改动；仅作对照）
