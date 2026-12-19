@@ -1,6 +1,6 @@
 {
   "label": "最终_final",
-  "started": "2026-12-19 20:44:54 +0800",
+  "started": "2026-12-20 02:01:21 +0800",
   "lab_dir": "/mnt/d/ScholarWuKong/ScholarWuKong-In-UESTC/2_大二_grade2/编译原理_compilers/实验作业_labs/实验四_代码生成_code-generation",
   "out_dir": "/mnt/d/ScholarWuKong/ScholarWuKong-In-UESTC/2_大二_grade2/编译原理_compilers/实验作业_labs/实验四_代码生成_code-generation/验证_verification/输出_outputs/最终_final",
   "tools": {
@@ -641,9 +641,9 @@
       "ref_stdout": "",
       "semantic_ok": true,
       "expected_ir_valid": true,
-      "text_equal": false,
-      "diff_added": 26,
-      "diff_removed": 20,
+      "text_equal": true,
+      "diff_added": 0,
+      "diff_removed": 0,
       "uses_putint": false,
       "generated_has_putint_decl": false,
       "expected_has_putint_decl": false,
@@ -667,8 +667,8 @@
       "semantic_ok": true,
       "expected_ir_valid": true,
       "text_equal": false,
-      "diff_added": 26,
-      "diff_removed": 21,
+      "diff_added": 0,
+      "diff_removed": 1,
       "uses_putint": false,
       "generated_has_putint_decl": false,
       "expected_has_putint_decl": false,
@@ -691,9 +691,9 @@
       "ref_stdout": "",
       "semantic_ok": true,
       "expected_ir_valid": true,
-      "text_equal": false,
-      "diff_added": 27,
-      "diff_removed": 21,
+      "text_equal": true,
+      "diff_added": 0,
+      "diff_removed": 0,
       "uses_putint": false,
       "generated_has_putint_decl": false,
       "expected_has_putint_decl": false,
@@ -717,8 +717,8 @@
       "semantic_ok": true,
       "expected_ir_valid": false,
       "text_equal": false,
-      "diff_added": 48,
-      "diff_removed": 40,
+      "diff_added": 4,
+      "diff_removed": 2,
       "uses_putint": true,
       "generated_has_putint_decl": true,
       "expected_has_putint_decl": false,
@@ -742,8 +742,8 @@
       "semantic_ok": true,
       "expected_ir_valid": false,
       "text_equal": false,
-      "diff_added": 35,
-      "diff_removed": 29,
+      "diff_added": 2,
+      "diff_removed": 2,
       "uses_putint": false,
       "generated_has_putint_decl": false,
       "expected_has_putint_decl": false,
@@ -809,13 +809,13 @@
       "id": "缺失文件",
       "goal": "文件参数不存在：退出码 2 且 stderr 提示无法打开",
       "passed": true,
-      "detail": "calc_rc=2, stderr=Error: cannot open input file '/mnt/d/ScholarWuKong/ScholarWuKong-In-UESTC/2_大二_grade2/编译原理_compilers/实…"
+      "detail": "calc_rc=2, stderr=Error: cannot open input file '/mnt/d/ScholarWuKong/ScholarWuKong-In-UESTC/2_大二_grade2/编译原理_compile…"
     },
     {
       "id": "多余参数",
       "goal": "多于一个文件参数：退出码 2 且打印 Usage",
       "passed": true,
-      "detail": "calc_rc=2, stderr=Usage: /mnt/d/ScholarWuKong/ScholarWuKong-In-UESTC/2_大二_grade2/编译原理_compilers/实验作业_labs/实验四_代码生成_code-g…"
+      "detail": "calc_rc=2, stderr=Usage: /mnt/d/ScholarWuKong/ScholarWuKong-In-UESTC/2_大二_grade2/编译原理_compilers/实验作业_labs/实验四_代码生成_co…"
     },
     {
       "id": "--help",
@@ -851,7 +851,7 @@
     "calc_ok": 25,
     "ir_valid": 25,
     "semantic_ok": 25,
-    "text_equal": 18,
+    "text_equal": 20,
     "expected_ir_valid": 22,
     "expected_invalid": [
       "21_if_test2",
@@ -861,9 +861,7 @@
     "text_different": [
       "10_var_defn_func",
       "21_if_test2",
-      "22_if_test3",
       "23_if_test4",
-      "24_if_test5",
       "25_while_if",
       "26_while_test1"
     ],
@@ -890,54 +888,5 @@
     "robust_total": 14,
     "robust_passed": 14,
     "testdata_unchanged": true
-  },
-  "baseline": {
-    "path": "/mnt/d/ScholarWuKong/ScholarWuKong-In-UESTC/2_大二_grade2/编译原理_compilers/实验作业_labs/实验四_代码生成_code-generation/验证_verification/输出_outputs/基线_baseline/汇总_summary.json",
-    "label": "基线",
-    "stats": {
-      "total": 25,
-      "calc_ok": 25,
-      "ir_valid": 23,
-      "semantic_ok": 23,
-      "text_equal": 18,
-      "expected_ir_valid": 22,
-      "expected_invalid": [
-        "21_if_test2",
-        "25_while_if",
-        "26_while_test1"
-      ],
-      "text_different": [
-        "10_var_defn_func",
-        "21_if_test2",
-        "22_if_test3",
-        "23_if_test4",
-        "24_if_test5",
-        "25_while_if",
-        "26_while_test1"
-      ],
-      "putint_samples": [
-        {
-          "name": "21_if_test2",
-          "generated_has_decl": false,
-          "expected_has_decl": false,
-          "ir_valid": false,
-          "semantic_ok": false,
-          "lli_stdout": "",
-          "ref_stdout": "-5"
-        },
-        {
-          "name": "25_while_if",
-          "generated_has_decl": false,
-          "expected_has_decl": false,
-          "ir_valid": false,
-          "semantic_ok": false,
-          "lli_stdout": "",
-          "ref_stdout": "88"
-        }
-      ],
-      "robust_total": 14,
-      "robust_passed": 14,
-      "testdata_unchanged": true
-    }
   }
 }

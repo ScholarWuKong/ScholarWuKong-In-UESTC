@@ -1116,7 +1116,9 @@ int genFuncDef(ast* pointer) {
     int is_complex = 0;
     int return_count = count_return(pointer->right);
     
-    if (return_count > 1 || contains_control_flow(pointer->right)) {
+    /* 只有多个 return 才需要 __ret 汇合出口；含 if/while 但只有一个 return 的函数
+     * 直接在 return 处 ret，避免多出 alloca / 汇合块导致寄存器编号偏移。 */
+    if (return_count > 1) {
         is_complex = 1;
     }
 
