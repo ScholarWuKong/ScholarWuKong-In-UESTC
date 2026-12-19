@@ -325,7 +325,14 @@ past rd_primary_exp(void)
     }
 
     if (cur_token.token == num_INT) {
-        past node = newInt(cur_token.attr.ivalue);
+        /* 不直接调用 newInt：部分平台/调试库里的 newInt 是空实现，会返回 NULL；
+         * 改用 newAstNode 手工填 INTEGER_LITERAL，效果相同且更稳妥。 */
+        past node = newAstNode();
+        if (node == NULL) {
+            return NULL;
+        }
+        node->nodeType = INTEGER_LITERAL;
+        node->ivalue = cur_token.attr.ivalue;
         advance();
         return node;
     }

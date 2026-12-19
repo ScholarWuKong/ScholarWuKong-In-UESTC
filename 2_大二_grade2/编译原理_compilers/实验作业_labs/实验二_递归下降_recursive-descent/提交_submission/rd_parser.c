@@ -238,7 +238,12 @@ past rd_primary_exp(void)
     }
 
     if (cur_token.token == num_INT) {
-        past node = newInt(cur_token.attr.ivalue);
+        past node = newAstNode();
+        if (node == NULL) {
+            return NULL;
+        }
+        node->nodeType = INTEGER_LITERAL;
+        node->ivalue = cur_token.attr.ivalue;
         advance();
         return node;
     }

@@ -4,6 +4,8 @@
 > 同目录 `提交_submission/rd_parser_annotated.c` 是代码相同、带详细中文注释的学习版，**不要上传**。
 > `验证_verification/` 全部是本地可重复验证材料（不提交 icoding）。
 
+> **2026-12-20 iCoding 实测修正**：线上测试曾把 `rd_relexp` / `rd_call_paras` 全部判为返回 NULL，现象与调试库 `newInt` 为空实现完全一致。最终代码已**不再调用 `newInt`**，整数字面量改为 `newAstNode()` + `INTEGER_LITERAL`/`ivalue` 构造；本地 57/57 与调试库 18/20 结果保持不变（后者的 #5/#28 是已知口径差异）。
+
 ## 一、交付清单（先看这里）
 
 | 交付物 | 路径 | 状态 |
@@ -129,13 +131,14 @@ C:\Users\lenovo\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python
 4. **AST 约定**：`if_cond` 仅用于 if；并列关系用 `next`（实参、块语句、数组下标）；while 的
    `left`=条件、`right`=体；if 的 `if_cond`=条件、`left`=then、`right`=else（无 else 为 NULL）；
    引用 `DECL_REF_EXPR`（`svalue`，`left`=下标链）；二元/赋值 `BINARY_OPERATOR`；
-   一元 `UNARY_OPERATOR`；调用 `CALL_EXPR`（`svalue`+`left` 实参链）；整数字面量 `newInt`；
+   一元 `UNARY_OPERATOR`；调用 `CALL_EXPR`（`svalue`+`left` 实参链）；整数字面量用 `newAstNode()` 构造（不使用不可靠的 `newInt()`）；
    浮点 `FLOATING_LITERAL`（修复参考的“advance 后读 fvalue + 不设 nodeType”）；块 `COMPOUND_STMT`。
 5. **在参考实现上做的修复/增强**（均有实测支撑，详见报告 5.2 / 6.5）：
    - 浮点字面量：先保存 `fvalue` 再 `advance()`，并设 `FLOATING_LITERAL`；
    - 函数调用：修复不可达分支、消费 `)`、`args` 初始化（参考的 `params` 未初始化 gcc 警告）；
    - 补齐 `Exp ';'`（函数调用语句/表达式语句）与空实参调用；
    - 括号表达式、条件、then/else/while body、`return` 等严格匹配，拒绝非法输入；
+   - 整数字面量不再调用 `newInt()`，改为 `newAstNode()` 后设置 `nodeType=INTEGER_LITERAL`、`ivalue`；
    - 数组下标按非终结符自然约定调用 `rd_array_subscripts()`；块按自然约定交给 `rd_block()`；
    - 一元运算用 `UNARY_OPERATOR`；调用用 `CALL_EXPR`；
    - 赋值保留 `Y_ASSIGN`；Add/Mul 保留左结合（**不迎合**旧调试库 #5/#28，见下）。
@@ -178,9 +181,11 @@ return/赋值/数组下标 6、一元/括号/浮点 4、函数调用 6、关系/
    `rd_stmt()` 的 `Y_LBRACKET` 分支与 `rd_primary_exp()`/`rd_stmt()` 中对 `rd_array_subscripts` 的调用位置。
    **这是提交前最需要向课程确认的一点。** 参考实现在本 harness 下块/数组用例失败，正是这个
    约定差异，不能据此断言官方平台上参考一定失败（其 2024 评分 100）。
-3. **调试库有缺陷**：`librdlab2.a` 的 `newInt` 反汇编只有 `ret`（空实现）→ 直接链接运行会在库内
-   SIGSEGV；我们注入本地 `newInt` 兼容桩才跑通 20 条断言（桩不在提交源码）。其 `rd_block`、
-   `rd_array_subscripts` 也是恒 NULL 的桩，且只含 20 条函数级断言；**不能覆盖块/数组/整程序/错误输入**。
+3. **调试库有缺陷 / `newInt`**：`librdlab2.a` 的 `newInt` 反汇编只有 `ret`（空实现）→ 直接链接运行会在库内
+   SIGSEGV；我们注入本地 `newInt` 兼容桩才跑通 20 条断言（桩不在提交源码）。2026-12-20 的 iCoding 实测反馈
+   也表现为 `rd_relexp`/`rd_call_paras` 全部返回 NULL，与 `newInt` 不可用时的现象一致——**最终提交代码已不调用
+   `newInt`**（改为 `newAstNode()` 手工构造整数字面量），因此不受该缺陷影响。另，其 `rd_block`、
+   `rd_array_subscripts` 是恒 NULL 的桩，且只含 20 条函数级断言；**不能覆盖块/数组/整程序/错误输入**。
 4. **调试库 #5/#28 口径差异**：见第四节第 6 点。最终实现不迁就它们；若课程当前评测仍按 #5 要求
    右结合树，则需按课程说明调整（但会偏离 `sysy.y` 左递归与参考实现）。
 5. **AST 约定细节**：一元用 `UNARY_OPERATOR`（参考用 BINARY_OPERATOR+left NULL）；调用用
@@ -195,8 +200,8 @@ return/赋值/数组下标 6、一元/括号/浮点 4、函数调用 6、关系/
    覆盖所有非法输入；`;` 返回 NULL 使调用方需配合记号下标是否前进判断成败（实现内部已这样用）。
 8. **内存/深度**：回溯试探与 AST 均不释放（与参考一致，评测进程短生命周期）；未跑 ASan/Valgrind；
    极长右递归链/括号可能栈溢出。
-9. **`newInt` 的真实平台行为未知**：本地调试库的 `newInt` 为空实现，故用兼容桩；若官方
-   `newInt` 行为不同（不设 `INTEGER_LITERAL`），`rd_primary_exp` 需相应调整（例如自行设置）。
+9. **`newInt` 平台行为（已规避）**：本地调试库的 `newInt` 为空实现；线上反馈与之一致。最终实现已改为
+   `newAstNode()` + `INTEGER_LITERAL`/`ivalue` 手工构造整数字面量，不再依赖平台 `newInt` 是否可用。
 10. **报告个人信息栏留空**：姓名/学号/班级/指导教师/日期未填写，提交前由本人补填。
 
 ## 七、提交/使用前需要确认的事项
