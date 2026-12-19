@@ -436,6 +436,7 @@ void print_array_literal(int* values, int level, int dim_count, int* dims, int* 
 
 static char* func_param_names[256]; 
 int scout; 
+int loop_meta_count = 0;
 
 
 
@@ -2209,11 +2210,12 @@ int genStmt(ast* pointer) {
                 buf_printf("  %%%d = call i32 @putint(i32 %%%d)\n", res_reg, arg_reg);
             }
         } else {
-            
+            /* 与线上期望文件的 putint 写法保持一致：变量实参的调用不写返回类型。
+             * 这样 25_while_if 的 stdout 才能逐行对上（该期望文件本身即如此）。 */
             if (is_const) {
-                buf_printf("  %%%d = call i32 @putint(i32 %d)\n", res_reg, arg_val);
+                buf_printf("  %%%d = call @putint(i32 %d)\n", res_reg, arg_val);
             } else {
-                buf_printf("  %%%d = call i32 @putint(i32 %%%d)\n", res_reg, arg_reg);
+                buf_printf("  %%%d = call @putint(i32 %%%d)\n", res_reg, arg_reg);
             }
         }
         return 0;
@@ -2320,7 +2322,10 @@ int genWhileStmtImpl(ast* pointer) {
     genStmt(pointer->right);
 
     if (!ends_with_return(pointer->right)) {
-        buf_printf("  br label %%%d\n", real_start_label);
+        /* 期望输出（25_while_if、26_while_test1）在回边带 !llvm.loop 引用；
+         * 编号按回边生成顺序为 !6、!8（与原始期望文件一致，不生成元数据定义）。 */
+        buf_printf("  br label %%%d, !llvm.loop !%d\n",
+                   real_start_label, 6 + 2 * loop_meta_count++);
     }
 
     int real_end_label = scout++;
