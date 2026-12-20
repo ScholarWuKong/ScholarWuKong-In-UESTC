@@ -9,7 +9,7 @@
 1. 先看 [`课程课件_slides/邓伏虎_最新课件_deng-fuhu-latest/`](课程课件_slides/邓伏虎_最新课件_deng-fuhu-latest/) 的 7 章 PPT，建立整体框架；
 2. 需要更仔细地推导或查阅印刷版时，看 [`课程课件_slides/邓伏虎_PDF讲义_deng-fuhu-pdfs/`](课程课件_slides/邓伏虎_PDF讲义_deng-fuhu-pdfs/) 或 [`课程课件_slides/课程讲义_course-handouts/`](课程课件_slides/课程讲义_course-handouts/)；
 3. 做课后题时看 [`习题答案_exercises/龙书第二版答案_dragon-book-2e-solutions/`](习题答案_exercises/龙书第二版答案_dragon-book-2e-solutions/)；
-4. 期末复习先打开 [`复习资料_review/期末复习工作台_final-review/编译原理_期末复习工作台.html`](复习资料_review/期末复习工作台_final-review/编译原理_期末复习工作台.html)（按第1–7章零基础详细讲义 + 模拟卷 + 速记）；其他资料看 [`复习资料_review/`](复习资料_review/)；做实验看 [`实验作业_labs/`](../实验作业_labs/)。
+4. 期末复习先打开 [`复习资料_review/期末复习工作台_final-review/编译原理_期末复习工作台.html`](复习资料_review/期末复习工作台_final-review/编译原理_期末复习工作台.html)（按第1–7章零基础详细讲义 + **逐节 PPT 出处与原页对照** + 笔记/搜索 + 模拟卷 + 速记；需保留同目录 `工作台资源/`）；其他资料看 [`复习资料_review/`](复习资料_review/)；做实验看 [`实验作业_labs/`](../实验作业_labs/)。
 5. 想参考同学整理的手写速览时看 [`同学笔记_classmate-notes/`](同学笔记_classmate-notes/)（个人笔记，仅作辅助）。
 
 ## 目录索引
