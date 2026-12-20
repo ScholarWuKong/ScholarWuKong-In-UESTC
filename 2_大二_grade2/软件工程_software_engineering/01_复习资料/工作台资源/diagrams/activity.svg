@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 930" role="img" aria-label="图书借阅系统借书活动图">
+<defs>
+  <marker id="ac-fill" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#15596a"/></marker>
+  <style>
+    .act { fill: #eef8f8; stroke: #15596a; stroke-width: 2.2; }
+    .decision { fill: #fff8e8; stroke: #a77b2e; stroke-width: 2.2; }
+    .bar { fill: #15596a; }
+    .start { fill: #1d3038; }
+    .end { fill: #fff; stroke: #1d3038; stroke-width: 2.4; }
+    .end-in { fill: #1d3038; }
+    .t { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 16px; fill: #1d3038; text-anchor: middle; dominant-baseline: middle; }
+    .small { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 13px; fill: #5d6f76; text-anchor: middle; }
+    .lab { font-family: "Microsoft YaHei", sans-serif; font-size: 14px; font-weight: 600; fill: #a77b2e; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+    .lane-title { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 18px; font-weight: 700; fill: #1d3038; text-anchor: middle; }
+    .lane-sub { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 12px; fill: #5d6f76; text-anchor: middle; }
+    .flow { fill: none; stroke: #15596a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  </style>
+</defs>
+<rect width="1140" height="930" fill="#ffffff"/>
+<rect x="20" y="20" width="170" height="895" fill="#fbfdfd" stroke="#15596a" stroke-width="2"/>
+<rect x="20" y="20" width="170" height="46" fill="#e4f1f2" stroke="#15596a" stroke-width="2"/>
+<text x="105.0" y="40" class="lane-title">读者</text>
+<text x="105.0" y="58" class="lane-sub">Reader</text>
+<rect x="200" y="20" width="520" height="895" fill="#f5faf9" stroke="#15596a" stroke-width="2"/>
+<rect x="200" y="20" width="520" height="46" fill="#e4f1f2" stroke="#15596a" stroke-width="2"/>
+<text x="460.0" y="40" class="lane-title">借阅界面 / 借阅管理器</text>
+<text x="460.0" y="58" class="lane-sub">BorrowUI / BorrowManager</text>
+<rect x="730" y="20" width="390" height="895" fill="#fbfdfd" stroke="#15596a" stroke-width="2"/>
+<rect x="730" y="20" width="390" height="46" fill="#e4f1f2" stroke="#15596a" stroke-width="2"/>
+<text x="925.0" y="40" class="lane-title">馆藏目录 / 副本 / 账户</text>
+<text x="925.0" y="58" class="lane-sub">BookCatalog / BookCopy / Account</text>
+<circle cx="105" cy="108" r="13" class="start"/>
+<text x="126" y="113" class="small" style="text-anchor:start">开始</text>
+<line x1="105" y1="121" x2="105" y2="145" class="flow" marker-end="url(#ac-fill)"/>
+<rect x="30" y="145" width="150" height="50" rx="22" class="act"/>
+<text x="105.0" y="159.5" class="t">提交借书请求</text>
+<text x="105.0" y="180.5" class="t">(readerId, barcode)</text>
+<line x1="180" y1="170" x2="270" y2="170" class="flow" marker-end="url(#ac-fill)"/>
+<rect x="270" y="145" width="240" height="50" rx="22" class="act"/>
+<text x="390.0" y="170.0" class="t">接收请求并校验输入</text>
+<line x1="390" y1="195" x2="390" y2="208" class="flow" marker-end="url(#ac-fill)"/>
+<polygon points="390,208 475,250 390,292 305,250" class="decision"/>
+<text x="390" y="251" class="t">输入有效？</text>
+<line x1="475" y1="250" x2="505" y2="250" class="flow" marker-end="url(#ac-fill)"/>
+<text x="484" y="240" class="lab">[否]</text>
+<rect x="505" y="226" width="185" height="48" rx="22" class="act"/>
+<text x="597.5" y="250.0" class="t">显示输入错误提示</text>
+<line x1="597" y1="274" x2="597" y2="311" class="flow" marker-end="url(#ac-fill)"/>
+<circle cx="597" cy="324" r="13" class="end"/><circle cx="597" cy="324" r="7" class="end-in"/>
+<text x="616" y="329" class="small" style="text-anchor:start">结束</text>
+<line x1="390" y1="292" x2="390" y2="330" class="flow" marker-end="url(#ac-fill)"/>
+<text x="400" y="313" class="lab">[是]</text>
+<rect x="270" y="330" width="240" height="50" rx="22" class="act"/>
+<text x="390.0" y="355.0" class="t">查询副本与借阅资格</text>
+<line x1="510" y1="355" x2="760" y2="355" class="flow" marker-end="url(#ac-fill)"/>
+<rect x="760" y="330" width="280" height="50" rx="22" class="act"/>
+<text x="900.0" y="355.0" class="t">读取副本状态与借阅记录</text>
+<path d="M900,380 L900,398 L390,398 L390,411" class="flow" marker-end="url(#ac-fill)"/>
+<polygon points="390,412 530,460 390,508 250,460" class="decision"/>
+<text x="390" y="461" class="t">副本可借且未超限？</text>
+<line x1="530" y1="460" x2="555" y2="460" class="flow" marker-end="url(#ac-fill)"/>
+<text x="539" y="450" class="lab">[否]</text>
+<rect x="555" y="436" width="170" height="48" rx="22" class="act"/>
+<text x="640.0" y="460.0" class="t">显示失败原因</text>
+<line x1="640" y1="484" x2="640" y2="524" class="flow" marker-end="url(#ac-fill)"/>
+<circle cx="640" cy="537" r="13" class="end"/><circle cx="640" cy="537" r="7" class="end-in"/>
+<text x="659" y="542" class="small" style="text-anchor:start">结束</text>
+<line x1="390" y1="508" x2="390" y2="548" class="flow" marker-end="url(#ac-fill)"/>
+<text x="400" y="531" class="lab">[是]</text>
+<rect x="300" y="550" width="210" height="8" class="bar"/>
+<text x="292" y="558" class="small" style="text-anchor:end">分叉 Fork</text>
+<path d="M510,554 L640,554 L640,559 L760,559" class="flow" marker-end="url(#ac-fill)"/>
+<rect x="760" y="535" width="280" height="48" rx="22" class="act"/>
+<text x="900.0" y="559.0" class="t">更新副本状态为已借出</text>
+<line x1="390" y1="558" x2="390" y2="620" class="flow" marker-end="url(#ac-fill)"/>
+<rect x="270" y="620" width="220" height="46" rx="22" class="act"/>
+<text x="380.0" y="643.0" class="t">登记借阅记录</text>
+<path d="M900,583 L900,674 L510,674 L510,688" class="flow" marker-end="url(#ac-fill)"/>
+<line x1="380" y1="666" x2="380" y2="688" class="flow" marker-end="url(#ac-fill)"/>
+<rect x="300" y="688" width="210" height="8" class="bar"/>
+<text x="292" y="698" class="small" style="text-anchor:end">汇合 Join</text>
+<line x1="420" y1="696" x2="420" y2="720" class="flow" marker-end="url(#ac-fill)"/>
+<rect x="310" y="720" width="220" height="44" rx="22" class="act"/>
+<text x="420.0" y="742.0" class="t">发送借阅通知</text>
+<line x1="420" y1="764" x2="420" y2="785" class="flow" marker-end="url(#ac-fill)"/>
+<rect x="300" y="785" width="260" height="48" rx="22" class="act"/>
+<text x="430.0" y="809.0" class="t">显示借阅成功与应还日期</text>
+<line x1="430" y1="833" x2="430" y2="862" class="flow" marker-end="url(#ac-fill)"/>
+<circle cx="430" cy="875" r="13" class="end"/><circle cx="430" cy="875" r="7" class="end-in"/>
+<text x="449" y="880" class="small" style="text-anchor:start">结束</text>
+</svg>

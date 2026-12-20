@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1480 1030" role="img" aria-label="图书借阅系统借书顺序图（详细设计）">
+<defs>
+  <marker id="seq-fill" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9 Z" fill="#15596a"/></marker>
+  <marker id="seq-open" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#15596a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <style>
+    .name { font-family: "Microsoft YaHei", "PingFang SC", sans-serif; font-size: 19px; font-weight: 700; fill: #1d3038; text-anchor: middle; }
+    .small { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 13px; fill: #5d6f76; text-anchor: middle; }
+    .msg { font-family: "Microsoft YaHei", "Segoe UI", sans-serif; font-size: 16px; fill: #1d3038; paint-order: stroke; stroke: #fff; stroke-width: 5px; stroke-linejoin: round; }
+    .guard { font-family: "Consolas", "Microsoft YaHei", monospace; font-size: 15px; fill: #a77b2e; paint-order: stroke; stroke: #fff; stroke-width: 5px; }
+    .alt-label { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: 15px; font-weight: 700; fill: #1d3038; text-anchor: middle; }
+    .life { stroke: #8b9da2; stroke-width: 1.6; stroke-dasharray: 8 7; }
+    .act { fill: #dcecef; stroke: #15596a; stroke-width: 1.8; }
+  </style>
+</defs>
+<rect width="1480" height="1030" fill="#ffffff"/>
+<line x1="245" y1="86" x2="245" y2="1005" class="life"/>
+<line x1="470" y1="86" x2="470" y2="1005" class="life"/>
+<line x1="675" y1="86" x2="675" y2="1005" class="life"/>
+<line x1="855" y1="86" x2="855" y2="1005" class="life"/>
+<line x1="1075" y1="86" x2="1075" y2="1005" class="life"/>
+<line x1="1335" y1="86" x2="1335" y2="1005" class="life"/>
+<line x1="70" y1="102" x2="70" y2="1005" class="life"/>
+<rect x="239" y="134" width="12" height="768" class="act"/>
+<rect x="464" y="181" width="12" height="669" class="act"/>
+<rect x="669" y="269" width="12" height="37" class="act"/>
+<rect x="849" y="349" width="12" height="39" class="act"/>
+<rect x="849" y="571" width="12" height="25" class="act"/>
+<rect x="1069" y="429" width="12" height="41" class="act"/>
+<rect x="1069" y="610" width="12" height="40" class="act"/>
+<rect x="1329" y="688" width="12" height="15" class="act"/>
+<rect x="42" y="508" width="1420" height="428" rx="5" fill="none" stroke="#6b7d83" stroke-width="2"/>
+<rect x="42" y="508" width="58" height="28" fill="#edf4f4" stroke="#6b7d83" stroke-width="2"/>
+<text x="71" y="528" class="alt-label">alt</text>
+<text x="112" y="529" class="guard">[available &amp;&amp; canBorrow]</text>
+<line x1="42" y1="808" x2="1462" y2="808" stroke="#6b7d83" stroke-width="1.8" stroke-dasharray="8 7"/>
+<text x="60" y="836" class="guard">[else]</text>
+<line x1="70" y1="130" x2="239" y2="130" fill="none" stroke="#15596a" stroke-width="2.3" stroke-linecap="round" marker-end="url(#seq-fill)"/>
+<text x="78" y="121" class="msg" text-anchor="start">1: submitBorrow(readerId, barcode)</text>
+<line x1="251" y1="175" x2="464" y2="175" fill="none" stroke="#15596a" stroke-width="2.3" stroke-linecap="round" marker-end="url(#seq-fill)"/>
+<text x="263" y="167" class="msg" text-anchor="start">2: borrowBook(readerId, barcode): BorrowResult</text>
+<path d="M476,215 L528,215 L528,239 L480,239" fill="none" stroke="#15596a" stroke-width="2.3" stroke-linecap="round" marker-end="url(#seq-fill)"/>
+<text x="537" y="211" class="msg" text-anchor="start">3: validateInput(readerId, barcode): boolean</text>
+<line x1="476" y1="265" x2="669" y2="265" fill="none" stroke="#15596a" stroke-width="2.3" stroke-linecap="round" marker-end="url(#seq-fill)"/>
+<text x="485" y="257" class="msg" text-anchor="start">4: findCopy(barcode): BookCopy</text>
+<line x1="669" y1="303" x2="476" y2="303" fill="none" stroke="#15596a" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#seq-open)"/>
+<text x="650" y="295" class="msg" text-anchor="end">5: copy: BookCopy</text>
+<line x1="476" y1="345" x2="849" y2="345" fill="none" stroke="#15596a" stroke-width="2.3" stroke-linecap="round" marker-end="url(#seq-fill)"/>
+<text x="485" y="337" class="msg" text-anchor="start">6: isAvailable(): boolean</text>
+<line x1="849" y1="383" x2="476" y2="383" fill="none" stroke="#15596a" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#seq-open)"/>
+<text x="835" y="375" class="msg" text-anchor="end">7: available: boolean</text>
+<line x1="476" y1="425" x2="1069" y2="425" fill="none" stroke="#15596a" stroke-width="2.3" stroke-linecap="round" marker-end="url(#seq-fill)"/>
+<text x="486" y="417" class="msg" text-anchor="start">8: canBorrow(): boolean</text>
+<line x1="1069" y1="463" x2="476" y2="463" fill="none" stroke="#15596a" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#seq-open)"/>
+<text x="1055" y="455" class="msg" text-anchor="end">9: canBorrow: boolean</text>
+<line x1="476" y1="568" x2="849" y2="568" fill="none" stroke="#15596a" stroke-width="2.3" stroke-linecap="round" marker-end="url(#seq-fill)"/>
+<text x="485" y="560" class="msg" text-anchor="start">10: setStatus(BORROWED)</text>
+<line x1="476" y1="606" x2="1069" y2="606" fill="none" stroke="#15596a" stroke-width="2.3" stroke-linecap="round" marker-end="url(#seq-fill)"/>
+<text x="486" y="598" class="msg" text-anchor="start">11: addLoan(copy: BookCopy): LoanRecord</text>
+<line x1="1069" y1="644" x2="476" y2="644" fill="none" stroke="#15596a" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#seq-open)"/>
+<text x="1055" y="636" class="msg" text-anchor="end">12: loan: LoanRecord</text>
+<line x1="476" y1="684" x2="1329" y2="684" fill="none" stroke="#15596a" stroke-width="2.3" stroke-linecap="round" marker-end="url(#seq-open)"/>
+<text x="486" y="676" class="msg" text-anchor="start">13: sendBorrowNotice(readerId, dueDate)  «async»</text>
+<line x1="464" y1="724" x2="251" y2="724" fill="none" stroke="#15596a" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#seq-open)"/>
+<text x="455" y="716" class="msg" text-anchor="end">14: result: BorrowResult</text>
+<line x1="239" y1="764" x2="70" y2="764" fill="none" stroke="#15596a" stroke-width="2.3" stroke-linecap="round" marker-end="url(#seq-fill)"/>
+<text x="238" y="756" class="msg" text-anchor="end">15: showBorrowResult(result)</text>
+<line x1="464" y1="850" x2="251" y2="850" fill="none" stroke="#15596a" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="7 6" marker-end="url(#seq-open)"/>
+<text x="455" y="842" class="msg" text-anchor="end">16: result: BorrowResult(false, reason)</text>
+<line x1="239" y1="890" x2="70" y2="890" fill="none" stroke="#15596a" stroke-width="2.3" stroke-linecap="round" marker-end="url(#seq-fill)"/>
+<text x="238" y="882" class="msg" text-anchor="end">17: showBorrowResult(result)</text>
+<g>
+  <circle cx="70" cy="34" r="11" fill="#fff" stroke="#15596a" stroke-width="2.2"/>
+  <line x1="70" y1="45" x2="70" y2="68" stroke="#15596a" stroke-width="2.2"/>
+  <line x1="52" y1="55" x2="88" y2="55" stroke="#15596a" stroke-width="2.2"/>
+  <line x1="70" y1="68" x2="56" y2="86" stroke="#15596a" stroke-width="2.2"/>
+  <line x1="70" y1="68" x2="84" y2="86" stroke="#15596a" stroke-width="2.2"/>
+  <text x="70" y="100" class="small" style="font-size:16px;font-weight:700;fill:#1d3038">:Reader（读者）</text>
+</g>
+<rect x="170.0" y="22" width="150" height="62" rx="4" fill="#f2f9f9" stroke="#15596a" stroke-width="2.2"/>
+<text x="245" y="42" class="small" style="text-anchor:middle">«boundary»</text>
+<text x="245" y="64" class="name" style="font-size:18px">:BorrowUI</text>
+<rect x="375.0" y="22" width="190" height="62" rx="4" fill="#f2f9f9" stroke="#15596a" stroke-width="2.2"/>
+<text x="470" y="42" class="small" style="text-anchor:middle">«control»</text>
+<text x="470" y="64" class="name" style="font-size:18px">:BorrowManager</text>
+<rect x="592.0" y="22" width="166" height="62" rx="4" fill="#f2f9f9" stroke="#15596a" stroke-width="2.2"/>
+<text x="675" y="42" class="small" style="text-anchor:middle">«entity»</text>
+<text x="675" y="64" class="name" style="font-size:18px">:BookCatalog</text>
+<rect x="780.0" y="22" width="150" height="62" rx="4" fill="#f2f9f9" stroke="#15596a" stroke-width="2.2"/>
+<text x="855" y="42" class="small" style="text-anchor:middle">«entity»</text>
+<text x="855" y="64" class="name" style="font-size:18px">:BookCopy</text>
+<rect x="950.0" y="22" width="250" height="62" rx="4" fill="#f2f9f9" stroke="#15596a" stroke-width="2.2"/>
+<text x="1075" y="42" class="small" style="text-anchor:middle">«entity»</text>
+<text x="1075" y="64" class="name" style="font-size:15px">readerAccount : StudentAccount</text>
+<rect x="1225.0" y="22" width="220" height="62" rx="4" fill="#f2f9f9" stroke="#15596a" stroke-width="2.2"/>
+<text x="1335" y="42" class="small" style="text-anchor:middle">«interface»</text>
+<text x="1335" y="64" class="name" style="font-size:18px">:NotificationService</text>
+</svg>

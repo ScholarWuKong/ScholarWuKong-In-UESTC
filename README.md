@@ -52,6 +52,7 @@
   - 想了解大二课程：先看 [2_大二_grade2/README.md](2_大二_grade2/README.md)；
   - 想系统学习 / 复习编译原理：看 [编译原理_compilers/README.md](2_大二_grade2/编译原理_compilers/README.md) 和其中的 [学习资料索引](2_大二_grade2/编译原理_compilers/学习资料_docs/README.md)；
   - 想做实验或拆解代码：进入 [实验作业_labs/](2_大二_grade2/编译原理_compilers/实验作业_labs/)；每份报告都标注了验证口径与已知限制，不把本地测试结果当作官方成绩。
+  - 想复习软件工程：看 [软件工程_software_engineering/README.md](2_大二_grade2/软件工程_software_engineering/README.md)；下载后用浏览器打开其中的 [期末复习工作台](2_大二_grade2/软件工程_software_engineering/01_复习资料/软件工程_期末复习工作台.html)（HTML 需与同目录的 `工作台资源/` 一起使用），或直接打印同目录下的复习讲义 PDF。
 
 <h2 align="center" style="color:lightgreen" id="03">03 仓库结构</h2>
 
@@ -73,7 +74,7 @@
 | 计算机组成原理 | 第 1–6 章课件、计算机基础、学习辅助与真题 | [计算机组成原理_computer_organization](2_大二_grade2/计算机组成原理_computer_organization/) |
 | 编译原理 | 教材、课件、复习与习题答案；词法分析、递归下降、LR 语法分析、代码生成、三地址码优化五个实验的代码、报告与验证；工具与归档 | [编译原理_compilers](2_大二_grade2/编译原理_compilers/) |
 | 图形与动画 | 课件、复习题与答案、公式卡与考前资料 | [图形与动画_computer_graphics](2_大二_grade2/图形与动画_computer_graphics/) |
-| 软件工程 | 资料整理中 | [软件工程_software_engineering](2_大二_grade2/软件工程_software_engineering/) |
+| 软件工程 | 按 8 章整理的课件、带 PPT 出处的期末复习工作台 / 讲义 / 速记 / 模拟卷、作业项目与参考书 | [软件工程_software_engineering](2_大二_grade2/软件工程_software_engineering/) |
 
 <h2 align="center" style="color:lightgreen" id="04">04 参与贡献</h2>
 
