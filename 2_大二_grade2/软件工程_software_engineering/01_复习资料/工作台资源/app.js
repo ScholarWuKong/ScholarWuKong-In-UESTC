@@ -21,7 +21,7 @@
 
   /* ---------- state ---------- */
   var storageOK = true;
-  var state = { notes: {}, done: {}, theme: "light", lastSlide: null, panelHidden: false, recent: [], expanded: {} };
+  var state = { notes: {}, done: {}, outline: {}, theme: "light", lastSlide: null, panelHidden: false, recent: [], expanded: {} };
   function loadState() {
     try {
       var raw = window.localStorage.getItem(STORAGE_KEY);
@@ -35,6 +35,7 @@
           state.panelHidden = !!obj.panelHidden;
           state.recent = Array.isArray(obj.recent) ? obj.recent.slice(0, 8) : [];
           state.expanded = obj.expanded && typeof obj.expanded === "object" ? obj.expanded : {};
+          state.outline = obj.outline && typeof obj.outline === "object" ? obj.outline : {};
         }
       }
     } catch (e) { storageOK = false; }
@@ -158,7 +159,8 @@
       var head = document.createElement("button");
       head.type = "button";
       head.className = "toc-chapter";
-      head.innerHTML = '<span class="num">' + String(ch.index).padStart(2, "0") + '</span><span class="toc-ch-label">' + esc(ch.title) + '</span><span class="chev">▾</span>';
+      var tocNum = (ch.el && ch.el.dataset && ch.el.dataset.tocNum) ? ch.el.dataset.tocNum : String(ch.index).padStart(2, "0");
+      head.innerHTML = '<span class="num">' + esc(tocNum) + '</span><span class="toc-ch-label">' + esc(ch.title) + '</span><span class="chev">▾</span>';
       head.title = "展开 / 收起本部分";
       head.addEventListener("click", function () {
         group.classList.toggle("collapsed");
@@ -358,17 +360,28 @@
       });
       if (chLines.length) lines.push("# " + ch.title, ""); lines = lines.concat(chLines);
     });
-    if (!count) { toast("还没有任何笔记，先在右侧写一点吧"); return; }
+    var outline = outlineReport();
+    if (!count && !outline.checked) { toast("还没有任何笔记或勾选，先在右侧写一点吧"); return; }
+    if (outline.total) {
+      lines.push("---", "", "# 附录：提纲复习清单完成情况", "", "> 已勾选 " + outline.checked + " / " + outline.total + " 条；未勾选 " + (outline.total - outline.checked) + " 条。", "");
+      outline.groups.forEach(function (g) {
+        lines.push("## " + g.sec + "（" + g.done + " / " + g.items.length + "）", "");
+        g.items.forEach(function (it) { lines.push("- [" + (it.checked ? "x" : " ") + "] " + it.label); });
+        lines.push("");
+      });
+    }
     var stamp = dateTag();
     lines.push("---", "", "生成时间：" + new Date().toLocaleString("zh-CN"));
     downloadBlob("软件工程_我的复习笔记_" + stamp + ".md", lines.join("\n"), "text/markdown");
-    toast("已导出 " + count + " 节笔记（.md）");
+    var msg = "已导出 " + count + " 节笔记";
+    if (outline.total) msg += " + 提纲清单 " + outline.checked + "/" + outline.total;
+    toast(msg + "（.md）");
   }
   function backupJson() {
     saveNoteNow(true);
-    var payload = { app: "se-review-workbench", version: 1, exportedAt: new Date().toISOString(), notes: state.notes, done: state.done };
+    var payload = { app: "se-review-workbench", version: 2, exportedAt: new Date().toISOString(), notes: state.notes, done: state.done, outline: state.outline || {} };
     downloadBlob("软件工程_复习工作台备份_" + dateTag() + ".json", JSON.stringify(payload, null, 2), "application/json");
-    toast("已备份笔记与进度（.json）");
+    toast("已备份笔记、已掌握与提纲清单（.json）");
   }
   function restoreJson(ev) {
     var file = ev.target.files && ev.target.files[0];
@@ -378,9 +391,10 @@
       try {
         var obj = JSON.parse(String(reader.result));
         if (!obj || typeof obj.notes !== "object") throw new Error("bad");
-        if (!window.confirm("恢复备份将用文件中的笔记与进度覆盖当前内容，继续吗？")) return;
+        if (!window.confirm("恢复备份将用文件中的笔记与进度覆盖当前内容（备份含提纲清单勾选时一并恢复），继续吗？")) return;
         state.notes = obj.notes || {};
         state.done = obj.done || {};
+        if (obj.outline && typeof obj.outline === "object") state.outline = obj.outline;
         persist(true); refreshAfterRestore();
         toast("已恢复备份");
       } catch (e) { toast("备份文件无法识别"); }
@@ -390,10 +404,100 @@
   }
   function refreshAfterRestore() {
     updateProgress();
+    updateOutlineUI();
     if (currentSecId) {
       var sec = sections.find(function (s) { return s.id === currentSecId; });
       if (sec) loadNoteFor(sec);
     }
+  }
+
+  /* ---------- outline checklist (第 7 部分：提纲复习清单) ---------- */
+  var outlineFilter = "all";
+  function outlineItems() { return $$(".ol-check", article); }
+  function updateOutlineUI() {
+    var checks = outlineItems();
+    if (!checks.length) return;
+    var total = checks.length, checked = 0;
+    checks.forEach(function (btn) {
+      var on = !!state.outline[btn.dataset.olId];
+      btn.setAttribute("aria-checked", on ? "true" : "false");
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      var row = btn.closest ? btn.closest("tr") : null;
+      if (row) row.classList.toggle("is-checked", on);
+      if (on) checked++;
+    });
+    $$("[data-ol-progress]", article).forEach(function (el) {
+      var key = el.dataset.olProgress;
+      var all = checks.filter(function (b) { return b.dataset.olCh === key; });
+      var done = all.filter(function (b) { return !!state.outline[b.dataset.olId]; }).length;
+      el.textContent = done + " / " + all.length;
+    });
+    var pct = total ? Math.round(checked / total * 100) : 0;
+    var fill = $("#olProgressFill"); if (fill) fill.style.width = pct + "%";
+    var bar = $("#olProgressBar"); if (bar) bar.setAttribute("aria-valuenow", String(checked));
+    var txt = $("#olProgressText"); if (txt) txt.textContent = "已勾 " + checked + " / " + total + " 条";
+    var visible = 0;
+    $$(".ol-row", article).forEach(function (row) {
+      var on = !!state.outline[row.dataset.olId];
+      var show = outlineFilter === "all" || (outlineFilter === "must" && Number(row.dataset.priority) === 3) || (outlineFilter === "todo" && !on);
+      row.classList.toggle("is-hidden", !show);
+      if (show) visible++;
+    });
+    $$(".ol-chapter", article).forEach(function (sec) {
+      var rows = $$(".ol-row", sec);
+      var any = rows.some(function (r) { return !r.classList.contains("is-hidden"); });
+      var empty = $(".ol-empty", sec);
+      if (!any) {
+        if (!empty) {
+          empty = document.createElement("p"); empty.className = "ol-empty";
+          empty.textContent = "当前筛选下，本章没有可显示的条目。";
+          var wrap = $(".ol-table-wrap", sec);
+          if (wrap && wrap.parentNode) wrap.parentNode.insertBefore(empty, wrap.nextSibling);
+        }
+      } else if (empty) { empty.remove(); }
+    });
+    var vc = $("#olVisibleCount"); if (vc) vc.textContent = "显示 " + visible + " / " + total + " 条";
+    $$(".ol-filter", article).forEach(function (b) {
+      var active = b.dataset.olFilter === outlineFilter;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+  function outlineReport() {
+    var checks = outlineItems();
+    var groups = [], map = {};
+    var checked = 0;
+    checks.forEach(function (b) {
+      var on = !!state.outline[b.dataset.olId]; if (on) checked++;
+      var key = b.dataset.olCh;
+      if (!map[key]) { map[key] = { sec: b.dataset.olSec || key, done: 0, items: [] }; groups.push(map[key]); }
+      map[key].items.push({ label: b.dataset.olLabel || b.dataset.olId, checked: on });
+      if (on) map[key].done++;
+    });
+    return { checked: checked, total: checks.length, groups: groups };
+  }
+  function bindOutline() {
+    var checks = outlineItems();
+    if (!checks.length) return;
+    checks.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var id = btn.dataset.olId;
+        if (state.outline[id]) delete state.outline[id]; else state.outline[id] = true;
+        persist();
+        updateOutlineUI();
+      });
+    });
+    $$(".ol-filter", article).forEach(function (btn) {
+      btn.addEventListener("click", function () { outlineFilter = btn.dataset.olFilter || "all"; updateOutlineUI(); });
+    });
+    var reset = $("#olReset");
+    if (reset) reset.addEventListener("click", function () {
+      var n = Object.keys(state.outline || {}).length;
+      if (!n) { toast("还没有勾选任何清单条目"); return; }
+      if (!window.confirm("确定清空全部 " + n + " 条提纲清单勾选吗？笔记不会被清空。")) return;
+      state.outline = {}; persist(true); updateOutlineUI(); toast("已重置提纲清单勾选（笔记保留）");
+    });
+    updateOutlineUI();
   }
 
   /* ---------- slides ---------- */
@@ -696,6 +800,7 @@
     buildSearchIndex();
     bindCitations();
     bindNotes();
+    bindOutline();
     bindSearch();
     bindGlobal();
     applyTheme();

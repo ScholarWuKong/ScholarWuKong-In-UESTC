@@ -26,3 +26,6 @@ __pycache__/
 *.pyo
 *.tmp
 *.log
+
+# Office 临时锁文件（用户打开 PPT / Word 时生成）
+~$*
