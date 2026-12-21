@@ -71,6 +71,9 @@
   var prevBtn = $("#slidePrev");
   var nextBtn = $("#slideNext");
   var openPpt = $("#openPpt");
+  var openPptFolder = $("#openPptFolder");
+  var copyPptPath = $("#copyPptPath");
+  var currentPptPath = "";
   var recentList = $("#recentList");
   var lightbox = $("#lightbox");
   var searchInput = $("#searchInput");
@@ -84,6 +87,23 @@
     el.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.classList.remove("show"); }, 2300);
+  }
+  function copyPlainText(text, okMsg) {
+    var done = function () { toast(okMsg || "已复制"); };
+    var fallback = function () {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.left = "-9999px"; ta.style.top = "0";
+      document.body.appendChild(ta); ta.select();
+      try {
+        if (document.execCommand("copy")) done();
+        else toast("复制失败，请手动复制：" + text);
+      } catch (e) { toast("复制失败，请手动复制：" + text); }
+      ta.remove();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else fallback();
   }
 
   /* ---------- build structure ---------- */
@@ -535,9 +555,26 @@
     if (slidePos) slidePos.textContent = n + " / " + d.slides;
     if (prevBtn) prevBtn.disabled = n <= 1;
     if (nextBtn) nextBtn.disabled = n >= d.slides;
+    var pptRel = PPT_BASE + (d.group || "") + "/" + d.file;
+    var pptAbs;
+    try { pptAbs = new URL(pptRel, location.href).href; } catch (e) { pptAbs = pptRel; }
+    var isFile = location.protocol === "file:";
+    currentPptPath = isFile ? decodeURIComponent(pptAbs.replace(/^file:\/\//, "")).replace(/^\/+/, "").replace(/\//g, "\\") : "";
     if (openPpt) {
-      openPpt.href = PPT_BASE + (d.group || "") + "/" + d.file;
-      openPpt.title = "用本机 PowerPoint 打开：" + d.file;
+      if (isFile) {
+        // 直接调用本机 PowerPoint 打开原文件，避免浏览器把 .pptx 当成下载
+        openPpt.href = "ms-powerpoint:ofe|u|" + pptAbs;
+        openPpt.target = "_self";
+        openPpt.title = "用本机 PowerPoint 直接打开原文件（不下载副本）：" + d.file;
+      } else {
+        openPpt.href = pptAbs;
+        openPpt.target = "_blank";
+        openPpt.title = "打开课件：" + d.file;
+      }
+    }
+    if (openPptFolder) {
+      openPptFolder.href = isFile ? pptAbs.replace(/[^/]+$/, "") : pptRel;
+      openPptFolder.target = "_blank";
     }
     $$(".cite.active").forEach(function (c) { c.classList.remove("active"); });
     $$('.cite[data-deck="' + deckId + '"][data-slide="' + n + '"]').forEach(function (c) { c.classList.add("active"); });
@@ -765,8 +802,12 @@
     if (slideImg) slideImg.addEventListener("click", openLightbox);
     document.addEventListener("click", function (ev) {
       var fig = ev.target.closest ? ev.target.closest("figure.fig.diagram") : null;
-      if (!fig || (ev.target.closest && ev.target.closest("a"))) return;
+      if (!fig || (ev.target.closest && ev.target.closest("a, button, .cite"))) return;
       openImageLightbox(fig.getAttribute("data-svg"), fig.getAttribute("data-caption") || "");
+    });
+    if (copyPptPath) copyPptPath.addEventListener("click", function () {
+      if (!currentPptPath) { toast("先点一个出处，选中课件后再复制路径"); return; }
+      copyPlainText(currentPptPath, "已复制 PPT 本地路径；在 PowerPoint / WPS 中 Ctrl+O 粘贴即可打开原文件");
     });
     var lbClose = $("#lightboxClose"); if (lbClose) lbClose.addEventListener("click", closeLightbox);
     var lbPrev = $("#lightboxPrev"); if (lbPrev) lbPrev.addEventListener("click", function () { stepSlide(-1); openLightbox(); });

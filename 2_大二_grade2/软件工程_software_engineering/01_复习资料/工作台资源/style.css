@@ -710,3 +710,58 @@ html[data-theme="dark"] .ol-see:hover { color: #10252c; }
   .ol-table tbody tr.is-hidden { display: table-row !important; }
   .ol-see { text-decoration: none; }
 }
+
+
+/* ---------- 画图题：PPT 原图实例直接嵌入 ---------- */
+.ppt-index {
+  margin: 13px 0 18px; padding: 10px 12px 9px;
+  border: 1px solid var(--line); border-left: 4px solid var(--gold);
+  border-radius: 4px 10px 10px 4px; background: var(--surface-2);
+}
+.ppt-index-title { font-size: 12.8px; font-weight: 800; color: var(--ink); }
+.ppt-index-links { display: flex; flex-wrap: wrap; gap: 5px; margin: 6px 0 4px; }
+.ppt-index-links a {
+  display: inline-block; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid rgba(21, 89, 106, .22); background: var(--teal-soft);
+  color: var(--teal); font-size: 11.3px; line-height: 1.55; text-decoration: none;
+}
+.ppt-index-links a:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+html[data-theme="dark"] .ppt-index-links a:hover { color: #10252c; }
+.ppt-index p { margin: 5px 0 0; font-size: 11.3px; line-height: 1.65; color: var(--muted); }
+
+.ppt-gallery-block { margin: 13px 0 22px; padding: 11px 12px 5px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); box-shadow: var(--shadow-soft); }
+.article h3.ppt-gallery-title {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 8px;
+  margin: 0 0 4px; padding: 0 0 6px; font-size: 15.5px; line-height: 1.5;
+  border-bottom: 1px dashed var(--line-strong); color: var(--ink);
+  scroll-margin-top: calc(var(--topbar-h) + 18px);
+}
+.ppt-gallery-note { font-size: 10.5px; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+.ppt-gallery-dek { margin: 3px 0 8px; font-size: 11.8px; line-height: 1.65; color: var(--muted); }
+.ppt-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px 10px; margin: 6px 0 8px; }
+.fig.ppt-shot {
+  margin: 0; padding: 7px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); box-shadow: none; min-width: 0;
+}
+.fig.ppt-shot:hover { border-color: var(--teal); box-shadow: var(--shadow-soft); }
+.fig.ppt-shot img {
+  display: block; width: 100%; height: auto; border-radius: 6px;
+  border: 1px solid var(--line); background: #fff;
+}
+.fig.ppt-shot figcaption { display: flex; align-items: flex-start; gap: 5px; margin-top: 6px; font-size: 11.1px; line-height: 1.55; color: var(--ink-soft); }
+.ppt-shot-cap { flex: 1 1 auto; min-width: 0; }
+.ppt-shot-n { font-family: "Cascadia Code", Consolas, monospace; font-size: 10px; font-weight: 700; color: var(--teal); background: var(--teal-soft); border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+.fig.ppt-shot figcaption .cite { flex: 0 0 auto; margin: 0; font-size: 9.6px; padding: 0 4px; line-height: 1.55; }
+
+@media (max-width: 700px) {
+  .ppt-gallery { grid-template-columns: 1fr; }
+  .ppt-gallery-block { padding: 9px 9px 4px; }
+  .article h3.ppt-gallery-title { font-size: 14.5px; }
+  .ppt-gallery-note { font-size: 10px; }
+}
+@media print {
+  .ppt-index { display: none !important; }
+  .ppt-gallery { grid-template-columns: 1fr 1fr; gap: 5px; }
+  .fig.ppt-shot { break-inside: avoid; page-break-inside: avoid; padding: 4px; }
+  .ppt-gallery-block { break-inside: auto; page-break-inside: auto; }
+}
