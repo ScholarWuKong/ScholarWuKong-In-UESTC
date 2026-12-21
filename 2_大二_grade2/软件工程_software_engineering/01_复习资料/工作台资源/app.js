@@ -6,6 +6,7 @@
   var DECKS = window.SE_DECKS || {};
   var IMG_BASE = "工作台资源/slides/";
   var PPT_BASE = "../02_课件/";
+  var SHORT_PPT_BASE = "file:///D:/SWPPT/";
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var esc = function (s) {
@@ -558,14 +559,18 @@
     var pptRel = PPT_BASE + (d.group || "") + "/" + d.file;
     var pptAbs;
     try { pptAbs = new URL(pptRel, location.href).href; } catch (e) { pptAbs = pptRel; }
+    var shortPptAbs = "";
+    try { shortPptAbs = new URL((d.group || "") + "/" + d.file, SHORT_PPT_BASE).href; } catch (e) { shortPptAbs = ""; }
     var isFile = location.protocol === "file:";
     currentPptPath = isFile ? decodeURIComponent(pptAbs.replace(/^file:\/\//, "")).replace(/^\/+/, "").replace(/\//g, "\\") : "";
     if (openPpt) {
       if (isFile) {
-        // 直接调用本机 PowerPoint 打开原文件，避免浏览器把 .pptx 当成下载
-        openPpt.href = "ms-powerpoint:ofe|u|" + pptAbs;
+        // 用 D:\SWPPT 这个短路径目录联接（junction）指向 02_课件 原目录：
+        // ms-powerpoint 走 file URL 时，中文路径 URL 编码后会超过 PowerPoint 的 259 字符上限；
+        // 短别名打开的是同一份原文件，不产生下载副本。
+        openPpt.href = "ms-powerpoint:ofe|u|" + (shortPptAbs || pptAbs);
         openPpt.target = "_self";
-        openPpt.title = "用本机 PowerPoint 直接打开原文件（不下载副本）：" + d.file;
+        openPpt.title = "用本机 PowerPoint 直接打开原文件（短路径别名，不下载副本）：" + d.file;
       } else {
         openPpt.href = pptAbs;
         openPpt.target = "_blank";
@@ -573,7 +578,7 @@
       }
     }
     if (openPptFolder) {
-      openPptFolder.href = isFile ? pptAbs.replace(/[^/]+$/, "") : pptRel;
+      openPptFolder.href = isFile && shortPptAbs ? shortPptAbs.replace(/[^/]+$/, "") : (isFile ? pptAbs.replace(/[^/]+$/, "") : pptRel);
       openPptFolder.target = "_blank";
     }
     $$(".cite.active").forEach(function (c) { c.classList.remove("active"); });
