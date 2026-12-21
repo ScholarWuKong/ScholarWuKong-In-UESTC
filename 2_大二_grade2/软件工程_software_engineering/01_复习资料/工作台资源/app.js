@@ -72,7 +72,6 @@
   var prevBtn = $("#slidePrev");
   var nextBtn = $("#slideNext");
   var openPpt = $("#openPpt");
-  var openPptFolder = $("#openPptFolder");
   var copyPptPath = $("#copyPptPath");
   var currentPptPath = "";
   var recentList = $("#recentList");
@@ -576,10 +575,6 @@
         openPpt.target = "_blank";
         openPpt.title = "打开课件：" + d.file;
       }
-    }
-    if (openPptFolder) {
-      openPptFolder.href = isFile ? pptAbs.replace(/[^/]+$/, "") : pptRel;
-      openPptFolder.target = "_blank";
     }
     $$(".cite.active").forEach(function (c) { c.classList.remove("active"); });
     $$('.cite[data-deck="' + deckId + '"][data-slide="' + n + '"]').forEach(function (c) { c.classList.add("active"); });
