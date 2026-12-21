@@ -10998,6 +10998,57 @@
 <blockquote>
   <p>先定边界 / 对象，再连关系，最后标细节；先写“要素表 + 关系表”再落图。用例图属需求分析；顺序图、类图属详细设计——顺序图是动态用例实现，类图是静态设计结构，两者必须一致<button type="button" class="cite" data-deck="43" data-slide="50" title="43《软件详细设计》第 50 页：注意事项（点击对照原页）" aria-label="43《软件详细设计》第 50 页：注意事项">43·P50</button>。</p>
 </blockquote>
+<div class="crash-draw" id="sec-05-2-crash">
+  <div class="crash-head">
+    <div class="crash-kicker">最后 1 小时 · 只画这三张</div>
+    <h3 id="sec-05-2-crash-title">照着三张 PPT 原图，每张各默画 1 遍</h3>
+    <p>点图可全屏放大；对照图右边的 5 步，在纸上默画一遍。三张图共 30 分：<strong>先拿结构分，细节能补多少算多少；不熟的细节宁可少画，别硬凑错。</strong>卡住再往下看 5.2.1–5.2.3 的规则表。</p>
+  </div>
+
+  <article class="crash-card">
+    <figure class="fig diagram ppt-shot crash-figure" data-svg="工作台资源/slides/32/049.jpg" data-caption="32·P49 · 空巢老人看护软件 · 用例图（PPT 原图）" title="点击全屏放大 32·P49"><img src="工作台资源/slides/32/049.jpg" alt="32·P49 · 空巢老人看护软件 · 用例图（PPT 原图）" loading="lazy" decoding="async"><figcaption><span class="ppt-shot-cap"><span class="ppt-shot-n">32·P49</span> 空巢老人看护软件 · 用例图</span><button type="button" class="cite" data-deck="32" data-slide="49" title="32《获取软件需求（2026 新版）》第 49 页：示例：“空巢老人看护软件”的用例图（点击对照原页）" aria-label="32《获取软件需求（2026 新版）》第 49 页：示例：“空巢老人看护软件”的用例图（点击对照原页）">32·P49</button></figcaption></figure>
+    <div class="crash-body">
+      <div class="crash-title"><span class="crash-no">1</span>用例图<small>需求分析 · 10 分</small></div>
+      <ol class="crash-steps">
+        <li>先画<strong>系统边界框 + 标题</strong>；actor 全部在框外。</li>
+        <li>框外画 actor（人 / 外部系统 / 设备），每个写<strong>角色名</strong>。</li>
+        <li>框内画 6–8 个<strong>动宾短语</strong>用例（如“借书”“归还图书”）；不要写按钮、页面或纯内部算法。</li>
+        <li>用<strong>实线</strong>连 actor—用例；每个 actor 至少 1 条，别留孤岛。</li>
+        <li>只会/需要时补关系：<strong>include 基→被包含</strong>（公共必做，虚线开放箭头 + «include»）；<strong>extend 扩展→基</strong>（可选/例外，虚线开放箭头 + «extend»）。箭头方向拿不准就少画，把确定的关系写清理由。</li>
+      </ol>
+      <div class="crash-save"><b>保底：</b>边界 + actor + 用例 + 关联的<strong>结构分</strong>；不确定的关系只写最有把握的 1–2 条，卷面逐条写理由。</div>
+    </div>
+  </article>
+  <article class="crash-card">
+    <figure class="fig diagram ppt-shot crash-figure" data-svg="工作台资源/slides/43/039.jpg" data-caption="43·P39 · 用户登录 · 设计级顺序图（PPT 原图）" title="点击全屏放大 43·P39"><img src="工作台资源/slides/43/039.jpg" alt="43·P39 · 用户登录 · 设计级顺序图（PPT 原图）" loading="lazy" decoding="async"><figcaption><span class="ppt-shot-cap"><span class="ppt-shot-n">43·P39</span> 用户登录 · 设计级顺序图</span><button type="button" class="cite" data-deck="43" data-slide="39" title="43《软件详细设计》第 39 页：示例1:“用户登录”用例设计方案（设计）（点击对照原页）" aria-label="43《软件详细设计》第 39 页：示例1:“用户登录”用例设计方案（设计）（点击对照原页）">43·P39</button></figcaption></figure>
+    <div class="crash-body">
+      <div class="crash-title"><span class="crash-no">2</span>顺序图<small>详细设计 · 10 分</small></div>
+      <ol class="crash-steps">
+        <li>顶排从左到右画对象框：<strong>actor → 边界 → 控制 → 实体</strong>；框里写 <code>对象名 : 类名</code>。</li>
+        <li>每个对象框下画<strong>垂直虚线</strong>生命线；收到消息处画窄长的<strong>激活条</strong>。</li>
+        <li>自上而下编号 <code>m1…mN</code>：同步用<strong>实线实心三角</strong>；返回用<strong>虚线开放箭头</strong>；自消息画回环。</li>
+        <li>有分支/循环再加 <code>alt</code> / <code>opt</code> / <code>loop</code> 框 + <code>[条件]</code>；alt 各分支互斥，<code>[else]</code> 里也要有消息。</li>
+        <li>消息名要能和类图的方法对应；先在草稿列 <code>m1…</code>，再画生命线，防漏返回。</li>
+      </ol>
+      <div class="crash-save"><b>保底：</b>对象框 + 生命线 + 按时间顺序的 6–8 条消息 + 返回虚线，<strong>不要空着</strong>；分支不会就画直线主流程。</div>
+    </div>
+  </article>
+  <article class="crash-card">
+    <figure class="fig diagram ppt-shot crash-figure" data-svg="工作台资源/slides/43/052.jpg" data-caption="43·P52 · 用户登录 · 设计类图（简单示范）（PPT 原图）" title="点击全屏放大 43·P52"><img src="工作台资源/slides/43/052.jpg" alt="43·P52 · 用户登录 · 设计类图（简单示范）（PPT 原图）" loading="lazy" decoding="async"><figcaption><span class="ppt-shot-cap"><span class="ppt-shot-n">43·P52</span> 用户登录 · 设计类图（简单示范）</span><button type="button" class="cite" data-deck="43" data-slide="52" title="43《软件详细设计》第 52 页：示例：“用户登录”用例实现的设计类图（点击对照原页）" aria-label="43《软件详细设计》第 52 页：示例：“用户登录”用例实现的设计类图（点击对照原页）">43·P52</button></figcaption></figure>
+    <div class="crash-body">
+      <div class="crash-title"><span class="crash-no">3</span>类图<small>详细设计 · 10 分</small></div>
+      <ol class="crash-steps">
+        <li>先画 3–5 个核心<strong>类框</strong>，三栏：<strong>类名｜属性｜方法</strong>；方法前写可见性 <code>+ # -</code>，有接口/边界/控制/实体就标 «…»。</li>
+        <li>从顺序图反推：<strong>对象→类；消息→方法；参数/持久信息→属性</strong>。</li>
+        <li>先连最有把握的<strong>关联</strong>（实线，可带开放箭头）；再补：聚合（<strong>空心</strong>菱形在整体端）、组合（<strong>实心</strong>菱形在整体端）、继承（实线空心三角→父类）、实现（虚线空心三角→接口）、依赖（虚线开放箭头→被使用类）。</li>
+        <li>至少给 3 条核心关联标<strong>多重性</strong>（读法：某端数字 = 另一端单个实例关联本类多少个）；例如 读者 1 — 0..* 借阅记录。</li>
+        <li>检查：菱形在整体端、<strong>实组空聚</strong>、三角指向父/接口、依赖是虚线；图要与顺序图一致。</li>
+      </ol>
+      <div class="crash-save"><b>保底：</b>3–5 个类框 + 每类 2–3 个属性/方法 + 2–3 条确定的关系；<strong>别硬凑不熟的关系</strong>，写出属性和多重性也能拿分。</div>
+    </div>
+  </article>
+</div>
+
 
 <h3 id="sec-05-2-h3-1">5.2.1 用例图：要素、方向、判断</h3>
 

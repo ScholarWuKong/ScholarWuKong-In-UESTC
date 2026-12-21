@@ -765,3 +765,58 @@ html[data-theme="dark"] .ppt-index-links a:hover { color: #10252c; }
   .fig.ppt-shot { break-inside: avoid; page-break-inside: avoid; padding: 4px; }
   .ppt-gallery-block { break-inside: auto; page-break-inside: auto; }
 }
+
+
+/* ---------- 5.2 最后 1 小时：照着三张 PPT 原图默画 ---------- */
+.crash-draw {
+  margin: 14px 0 20px; padding: 12px 13px 6px;
+  border: 2px solid var(--gold); border-radius: 14px;
+  background: var(--surface); box-shadow: var(--shadow-soft);
+}
+.crash-head { margin-bottom: 9px; }
+.crash-kicker {
+  display: inline-block; padding: 2px 8px; margin-bottom: 5px;
+  border-radius: 999px; background: var(--gold-soft); color: #7a5411;
+  font-size: 10.5px; font-weight: 800; letter-spacing: .04em;
+}
+html[data-theme="dark"] .crash-kicker { color: #f2d698; }
+.crash-head h3 {
+  margin: 0 0 5px !important; padding: 0 !important; border-bottom: none !important;
+  font-size: 18px !important; line-height: 1.5 !important; color: var(--ink);
+}
+.crash-head p { margin: 0; font-size: 12px; line-height: 1.7; color: var(--ink-soft); }
+.crash-card {
+  display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 12px; align-items: start;
+  margin: 10px 0 0; padding: 10px;
+  border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2);
+}
+.fig.ppt-shot.crash-figure { margin: 0 !important; padding: 5px; border-radius: 10px; box-shadow: none; background: var(--surface); }
+.fig.ppt-shot.crash-figure img { border-radius: 6px; }
+.fig.ppt-shot.crash-figure figcaption { margin-top: 5px; font-size: 10.8px; }
+.crash-body { min-width: 0; }
+.crash-title { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 1px 0 4px; font-size: 15.5px; font-weight: 800; color: var(--ink); }
+.crash-title small { font-size: 10.5px; font-weight: 400; color: var(--muted); }
+.crash-no {
+  display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px;
+  border-radius: 50%; background: var(--teal); color: #fff; font-size: 11.5px; font-weight: 800; flex: 0 0 auto;
+}
+.crash-steps { margin: 5px 0 7px; padding-left: 19px; font-size: 12px; line-height: 1.68; color: var(--ink-soft); }
+.crash-steps li { margin: 3px 0; }
+.crash-steps code { font-size: 11px; }
+.crash-save {
+  margin-top: 7px; padding: 7px 8px; border-left: 3px solid var(--gold);
+  border-radius: 5px 8px 8px 5px; background: var(--gold-soft);
+  font-size: 11.3px; line-height: 1.62; color: var(--ink-soft);
+}
+.crash-save strong, .crash-save b { color: var(--ink); }
+@media (max-width: 760px) {
+  .crash-card { grid-template-columns: 1fr; gap: 8px; padding: 8px; }
+  .crash-head h3 { font-size: 16.5px !important; }
+  .crash-draw { padding: 10px 9px 4px; }
+  .crash-steps { font-size: 12.2px; }
+}
+@media print {
+  .crash-draw { break-inside: auto; page-break-inside: auto; }
+  .crash-card { break-inside: avoid; page-break-inside: avoid; }
+}
