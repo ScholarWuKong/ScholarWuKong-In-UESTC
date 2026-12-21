@@ -9,7 +9,7 @@
 1. 先看 [`课程课件_slides/邓伏虎_最新课件_deng-fuhu-latest/`](课程课件_slides/邓伏虎_最新课件_deng-fuhu-latest/) 的 7 章 PPT，建立整体框架；
 2. 需要更仔细地推导或查阅印刷版时，看 [`课程课件_slides/邓伏虎_PDF讲义_deng-fuhu-pdfs/`](课程课件_slides/邓伏虎_PDF讲义_deng-fuhu-pdfs/) 或 [`课程课件_slides/课程讲义_course-handouts/`](课程课件_slides/课程讲义_course-handouts/)；
 3. 做课后题时看 [`习题答案_exercises/龙书第二版答案_dragon-book-2e-solutions/`](习题答案_exercises/龙书第二版答案_dragon-book-2e-solutions/)；
-4. 期末复习先打开 [`复习资料_review/期末复习工作台_final-review/编译原理_期末复习工作台.html`](复习资料_review/期末复习工作台_final-review/编译原理_期末复习工作台.html)（按第1–7章零基础详细讲义 + **逐节 PPT 出处与原页对照** + 笔记/搜索 + 模拟卷 + 速记；需保留同目录 `工作台资源/`）；其他资料看 [`复习资料_review/`](复习资料_review/)；做实验看 [`实验作业_labs/`](../实验作业_labs/)。
+4. 期末复习看 [`复习资料_review/`](复习资料_review/)；做实验看 [`实验作业_labs/`](../实验作业_labs/)。
 5. 想参考同学整理的手写速览时看 [`同学笔记_classmate-notes/`](同学笔记_classmate-notes/)（个人笔记，仅作辅助）。
 
 ## 目录索引
@@ -18,7 +18,7 @@
 | --- | --- |
 | [`教材_books/`](教材_books/) | 《Basics of Compiler Design》《flex & bison》《flex 与 bison（中文版）第二版（高清）》《编译原理（本科教学版）（OCR）》共 4 本/版 |
 | [`课程课件_slides/`](课程课件_slides/) | 邓伏虎老师最新版 PPT、往期 PPT、PDF 讲义、课程组讲义，周尔强老师的课件与扩展阅读，以及南京大学许畅老师参考课件（详见该目录 README） |
-| [`复习资料_review/`](复习资料_review/) | 复习提纲、重点总结、速成笔记、往年真题回忆版、练习题及 2015–2016 期末试卷与图片；含 **2026-12-20 新增零基础期末冲刺工作台** [`期末复习工作台_final-review/`](复习资料_review/期末复习工作台_final-review/)（HTML + 详细讲义 + 模拟卷 + 速记） |
+| [`复习资料_review/`](复习资料_review/) | 复习提纲、重点总结、速成笔记、往年真题回忆版、练习题及 2015–2016 期末试卷与图片 |
 | [`同学笔记_classmate-notes/`](同学笔记_classmate-notes/) | 同学整理的手写/扫描笔记（当前：`01_引言_同学手写笔记_16页.pdf`；个人理解，非官方答案） |
 | [`习题答案_exercises/`](习题答案_exercises/) | 龙书（编译原理）第二版课后习题答案，按章节/习题组织，含图资源与少量源码；适合对照做题，不建议直接照抄 |
 | [`语言规范_language/`](语言规范_language/) | SysY2022 语言定义、SysY 运行时库说明 |

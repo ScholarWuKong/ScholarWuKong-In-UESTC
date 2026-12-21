@@ -4,6 +4,9 @@ _extract/
 **/archives/duplicates/
 2_大二_grade2/acl-recovery/
 
+# 编译原理期末复习工作台：个人复习资料，不公开上传（2026-12-22 从仓库移除并重写历史）
+2_大二_grade2/编译原理_compilers/学习资料_docs/复习资料_review/期末复习工作台_final-review/
+
 # 编译原理实验的可重建构建产物（源码、报告与摘要仍需保留）
 2_大二_grade2/编译原理_compilers/**/验证_verification/构建_build/
 2_大二_grade2/编译原理_compilers/**/验证_verification/输出_outputs/
