@@ -560,17 +560,17 @@
     var pptAbs;
     try { pptAbs = new URL(pptRel, location.href).href; } catch (e) { pptAbs = pptRel; }
     var shortPptAbs = "";
-    try { shortPptAbs = new URL((d.group || "") + "/" + d.file, SHORT_PPT_BASE).href; } catch (e) { shortPptAbs = ""; }
+    try { shortPptAbs = SHORT_PPT_BASE + deckId + (d.ext || ".pptx"); } catch (e) { shortPptAbs = ""; }
     var isFile = location.protocol === "file:";
     currentPptPath = isFile ? decodeURIComponent(pptAbs.replace(/^file:\/\//, "")).replace(/^\/+/, "").replace(/\//g, "\\") : "";
     if (openPpt) {
       if (isFile) {
-        // 用 D:\SWPPT 这个短路径目录联接（junction）指向 02_课件 原目录：
-        // ms-powerpoint 走 file URL 时，中文路径 URL 编码后会超过 PowerPoint 的 259 字符上限；
-        // 短别名打开的是同一份原文件，不产生下载副本。
+        // D:\SWPPT\01B.pptx 是指向原课件的 ASCII 硬链接（同一份文件数据，不占额外空间）：
+        // ms-powerpoint 对 URL 编码的中文文件名解码不稳定，且长路径编码后会超过 259 字符上限；
+        // 短 ASCII 别名可绕过这两个问题，仍然是原来的课件文件，不产生下载副本。
         openPpt.href = "ms-powerpoint:ofe|u|" + (shortPptAbs || pptAbs);
         openPpt.target = "_self";
-        openPpt.title = "用本机 PowerPoint 直接打开原文件（短路径别名，不下载副本）：" + d.file;
+        openPpt.title = "用本机 PowerPoint 直接打开原文件（短 ASCII 别名，不下载副本）：" + d.file;
       } else {
         openPpt.href = pptAbs;
         openPpt.target = "_blank";
@@ -578,7 +578,7 @@
       }
     }
     if (openPptFolder) {
-      openPptFolder.href = isFile && shortPptAbs ? shortPptAbs.replace(/[^/]+$/, "") : (isFile ? pptAbs.replace(/[^/]+$/, "") : pptRel);
+      openPptFolder.href = isFile ? pptAbs.replace(/[^/]+$/, "") : pptRel;
       openPptFolder.target = "_blank";
     }
     $$(".cite.active").forEach(function (c) { c.classList.remove("active"); });
